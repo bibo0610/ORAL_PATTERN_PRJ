@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# Dataset
+Project3_Notebooks/data/raw/
+Project3_Notebooks/data_org/
+
+# Model weights
+*.pth
+*.pt
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
