@@ -1,24 +1,48 @@
-# Python cache
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Testing cache
+# Testing and development cache
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Jupyter cache
+# Jupyter Notebook
 .ipynb_checkpoints/
 
 # Dataset
 Project3_Notebooks/data/raw/
 Project3_Notebooks/data_org/
 
-# Model weights
+# Model weights and checkpoints
 *.pth
 *.pt
+*.ckpt
 
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
 # IDE
 .vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files and logs
+*.log
+*.tmp
