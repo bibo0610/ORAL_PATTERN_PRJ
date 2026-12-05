@@ -1,0 +1,11 @@
+distance_band,split_scope,available_pairs,sampled_pairs
+0,within_split,131,4
+0,cross_split,91,4
+1-2,within_split,237,4
+1-2,cross_split,244,4
+3-4,within_split,357,4
+3-4,cross_split,332,4
+5-6,within_split,383,4
+5-6,cross_split,350,4
+7-8,within_split,286,4
+7-8,cross_split,296,4

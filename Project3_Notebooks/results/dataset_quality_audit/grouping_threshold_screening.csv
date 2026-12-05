@@ -1,0 +1,6 @@
+threshold,candidate_pairs,cross_split_pairs,different_label_pairs,reviewed_duplicates_covered,reviewed_false_positives_covered
+0,230,95,4,4,0
+2,715,343,4,8,0
+4,1408,675,8,8,0
+6,2147,1029,10,12,0
+8,2729,1325,10,12,0

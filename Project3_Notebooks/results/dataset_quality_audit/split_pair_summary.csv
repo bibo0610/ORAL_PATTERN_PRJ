@@ -1,0 +1,7 @@
+split_pair,possible_pairs,candidate_pairs,candidate_rate_pct,exact_hash_match,strong_candidate,dual_hash_candidate,single_hash_candidate,different_label_pairs
+train - train,3009831,2026,0.06731274945337462,293,411,588,734,104
+train - val,1290804,948,0.07344259856647485,135,184,285,344,23
+train - test,1290804,893,0.06918168831209076,132,189,261,311,32
+val - val,138075,94,0.06807894260365743,11,16,34,33,2
+val - test,276676,215,0.07770822189130969,30,39,74,72,7
+test - test,138075,83,0.060112257830889006,14,14,29,26,5

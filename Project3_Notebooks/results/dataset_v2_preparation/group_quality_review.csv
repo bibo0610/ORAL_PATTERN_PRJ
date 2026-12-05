@@ -1,0 +1,5 @@
+group_id,expected_size,decision,review_notes,review_method,group_size,labels,original_splits,edge_density,max_phash_distance,max_dhash_distance
+G00085,7,exclude_group,Confirmed near-duplicate group containing conflicting calculus and toothDiscoloration labels.,AI-assisted visual verification,7,calculus | toothDiscoloration,train,1.0,6,6
+G01067,14,retain_group,"Matching dental structures and image composition across all 14 images. Apparent differences in brightness, contrast, colour and sharpness.",AI-assisted visual verification,14,gingivitis,test | train | val,0.4065934065934066,20,11
+G01076,10,retain_group,Matching dental and gingival details across all 10 images. Apparent photometric modifications and differences in sharpness.,AI-assisted visual verification,10,gingivitis,test | train | val,0.4222222222222222,16,12
+G01341,10,retain_group,"Matching dental structures, tooth gaps, lip contours and image composition across all 10 images.",AI-assisted visual verification,10,hypodontia,test | train | val,0.8888888888888888,10,5

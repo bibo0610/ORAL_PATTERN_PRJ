@@ -1,0 +1,6 @@
+threshold,candidate_pairs,within_split_pairs,cross_split_pairs,different_label_pairs,confirmed_duplicates_covered,confirmed_duplicates_missed,confirmed_coverage_pct,known_false_positives_covered,random_samples_reviewed,random_samples_confirmed,random_samples_rejected
+0,230,135,95,4,16,46,25.806451612903224,0,8,8,0
+2,715,372,343,4,28,34,45.16129032258064,0,16,16,0
+4,1408,733,675,8,40,22,64.51612903225806,0,24,24,0
+6,2147,1118,1029,10,54,8,87.09677419354838,0,32,32,0
+8,2729,1404,1325,10,62,0,100.0,0,40,40,0

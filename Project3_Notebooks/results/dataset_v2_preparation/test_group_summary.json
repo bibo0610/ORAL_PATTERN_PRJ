@@ -1,0 +1,7 @@
+{
+    "test_images": 523,
+    "test_groups": 335,
+    "singleton_test_groups": 277,
+    "multi_image_test_groups": 58,
+    "images_in_multi_image_test_groups": 246
+}

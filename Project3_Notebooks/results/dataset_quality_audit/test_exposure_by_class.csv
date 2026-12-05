@@ -1,0 +1,7 @@
+label,total_test,train_candidates,val_candidates,any_candidates,exposure_pct
+calculus,67,40,25,40,59.70149253731343
+caries,29,2,0,2,6.896551724137931
+gingivitis,185,135,71,136,73.51351351351352
+hypodontia,183,106,64,106,57.92349726775956
+toothDiscoloration,26,4,2,5,19.230769230769234
+ulcers,36,9,1,10,27.77777777777778

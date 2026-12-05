@@ -1,0 +1,73 @@
+{
+    "audit_name": "Dataset Quality Audit",
+    "baseline_version": "v1.0.0-baseline",
+    "generated_at": "2026-12-05T22:19:45",
+    "dataset": {
+        "manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+        "total_images": 3506,
+        "train_images": 2454,
+        "validation_images": 526,
+        "test_images": 526
+    },
+    "image_integrity": {
+        "matching_hashes": 3506,
+        "missing_images": 0,
+        "invalid_images": 0,
+        "hash_mismatches": 0
+    },
+    "perceptual_hashing": {
+        "hash_bits": 64,
+        "unique_sha256": 3506,
+        "unique_phash": 3151,
+        "unique_dhash": 3161,
+        "repeated_phash_entries": 355,
+        "repeated_dhash_entries": 345
+    },
+    "pairwise_analysis": {
+        "total_checked_pairs": 6144265,
+        "search_threshold": 8,
+        "strict_threshold": 4,
+        "candidate_rule": "pHash <= 8 OR dHash <= 8",
+        "total_candidates": 4259,
+        "within_split_candidates": 2203,
+        "cross_split_candidates": 2056,
+        "candidate_categories": {
+            "single_hash_candidate": 1520,
+            "dual_hash_candidate": 1271,
+            "strong_candidate": 853,
+            "exact_hash_match": 615
+        }
+    },
+    "cross_split_analysis": {
+        "train_validation_pairs": 948,
+        "train_test_pairs": 893,
+        "validation_test_pairs": 215
+    },
+    "test_exposure": {
+        "total_test_images": 526,
+        "train_candidate_images": 296,
+        "validation_candidate_images": 163,
+        "any_candidate_images": 299,
+        "potential_exposure_pct": 56.84410646387833
+    },
+    "label_conflicts": {
+        "different_label_candidates": 173,
+        "cross_split_different_label_candidates": 62
+    },
+    "manual_verification": {
+        "reviewed_pairs": 16,
+        "confirmed_duplicates": 12,
+        "false_positives": 4,
+        "confirmed_train_test_pairs": 12,
+        "confirmed_unique_test_images": 11,
+        "minimum_confirmed_test_exposure_pct": 2.091254752851711,
+        "sampling_method": "Priority-based non-random sampling"
+    },
+    "conclusion": {
+        "near_duplicate_leakage_confirmed": true,
+        "all_candidates_verified": false,
+        "patient_overlap_ruled_out": false,
+        "baseline_manifest_modified": false,
+        "recommended_next_step": "Near-duplicate grouping and group-based splitting"
+    }
+}

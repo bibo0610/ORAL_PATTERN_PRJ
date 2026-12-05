@@ -1,0 +1,7 @@
+category,retained_candidate_pairs,v1_cross_split_pairs,v2_cross_split_pairs,reduction_pct
+OR candidates,4238,2056,578,71.88715953307393
+OR candidates excluding known false positives,4234,2052,574,72.02729044834308
+AND candidates,2708,1325,0,100.0
+Selected grouping edges,2708,1325,0,100.0
+Confirmed duplicates,52,32,0,100.0
+Unreviewed candidates,4182,2020,574,71.58415841584159

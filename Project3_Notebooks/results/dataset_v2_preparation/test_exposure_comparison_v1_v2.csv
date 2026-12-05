@@ -1,0 +1,3 @@
+version,total_test_images,train_candidate_images,validation_candidate_images,any_candidate_images,potential_exposure_pct,confirmed_exposed_images
+v1,526,296,163,299,56.84410646387833,20
+v2,523,104,32,110,21.03250478011472,0

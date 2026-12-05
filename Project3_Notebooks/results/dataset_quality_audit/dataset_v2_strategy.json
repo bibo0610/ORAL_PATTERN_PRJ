@@ -1,0 +1,77 @@
+{
+    "version": "Dataset V2",
+    "status": "planned",
+    "objective": "Reduce near-duplicate leakage and improve evaluation reliability",
+    "source_manifest": "data/processed/manifest.csv",
+    "source_manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+    "source_images": 3506,
+    "confirmed_near_duplicate_leakage": true,
+    "candidate_detection": {
+        "methods": [
+            "pHash",
+            "dHash"
+        ],
+        "hash_bits": 64,
+        "proposed_rule": "AND",
+        "thresholds_to_investigate": [
+            0,
+            2,
+            4,
+            6,
+            8
+        ],
+        "final_threshold": null
+    },
+    "grouping": {
+        "method": "Union-Find",
+        "include_manually_confirmed_pairs": true,
+        "exclude_manually_rejected_edges": true,
+        "check_transitive_group_conflicts": true,
+        "review_large_groups": true,
+        "review_mixed_label_groups": true,
+        "validate_candidate_edges_before_grouping": true
+    },
+    "splitting": {
+        "strategy": "Group-based stratified split",
+        "target_train_ratio": 0.7,
+        "target_validation_ratio": 0.15,
+        "target_test_ratio": 0.15,
+        "seed": 42,
+        "allow_group_overlap": false
+    },
+    "validation": [
+        "No exact-content hash overlap",
+        "No constructed group overlap",
+        "All six classes in every split",
+        "Inspect residual cross-split candidates",
+        "Report achieved split proportions",
+        "Report class distribution",
+        "Preserve Baseline V1 artifacts"
+    ],
+    "proposed_outputs": {
+        "manifest": "data/processed/manifest_v2.csv",
+        "groups": "data/processed/duplicate_groups_v2.csv",
+        "models": "models/v2/",
+        "results": "results/v2/"
+    },
+    "evaluation": {
+        "models": [
+            "custom_cnn",
+            "resnet50",
+            "crossvit_9_240"
+        ],
+        "primary_selection_metric": "Validation Macro F1",
+        "retrain_all_baselines": true,
+        "independent_external_test_available": false,
+        "interpretation": "Exploratory evaluation on a revised split of a previously examined dataset"
+    },
+    "limitations": [
+        "Perceptual hashing may miss transformed duplicates",
+        "Candidate edges may contain false positives",
+        "Transitive grouping may merge unrelated images",
+        "Patient-level independence is not established",
+        "Clinical label correctness is not verified",
+        "Manual review sample is not representative"
+    ],
+    "next_notebook": "07_group_based_dataset_split.ipynb"
+}

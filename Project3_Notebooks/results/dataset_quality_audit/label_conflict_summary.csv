@@ -1,0 +1,10 @@
+label_pair,candidate_pairs
+calculus - gingivitis,68
+calculus - hypodontia,35
+calculus - toothDiscoloration,18
+gingivitis - toothDiscoloration,17
+gingivitis - hypodontia,17
+caries - gingivitis,13
+calculus - caries,3
+caries - toothDiscoloration,1
+toothDiscoloration - ulcers,1

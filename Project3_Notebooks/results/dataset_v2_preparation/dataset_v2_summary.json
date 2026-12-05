@@ -1,0 +1,119 @@
+{
+    "dataset_version": "v2",
+    "status": "complete",
+    "generated_at": "2026-12-05T23:01:16",
+    "baseline": {
+        "version": "v1.0.0-baseline",
+        "manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+        "total_images": 3506,
+        "preserved": true
+    },
+    "grouping": {
+        "method": "Union-Find",
+        "hash_methods": [
+            "pHash",
+            "dHash"
+        ],
+        "rule": "AND",
+        "phash_threshold": 8,
+        "dhash_threshold": 8,
+        "initial_groups": 2219,
+        "retained_groups": 2218,
+        "quality_reviewed_groups": 4,
+        "threshold_proven_optimal": false
+    },
+    "exclusion": {
+        "excluded_groups": 1,
+        "excluded_images": 7,
+        "reason": "Confirmed conflicting labels",
+        "excluded_by_class": {
+            "calculus": 5,
+            "toothDiscoloration": 2
+        },
+        "raw_images_deleted": false
+    },
+    "dataset": {
+        "total_images": 3499,
+        "total_groups": 2218,
+        "classes": [
+            "calculus",
+            "caries",
+            "gingivitis",
+            "hypodontia",
+            "toothDiscoloration",
+            "ulcers"
+        ],
+        "class_counts": {
+            "gingivitis": 1236,
+            "hypodontia": 1215,
+            "calculus": 443,
+            "ulcers": 243,
+            "caries": 191,
+            "toothDiscoloration": 171
+        }
+    },
+    "splitting": {
+        "strategy": "Group-based stratified split",
+        "seed": 42,
+        "trials_per_class": 512,
+        "target_ratios": {
+            "train": 0.7,
+            "val": 0.15,
+            "test": 0.15
+        },
+        "image_counts": {
+            "train": 2450,
+            "val": 526,
+            "test": 523
+        },
+        "group_counts": {
+            "train": 1550,
+            "val": 333,
+            "test": 335
+        },
+        "group_overlap": 0
+    },
+    "manual_verification": {
+        "reviewed_pairs": 66,
+        "confirmed_duplicates": 62,
+        "false_positives": 4,
+        "retained_confirmed_pairs": 52
+    },
+    "leakage_analysis": {
+        "v1_cross_split_or_candidates": 2056,
+        "v2_cross_split_or_candidates": 578,
+        "v1_cross_split_and_candidates": 1325,
+        "v2_cross_split_and_candidates": 0,
+        "v1_cross_split_confirmed_pairs": 32,
+        "v2_cross_split_confirmed_pairs": 0,
+        "residual_unverified_candidates": 574,
+        "v1_potential_test_exposure_pct": 56.84410646387833,
+        "v2_potential_test_exposure_pct": 21.03250478011472,
+        "v2_confirmed_test_exposure": 0,
+        "exact_sha256_overlap": 0
+    },
+    "test_group_composition": {
+        "test_images": 523,
+        "test_groups": 335,
+        "singleton_test_groups": 277,
+        "multi_image_test_groups": 58,
+        "images_in_multi_image_test_groups": 246
+    },
+    "files": {
+        "manifest": "data/processed/manifest_v2.csv",
+        "manifest_sha256": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+        "groups": "data/processed/duplicate_groups_v2.csv",
+        "groups_sha256": "ef2cc3e76994b4ac0d03387ad48416c1c044f80d6cfac0cc9749801c77d92b2c"
+    },
+    "limitations": [
+        "Residual near-duplicate candidates remain unverified.",
+        "Perceptual hashing may miss transformed duplicates.",
+        "Not every constructed group was manually reviewed.",
+        "Patient-level independence is not established.",
+        "Multiple related images remain within individual splits.",
+        "Evaluation remains exploratory on a previously audited dataset.",
+        "Clinical label correctness has not been established."
+    ],
+    "next_step": "Retrain all three baseline models",
+    "next_notebook": "08_baseline_retraining_v2.ipynb"
+}

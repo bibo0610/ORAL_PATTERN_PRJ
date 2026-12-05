@@ -1,0 +1,5 @@
+group_id,group_size,n_labels,labels,n_original_splits,original_splits,train_images,validation_images,test_images,possible_edges,actual_edges,confirmed_edges,edge_density,max_phash_distance,max_dhash_distance,pairs_outside_threshold,mixed_label,cross_split,large_group,low_density,wide_hash_distance,requires_review
+G00085,7,2,calculus | toothDiscoloration,1,train,7,0,0,21,21,10,1.0,6,6,0,True,False,False,False,False,True
+G01067,14,1,gingivitis,3,test | train | val,10,2,2,91,37,0,0.4065934065934066,20,11,54,False,True,True,True,True,True
+G01076,10,1,gingivitis,3,test | train | val,5,3,2,45,19,0,0.4222222222222222,16,12,26,False,True,True,True,False,True
+G01341,10,1,hypodontia,3,test | train | val,5,2,3,45,40,0,0.8888888888888888,10,5,5,False,True,True,False,False,True

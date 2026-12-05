@@ -1,0 +1,20 @@
+{
+    "status": "provisional",
+    "method": "dual perceptual hash",
+    "rule": "AND",
+    "phash_threshold": 8,
+    "dhash_threshold": 8,
+    "hash_bits": 64,
+    "total_candidate_pairs": 4259,
+    "selected_grouping_edges": 2729,
+    "manually_confirmed_edges": 62,
+    "unreviewed_candidate_edges": 2667,
+    "confirmed_label_conflict_edges": 10,
+    "non_selected_candidates": 1530,
+    "known_rejected_edges_excluded": true,
+    "all_confirmed_edges_preserved": true,
+    "grouping_algorithm": "Union-Find",
+    "group_quality_control_required": true,
+    "threshold_is_proven_optimal": false,
+    "baseline_manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616"
+}

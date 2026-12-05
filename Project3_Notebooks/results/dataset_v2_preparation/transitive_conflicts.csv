@@ -1,0 +1,1 @@
+review_id,image_a,image_b,label_a,label_b,split_a,split_b,phash_distance,dhash_distance,min_distance,max_distance,same_label,same_split,category,split_pair,pair_id,review_group,decision,review_notes,review_source,review_method,confirmed_label_conflict,split_scope,distance_band,same_component
