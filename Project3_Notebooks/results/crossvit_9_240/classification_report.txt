@@ -1,0 +1,12 @@
+                    precision    recall  f1-score   support
+
+          calculus       0.93      0.96      0.94        67
+            caries       0.74      0.69      0.71        29
+        gingivitis       0.96      0.98      0.97       185
+        hypodontia       0.95      0.98      0.97       183
+toothDiscoloration       0.90      0.73      0.81        26
+            ulcers       1.00      0.89      0.94        36
+
+          accuracy                           0.94       526
+         macro avg       0.91      0.87      0.89       526
+      weighted avg       0.94      0.94      0.94       526
