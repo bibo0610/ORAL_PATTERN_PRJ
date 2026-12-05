@@ -1,0 +1,16 @@
+{
+  "arch": "crossvit_9_240",
+  "epochs": 10,
+  "batch": 16,
+  "lr": 0.0001,
+  "seed": 42,
+  "pretrained": true,
+  "manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+  "val_macro_f1": 0.9182579553175693,
+  "test_loss": 0.17930227214959185,
+  "test_accuracy": 0.9429657794676806,
+  "test_macro_precision": 0.9146976312024108,
+  "test_macro_recall": 0.8710870180707259,
+  "test_macro_f1": 0.890566768770324,
+  "training_seconds": 316.111048247
+}

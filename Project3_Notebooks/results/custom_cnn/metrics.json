@@ -1,0 +1,16 @@
+{
+  "arch": "custom_cnn",
+  "epochs": 10,
+  "batch": 16,
+  "lr": 0.0001,
+  "seed": 42,
+  "pretrained": false,
+  "manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+  "val_macro_f1": 0.46708410177658694,
+  "test_loss": 0.7814970100333936,
+  "test_accuracy": 0.7167300380228137,
+  "test_macro_precision": 0.5483238520524301,
+  "test_macro_recall": 0.48077435201854085,
+  "test_macro_f1": 0.4913319288543987,
+  "training_seconds": 225.589472246
+}

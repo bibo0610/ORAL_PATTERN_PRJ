@@ -1,0 +1,16 @@
+{
+  "arch": "resnet50",
+  "epochs": 10,
+  "batch": 16,
+  "lr": 0.0001,
+  "seed": 42,
+  "pretrained": true,
+  "manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+  "val_macro_f1": 0.9253399952109298,
+  "test_loss": 0.10889210131819654,
+  "test_accuracy": 0.9638783269961977,
+  "test_macro_precision": 0.9602250138667162,
+  "test_macro_recall": 0.9239326790989758,
+  "test_macro_f1": 0.9405185417720038,
+  "training_seconds": 458.7713013770001
+}
