@@ -46,3 +46,14 @@ desktop.ini
 # Temporary files and logs
 *.log
 *.tmp
+
+# Experiment export packages
+ORAL_PATTERN_V2_EXPORT.zip
+ORAL_PATTERN_V2_EXPORT.sha256
+exports/
+
+# Local backups
+local_backups/
+
+# Local experiment environments
+.conda/

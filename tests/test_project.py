@@ -347,16 +347,19 @@ def test_reject_augmented_and_missing_classes(tmp_path):
 
 
 # ============================================================
-# TC05 - OFFICIAL RESNET50 CHECKPOINT INTEGRATION
+# TC05 - OFFICIAL RESNET50 V2 CHECKPOINT INTEGRATION
 # ============================================================
 
 def test_api_selected_resnet50(monkeypatch):
     """
-    Verify that the API can load the selected ResNet50
-    checkpoint and return a valid prediction response.
+    Verify that the API loads the official ResNet50 V2
+    checkpoint and returns consistent model information.
 
-    The synthetic image is used for functionality testing only.
+    Synthetic images are used for functionality testing,
+    not classification accuracy evaluation.
     """
+
+    import math
 
     path = (
         ROOT
@@ -365,13 +368,25 @@ def test_api_selected_resnet50(monkeypatch):
         / "selected_model.pth"
     )
 
-    if not path.is_file():
+    metadata_path = (
+        path.parent
+        / "selected_model_metadata.json"
+    )
 
-        pytest.skip(
-            "Selected model checkpoint is not available"
-        )
+    expected_checkpoint_hash = (
+        "f0e01e792a06417d3540ffa03ea6cebe5"
+        "71cd29425d6250d39116bb67585fcaf"
+    )
 
-    # Ensure the API uses the default selected checkpoint
+    expected_manifest_hash = (
+        "6a230fe5f382bc36e25e7d0cc55a81900"
+        "85fb1ac7461ba313aa4cd7d5d808efd"
+    )
+
+    assert path.is_file(), "V2 checkpoint is missing"
+
+    assert metadata_path.is_file(), "V2 metadata is missing"
+
     monkeypatch.delenv(
         "ORAL_MODEL_PATH",
         raising=False
@@ -379,21 +394,144 @@ def test_api_selected_resnet50(monkeypatch):
 
     with TestClient(create_app()) as client:
 
-        # Validate model information
-        health = client.get("/health")
+        # ----------------------------------------------------
+        # 1. Health endpoint
+        # ----------------------------------------------------
 
-        assert health.status_code == 200
+        response = client.get("/health")
 
-        assert health.json()["status"] == "ok"
+        assert response.status_code == 200
 
-        assert health.json()["model"] == "resnet50"
+        health = response.json()
+
+        assert health["status"] == "ok"
+
+        assert health["model"] == "resnet50"
+
+        assert health["model_source"] == "new_experiment"
+
+        assert health["model_version"] == "v2"
+
+        assert health["dataset_version"] == "v2"
+
+        assert health["metadata_verified"] is True
+
+        assert health["device"] in ("cpu", "cuda")
+
+
+        # ----------------------------------------------------
+        # 2. Classes endpoint
+        # ----------------------------------------------------
+
+        response = client.get("/classes")
+
+        assert response.status_code == 200
+
+        classes = response.json()["classes"]
+
+        assert len(classes) == len(CLASSES)
+
+        assert [
+            item["label"]
+            for item in classes
+        ] == list(CLASSES)
+
+        assert [
+            item["class_id"]
+            for item in classes
+        ] == list(range(len(CLASSES)))
+
+
+        # ----------------------------------------------------
+        # 3. Model information endpoint
+        # ----------------------------------------------------
+
+        response = client.get("/model-info")
+
+        assert response.status_code == 200
+
+        info = response.json()
+
+        assert info["model"] == "resnet50"
+
+        assert info["model_version"] == "v2"
+
+        assert info["dataset_version"] == "v2"
+
+        assert info["metadata_verified"] is True
 
         assert (
-            health.json()["model_source"]
-            == "new_experiment"
+            info["checkpoint_sha256"]
+            == expected_checkpoint_hash
         )
 
-        # Test inference using selected ResNet50
+        assert (
+            info["manifest_sha256"]
+            == expected_manifest_hash
+        )
+
+        assert info["parameters"] == 23520326
+
+        assert info["num_classes"] == 6
+
+
+        # ----------------------------------------------------
+        # 4. Model selection validation
+        # ----------------------------------------------------
+
+        selection = info["selection"]
+
+        assert selection["metric"] == "val_macro_f1"
+
+        assert selection["best_epoch"] == 9
+
+        assert selection["runner_up"] == "crossvit_9_240"
+
+        assert (
+            selection["test_metrics_used_for_selection"]
+            is False
+        )
+
+        assert math.isclose(
+            selection["value"],
+            0.9254691611581708,
+            abs_tol=1e-8
+        )
+
+
+        # ----------------------------------------------------
+        # 5. Experimental metrics validation
+        # ----------------------------------------------------
+
+        evaluation = info["evaluation"]
+
+        expected_metrics = {
+            "val_macro_f1": 0.9254691611581708,
+            "test_accuracy": 0.9617590822179732,
+            "test_macro_precision": 0.9386562925744825,
+            "test_macro_recall": 0.8951401951401952,
+            "test_macro_f1": 0.9122181100208299
+        }
+
+        for metric, expected in expected_metrics.items():
+
+            assert math.isclose(
+                evaluation[metric],
+                expected,
+                abs_tol=1e-8
+            )
+
+        assert evaluation["correct_predictions"] == 503
+
+        assert evaluation["incorrect_predictions"] == 20
+
+        assert evaluation["test_images"] == 523
+
+
+        # ----------------------------------------------------
+        # 6. Prediction endpoint
+        # ----------------------------------------------------
+
         response = client.post(
             "/predict",
             files={
@@ -408,43 +546,97 @@ def test_api_selected_resnet50(monkeypatch):
         assert response.status_code == 200
 
         data = response.json()
+
         scores = data["scores"]
 
-        # Validate response structure
         assert data["model"] == "resnet50"
 
         assert data["model_source"] == "new_experiment"
 
+        assert data["model_version"] == "v2"
+
+        assert data["dataset_version"] == "v2"
+
         assert len(scores) == len(CLASSES)
 
-        # Verify all classification labels
+
+        # ----------------------------------------------------
+        # 7. Prediction score validation
+        # ----------------------------------------------------
+
         assert {
-            item["label"] for item in scores
+            item["label"]
+            for item in scores
         } == set(CLASSES)
 
-        # Verify score range
+        assert {
+            item["class_id"]
+            for item in scores
+        } == set(range(len(CLASSES)))
+
         assert all(
             0 <= item["score"] <= 1
             for item in scores
         )
 
-        # Verify softmax normalization
         assert abs(
             sum(item["score"] for item in scores) - 1
         ) < 1e-5
 
-        # Verify scores are sorted in descending order
         assert scores == sorted(
             scores,
             key=lambda item: item["score"],
             reverse=True
         )
 
-        # Verify the predicted class has the highest score
         assert data["prediction"] == scores[0]
 
-        # Verify educational disclaimer
-        assert "disclaimer" in data
+
+        # ----------------------------------------------------
+        # 8. Cross-endpoint consistency
+        # ----------------------------------------------------
+
+        for field in (
+            "model",
+            "model_source",
+            "model_version",
+            "dataset_version"
+        ):
+
+            assert (
+                health[field]
+                == info[field]
+                == data[field]
+            )
+
+
+        # ----------------------------------------------------
+        # 9. Research disclaimer
+        # ----------------------------------------------------
+
+        assert data["disclaimer"] == info["disclaimer"]
+
+        disclaimer = data["disclaimer"].lower()
+
+        assert "not a medical diagnosis" in disclaimer
+
+        assert "no healthy or unknown class" in disclaimer
+
+        assert "not calibrated" in disclaimer
+
+
+        # ----------------------------------------------------
+        # 10. API version validation
+        # ----------------------------------------------------
+
+        response = client.get("/openapi.json")
+
+        assert response.status_code == 200
+
+        assert (
+            response.json()["info"]["version"]
+            == "2.0.0"
+        )
 
 
 # ============================================================
@@ -713,3 +905,474 @@ def test_compare_and_export_best(tmp_path):
     )
 
     assert checkpoint["arch"] == "resnet50"
+
+# ============================================================
+# TC09 - CHECKPOINT INTEGRITY VALIDATION
+# ============================================================
+
+def test_reject_checkpoint_hash_mismatch(
+    tmp_path,
+    monkeypatch
+):
+    """Reject a checkpoint with an invalid SHA-256 fingerprint."""
+
+    from inference import OralClassifier
+
+    path = tmp_path / "model.pth"
+
+    torch.save(
+        {
+            "arch": "custom_cnn",
+            "classes": list(CLASSES),
+            "state_dict": build_model(
+                "custom_cnn"
+            ).state_dict()
+        },
+        path
+    )
+
+    metadata = {
+        "arch": "custom_cnn",
+        "classes": list(CLASSES),
+        "model_version": "test",
+        "dataset_version": "test",
+        "checkpoint_sha256": "0" * 64,
+        "manifest_sha256": None
+    }
+
+    metadata_path = (
+        tmp_path / "model_metadata.json"
+    )
+
+    metadata_path.write_text(
+        json.dumps(metadata),
+        encoding="utf-8"
+    )
+
+    monkeypatch.setenv(
+        "ORAL_MODEL_PATH",
+        str(path)
+    )
+
+    with pytest.raises(
+        ValueError,
+        match="Checkpoint SHA-256 mismatch"
+    ):
+        OralClassifier()
+
+# ============================================================
+# TC10 - MODEL METADATA VALIDATION
+# ============================================================
+
+def test_reject_inconsistent_metadata(
+    tmp_path,
+    monkeypatch
+):
+    """Reject inconsistent or incomplete model metadata."""
+
+    from inference import (
+        OralClassifier,
+        file_sha256
+    )
+
+    path = tmp_path / "model.pth"
+
+    manifest_hash = "a" * 64
+
+    torch.save(
+        {
+            "arch": "custom_cnn",
+            "classes": list(CLASSES),
+            "state_dict": build_model(
+                "custom_cnn"
+            ).state_dict(),
+            "config": {
+                "manifest_sha256": manifest_hash
+            }
+        },
+        path
+    )
+
+    metadata_path = (
+        tmp_path / "model_metadata.json"
+    )
+
+    valid_metadata = {
+        "arch": "custom_cnn",
+        "classes": list(CLASSES),
+        "model_version": "test",
+        "dataset_version": "test",
+        "checkpoint_sha256": file_sha256(path),
+        "manifest_sha256": manifest_hash
+    }
+
+    monkeypatch.setenv(
+        "ORAL_MODEL_PATH",
+        str(path)
+    )
+
+    invalid_cases = [
+
+        (
+            {
+                **valid_metadata,
+                "arch": "resnet50"
+            },
+            "Metadata architecture mismatch"
+        ),
+
+        (
+            {
+                **valid_metadata,
+                "classes": list(
+                    reversed(CLASSES)
+                )
+            },
+            "Metadata label order mismatch"
+        ),
+
+        (
+            {
+                **valid_metadata,
+                "manifest_sha256": "b" * 64
+            },
+            "Dataset fingerprint mismatch"
+        ),
+
+        (
+            {
+                key: value
+
+                for key, value
+                in valid_metadata.items()
+
+                if key != "dataset_version"
+            },
+            "Incomplete model metadata"
+        )
+
+    ]
+
+    for metadata, expected_error in invalid_cases:
+
+        metadata_path.write_text(
+            json.dumps(metadata),
+            encoding="utf-8"
+        )
+
+        with pytest.raises(
+            ValueError,
+            match=expected_error
+        ):
+            OralClassifier()
+
+# ============================================================
+# TC11 - DATASET V2 INTEGRITY VALIDATION
+# ============================================================
+
+def test_dataset_v2_integrity():
+    """Verify frozen V2 manifests and group-based splitting."""
+
+    from inference import file_sha256
+
+    processed = (
+        ROOT
+        / "Project3_Notebooks"
+        / "data"
+        / "processed"
+    )
+
+    manifest_path = processed / "manifest_v2.csv"
+
+    groups_path = (
+        processed / "duplicate_groups_v2.csv"
+    )
+
+    expected_manifest_hash = (
+        "6a230fe5f382bc36e25e7d0cc55a81900"
+        "85fb1ac7461ba313aa4cd7d5d808efd"
+    )
+
+    expected_groups_hash = (
+        "ef2cc3e76994b4ac0d03387ad48416c1"
+        "c044f80d6cfac0cc9749801c77d92b2c"
+    )
+
+    # Validate file existence
+    assert manifest_path.is_file()
+
+    assert groups_path.is_file()
+
+    # Validate frozen dataset fingerprints
+    assert (
+        file_sha256(manifest_path)
+        == expected_manifest_hash
+    )
+
+    assert (
+        file_sha256(groups_path)
+        == expected_groups_hash
+    )
+
+    manifest = pd.read_csv(manifest_path)
+
+    groups = pd.read_csv(groups_path)
+
+    # Validate dataset size
+    assert len(manifest) == 3499
+
+    assert len(groups) == 3499
+
+    assert groups["group_id"].nunique() == 2218
+
+    # Validate unique image records
+    assert manifest["path"].is_unique
+
+    assert groups["path"].is_unique
+
+    assert manifest["sha256"].is_unique
+
+    assert set(manifest["path"]) == set(
+        groups["path"]
+    )
+
+    # Validate dataset distribution
+    expected_splits = {
+        "train": 2450,
+        "val": 526,
+        "test": 523
+    }
+
+    assert (
+        manifest["split"]
+        .value_counts()
+        .to_dict()
+        == expected_splits
+    )
+
+    # Validate supported classes
+    assert set(manifest["label"]) == set(CLASSES)
+
+    assert all(
+        set(group["label"]) == set(CLASSES)
+
+        for _, group
+        in manifest.groupby("split")
+    )
+
+    # Join group identifiers with authoritative split labels
+    merged = manifest[
+        ["path", "label", "split"]
+    ].merge(
+        groups[["path", "group_id"]],
+        on="path",
+        how="inner",
+        validate="one_to_one"
+    )
+
+    assert len(merged) == 3499
+
+    assert merged["group_id"].notna().all()
+
+    # No group can appear in multiple dataset splits
+    assert (
+        merged.groupby("group_id")["split"]
+        .nunique()
+        .max()
+        == 1
+    )
+
+    # No retained group can contain conflicting labels
+    assert (
+        merged.groupby("group_id")["label"]
+        .nunique()
+        .max()
+        == 1
+    )
+
+    # Verify pairwise group disjointness
+    train_groups = set(
+        merged.loc[
+            merged["split"] == "train",
+            "group_id"
+        ]
+    )
+
+    val_groups = set(
+        merged.loc[
+            merged["split"] == "val",
+            "group_id"
+        ]
+    )
+
+    test_groups = set(
+        merged.loc[
+            merged["split"] == "test",
+            "group_id"
+        ]
+    )
+
+    assert len(train_groups) == 1550
+
+    assert len(val_groups) == 333
+
+    assert len(test_groups) == 335
+
+    assert train_groups.isdisjoint(val_groups)
+
+    assert train_groups.isdisjoint(test_groups)
+
+    assert val_groups.isdisjoint(test_groups)
+
+# ============================================================
+# TC12 - CUSTOM CHECKPOINT COMPATIBILITY
+# ============================================================
+
+def test_custom_checkpoint_without_metadata(
+    tmp_path,
+    monkeypatch
+):
+    """Custom checkpoints must not be incorrectly labelled V2."""
+
+    path = tmp_path / "model.pth"
+
+    torch.save(
+        {
+            "arch": "custom_cnn",
+            "classes": list(CLASSES),
+            "state_dict": build_model(
+                "custom_cnn"
+            ).state_dict()
+        },
+        path
+    )
+
+    monkeypatch.setenv(
+        "ORAL_MODEL_PATH",
+        str(path)
+    )
+
+    with TestClient(create_app()) as client:
+
+        response = client.get("/health")
+
+        assert response.status_code == 200
+
+        health = response.json()
+
+        assert health["model"] == "custom_cnn"
+
+        assert health["model_version"] == "unknown"
+
+        assert health["dataset_version"] == "unknown"
+
+        assert health["metadata_verified"] is False
+
+        response = client.get("/model-info")
+
+        assert response.status_code == 200
+
+        info = response.json()
+
+        assert info["model"] == "custom_cnn"
+
+        assert info["model_version"] == "unknown"
+
+        assert info["dataset_version"] == "unknown"
+
+        assert info["metadata_verified"] is False
+
+        assert info["selection"] is None
+
+        assert info["evaluation"] is None
+
+        response = client.post(
+            "/predict",
+            files={
+                "file": (
+                    "test.png",
+                    image_bytes(),
+                    "image/png"
+                )
+            }
+        )
+
+        assert response.status_code == 200
+
+        data = response.json()
+
+        assert data["model"] == "custom_cnn"
+
+        assert data["model_version"] == "unknown"
+
+        assert data["dataset_version"] == "unknown"
+
+        assert len(data["scores"]) == 6
+
+        assert abs(
+            sum(
+                item["score"]
+                for item in data["scores"]
+            ) - 1
+        ) < 1e-5
+
+# ============================================================
+# TC13 - IMAGE RESOLUTION VALIDATION
+# ============================================================
+
+def test_reject_excessive_image_resolution():
+    """Reject an image exceeding the 25 megapixel limit."""
+
+    from main import MAX_BYTES, MAX_PIXELS
+
+    # The classifier must never be called for an oversized image.
+    class UnusedClassifier:
+
+        def predict(self, image):
+
+            pytest.fail(
+                "Oversized image reached model inference"
+            )
+
+    buffer = io.BytesIO()
+
+    width = 5001
+
+    height = 5000
+
+    assert width * height > MAX_PIXELS
+
+    Image.new(
+        "RGB",
+        (width, height),
+        "white"
+    ).save(
+        buffer,
+        format="PNG"
+    )
+
+    data = buffer.getvalue()
+
+    # Ensure rejection is caused by resolution, not file size.
+    assert len(data) < MAX_BYTES
+
+    with TestClient(
+        create_app(factory=UnusedClassifier)
+    ) as client:
+
+        response = client.post(
+            "/predict",
+            files={
+                "file": (
+                    "oversized.png",
+                    data,
+                    "image/png"
+                )
+            }
+        )
+
+        assert response.status_code == 413
+
+        assert response.json()["detail"] == (
+            "Image exceeds 25 megapixels"
+        )

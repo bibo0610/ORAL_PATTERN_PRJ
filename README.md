@@ -1,330 +1,395 @@
-# ORAL PATTERN RECOGNITION
+# OralScan AI — Oral Pattern Recognition
 
 **Môn học:** Phân tích và nhận dạng mẫu  
 **Đề tài:** Nhận dạng bệnh lý và tình trạng răng miệng từ ảnh RGB bằng học sâu.
+**Phiên bản:** V2 — Group-based Dataset & ResNet50 Deployment
 
-## 1. Tổng quan
+OralScan AI là nguyên mẫu học thuật phân loại ảnh răng miệng thành sáu lớp. Đồ án kết hợp nghiên cứu chất lượng dữ liệu, so sánh ba mô hình học sâu trên hai phiên bản dataset và triển khai mô hình được chọn qua REST API và giao diện web.
 
-Đồ án xây dựng hệ thống phân loại ảnh răng miệng thành sáu lớp, thực hiện ba thực nghiệm học sâu trên cùng một tập dữ liệu đã làm sạch và triển khai mô hình được lựa chọn thông qua REST API và giao diện web.
+**Mô hình triển khai: ResNet50 V2** — Validation Macro F1: **92,55%**; Test Accuracy: **96,18%**; Test Macro F1: **91,22%** trên 523 ảnh Test nội bộ.
 
-Phiên bản Baseline V1 sử dụng **ResNet50** được lựa chọn theo Validation Macro F1-score. Mô hình đạt Test Accuracy **96,39%** và Test Macro F1-score **94,05%** trên tập Test nội bộ.
+> **Giới hạn sử dụng:** Không phải công cụ chẩn đoán y khoa. Hệ thống chỉ phân loại đơn nhãn vào sáu lớp đã học, không có lớp khỏe mạnh hoặc không xác định. Điểm Softmax chưa được hiệu chuẩn và không phải xác suất mắc bệnh.
 
-Đây là sản phẩm học thuật, không phải công cụ chẩn đoán y khoa. Hệ thống không có lớp khỏe mạnh hoặc không xác định. Điểm Softmax chưa được hiệu chuẩn và không phải xác suất mắc bệnh.
-
-## 2. Kiến trúc hệ thống
+## 1. Kiến trúc hệ thống
 
 | Thành phần | Công nghệ | Chức năng |
 | --- | --- | --- |
-| Project 1 — Backend | FastAPI, PyTorch | Nhận ảnh qua REST API, kiểm tra dữ liệu đầu vào, tiền xử lý, inference và trả JSON. Không có giao diện người dùng riêng. |
-| Project 2 — Frontend | Streamlit, Requests | Tải ảnh, gọi REST API, hiển thị nhãn dự đoán và điểm của sáu lớp. |
-| Project 3 — Model Development | Jupyter Notebook, PyTorch, torchvision, timm, scikit-learn | Chuẩn bị dữ liệu, huấn luyện, đánh giá, so sánh và xuất checkpoint. |
+| Project 1 — Backend | FastAPI, PyTorch | Kiểm tra ảnh, xác thực checkpoint và metadata, tiền xử lý, inference và trả JSON. |
+| Project 2 — Frontend | Streamlit, Requests | OralScan AI: tải ảnh, xem trước ảnh, gửi request, hiển thị kết quả và xử lý lỗi kết nối. |
+| Project 3 — Research & Experiments | Jupyter, PyTorch, torchvision, timm, ImageHash, scikit-learn | Chuẩn bị dataset, kiểm tra nguy cơ rò rỉ, huấn luyện, đánh giá, so sánh và xuất mô hình. |
 
-Luồng xử lý:
-
-```text
-Ảnh đầu vào → Streamlit → POST /predict → FastAPI
-    → Tiền xử lý → ResNet50 → Softmax → JSON → Streamlit
+```mermaid
+flowchart LR
+    A[Ảnh đầu vào] --> B[OralScan AI]
+    B -->|POST /predict| C[FastAPI]
+    C --> D[Kiểm tra và tiền xử lý ảnh]
+    D --> E[ResNet50 V2]
+    E --> F[Softmax và xếp hạng]
+    F -->|JSON| B
+    B --> G[Kết quả nhận dạng]
 ```
 
-Frontend chỉ gọi API, không trực tiếp tải hoặc chạy mô hình.
+Frontend không trực tiếp tải trọng số hoặc chạy PyTorch; mô hình được khởi tạo một lần khi Backend khởi động.
 
-## 3. Cấu trúc thư mục
+## 2. Pipeline nghiên cứu
+
+```mermaid
+flowchart TD
+    A[Raw dataset: 5563 ảnh] --> B[Kiểm tra và loại trùng chính xác]
+    B --> C[Dataset V1: 3506 ảnh]
+    C --> D[Huấn luyện và đánh giá 3 mô hình V1]
+    C --> E[Dataset quality audit]
+    E --> F[pHash, dHash, Hamming distance]
+    F --> G[Union-Find và group-based split]
+    G --> H[Dataset V2: 3499 ảnh]
+    H --> I[Huấn luyện lại 3 mô hình]
+    D --> J[So sánh V1 và V2]
+    I --> J
+    I --> K[Chọn theo Validation Macro F1]
+    K --> L[ResNet50 V2]
+    L --> M[FastAPI và Streamlit]
+    M --> N[Kiểm thử hệ thống]
+```
+
+## 3. Cấu trúc repository
 
 ```text
 ORAL_PATTERN_PRJ/
+├── .streamlit/
+│   └── config.toml
 ├── Project1_Backend/
 │   ├── main.py
 │   ├── inference.py
 │   └── models/
-│       └── selected_model.pth
+│       ├── selected_model.pth              # Chuẩn bị riêng
+│       └── selected_model_metadata.json
 ├── Project2_Frontend/
 │   └── app.py
 ├── Project3_Notebooks/
 │   ├── data/
-│   │   ├── raw/
+│   │   ├── raw/                           # Chuẩn bị riêng
 │   │   └── processed/
-│   ├── notebooks/
-│   │   ├── 01_data_preparation.ipynb
-│   │   ├── 02_custom_cnn.ipynb
-│   │   ├── 03_resnet50.ipynb
-│   │   ├── 04_crossvit.ipynb
-│   │   └── 05_model_evaluation.ipynb
+│   │       ├── manifest.csv               # V1
+│   │       ├── manifest_v2.csv
+│   │       └── duplicate_groups_v2.csv
+│   ├── notebooks/                         # Notebook 01–08
 │   ├── src/
 │   │   ├── data_pipeline.py
 │   │   ├── modeling.py
 │   │   └── training.py
-│   ├── models/
-│   │   ├── custom_cnn.pth
-│   │   ├── resnet50.pth
-│   │   └── crossvit_9_240.pth
-│   └── results/
+│   ├── models/                            # Trọng số V1 và v2/ (lưu riêng)
+│   ├── results/
+│   │   ├── dataset_quality_audit/
+│   │   ├── dataset_v2_preparation/
+│   │   └── v2/                            # Kết quả V2; V1 giữ riêng theo tên mô hình
+│   └── final_model_v2/
+│       ├── selected_model.pth              # Chuẩn bị riêng
+│       └── selected_model_metadata.json
 ├── tests/
 │   └── test_project.py
 ├── docs/
-├── .gitignore
+├── experiment_summary.json
+├── experiment_summary.md
+├── export_manifest.json
 ├── requirements.txt
+├── requirements-tested.txt
+├── .gitignore
 └── README.md
 ```
 
-Đây là cấu trúc đầy đủ trên máy thực nghiệm. Dataset gốc và checkpoint được loại khỏi Git bằng `.gitignore`, cần chuẩn bị riêng sau khi clone repository. Backend dùng chung định nghĩa mô hình và tiền xử lý trong `Project3_Notebooks/src/modeling.py`, vì vậy cần giữ nguyên cấu trúc tương đối giữa các Project.
+Cây thư mục mô tả các thành phần chính, không liệt kê mọi file kết quả. Dataset gốc, trọng số, bản sao lưu local và gói ZIP không đưa lên Git. Giữ nguyên cấu trúc tương đối giữa ba Project vì Backend dùng chung `modeling.py`.
 
-## 4. Dataset
+## 4. Dataset và phương pháp xử lý
 
-- Nguồn dữ liệu: [Oral Diseases — Kaggle](https://www.kaggle.com/datasets/salmansajid05/oral-diseases).
+- Nguồn: [Oral Diseases — Kaggle](https://www.kaggle.com/datasets/salmansajid05/oral-diseases).
 - Notebook tham khảo: [Oral Detection — CrossViT Transformer](https://www.kaggle.com/code/priyanshumalaviya228/oral-detection-crossvit-transformer).
-- Dữ liệu đầu vào: ảnh RGB được thu thập từ các nhánh original được lựa chọn trong dataset; không sử dụng nhánh Object Detection hoặc các thư mục augmented có sẵn.
-- Chưa xác minh độc lập rằng mọi ảnh trong các nhánh original đều chưa được xử lý hoặc augmentation từ trước.
+- Chọn các nhánh dữ liệu original, không sử dụng nhánh Object Detection hoặc thư mục augmented có sẵn. Chưa xác minh độc lập rằng mọi ảnh original đều chưa được biến đổi trước đó.
 
-### 4.1. Làm sạch dữ liệu
+### 4.1. Dataset V1
 
-1. Kiểm tra cấu trúc sáu thư mục lớp và khả năng giải mã ảnh.
-2. Chuẩn hóa hướng EXIF và chuyển ảnh sang RGB.
-3. Tính SHA-256 từ kích thước và nội dung pixel RGB đã giải mã.
-4. Loại toàn bộ ảnh thuộc nhóm trùng nội dung chính xác nhưng khác nhãn.
-5. Giữ một ảnh đại diện cho mỗi nhóm trùng nội dung cùng nhãn còn lại.
-6. Chia dữ liệu theo stratified split 70/15/15 với seed 42.
+Kiểm tra khả năng giải mã, hiệu chỉnh EXIF, chuyển RGB và tính SHA-256 từ kích thước cùng nội dung pixel. Loại toàn bộ nhóm trùng chính xác khác nhãn, sau đó giữ một đại diện cho mỗi nhóm trùng cùng nhãn còn lại. Chia dữ liệu theo lớp với tỷ lệ gần 70/15/15, seed 42.
 
 | Thống kê | Số lượng |
 | --- | ---: |
 | Ảnh ban đầu | 5.563 |
 | Ảnh không giải mã được | 0 |
-| Nhóm trùng nội dung có nhãn xung đột | 392 |
-| Ảnh bị loại do thuộc nhóm xung đột | 1.510 |
+| Nhóm trùng chính xác có nhãn xung đột | 392 |
+| Ảnh thuộc nhóm xung đột bị loại | 1.510 |
 | Ảnh trùng cùng nhãn bị loại thêm | 547 |
-| Tổng số ảnh bị loại | 2.057 |
-| Ảnh còn lại | 3.506 |
+| Tổng ảnh bị loại khỏi manifest | 2.057 |
+| Dataset V1 | 3.506 |
 
-### 4.2. Phân bố dữ liệu sau làm sạch
+### 4.2. Kiểm tra chất lượng dữ liệu
 
-| Lớp | Tên tiếng Việt | Raw | Train | Validation | Test | Tổng sau làm sạch |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| calculus | Cao răng | 1.296 | 314 | 67 | 67 | 448 |
-| caries | Sâu răng | 219 | 134 | 28 | 29 | 191 |
-| gingivitis | Viêm nướu | 2.349 | 865 | 186 | 185 | 1.236 |
-| hypodontia | Thiếu răng bẩm sinh | 1.251 | 850 | 182 | 183 | 1.215 |
-| toothDiscoloration | Đổi màu răng | 183 | 121 | 26 | 26 | 173 |
-| ulcers | Loét miệng | 265 | 170 | 37 | 36 | 243 |
-| **Tổng** | | **5.563** | **2.454** | **526** | **526** | **3.506** |
+Notebook 06 sử dụng pHash và dHash 64 bit cùng Hamming distance để sàng lọc ảnh gần trùng. Tổng cộng 6.144.265 cặp ảnh được kiểm tra. Điều kiện ứng viên rộng là pHash distance ≤ 8 **hoặc** dHash distance ≤ 8; phát hiện 4.259 cặp ứng viên, trong đó 2.056 cặp nằm khác split.
 
-Ba thực nghiệm sử dụng cùng `manifest.csv`. SHA-256 của file manifest Baseline V1:
+Notebook 07 tiếp tục rà soát các ứng viên, có hỗ trợ AI trong kiểm tra trực quan; tổng cộng 66 cặp được rà soát (62 xác nhận trùng/gần trùng, 4 false positives). Kết quả rà soát không phải xác nhận độc lập của chuyên gia lâm sàng.
 
-```text
-b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616
-```
+### 4.3. Dataset V2 — Group-based splitting
 
-Không có hash nội dung RGB chính xác bị lặp trong manifest. Điều này không loại trừ ảnh gần trùng hoặc ảnh thuộc cùng bệnh nhân giữa các tập. Hash của manifest cũng không tự xác nhận rằng các file ảnh trên đĩa chưa bị thay đổi.
+1. Chọn điều kiện gom nhóm: cả pHash distance và dHash distance ≤ 8.
+2. Xây dựng đồ thị ảnh gần trùng, dùng Union-Find để xác định các thành phần liên thông.
+3. Loại một nhóm xung đột nhãn gồm 7 ảnh khỏi manifest V2; giữ nguyên dữ liệu gốc và manifest V1.
+4. Chia tập theo nhóm kết hợp phân tầng theo lớp, seed 42; các ảnh cùng nhóm không được phân bổ vào nhiều split.
+5. Lưu `manifest_v2.csv` và `duplicate_groups_v2.csv` để dùng chung cho ba thực nghiệm V2.
 
-### 4.3. Tiền xử lý
+| Lớp | Tên tiếng Việt | Raw | V1 tổng | V2 Train | V2 Val | V2 Test | V2 tổng |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| calculus | Cao răng | 1.296 | 448 | 310 | 67 | 66 | 443 |
+| caries | Sâu răng | 219 | 191 | 134 | 29 | 28 | 191 |
+| gingivitis | Viêm nướu | 2.349 | 1.236 | 865 | 186 | 185 | 1.236 |
+| hypodontia | Thiếu răng bẩm sinh | 1.251 | 1.215 | 851 | 182 | 182 | 1.215 |
+| toothDiscoloration | Đổi màu răng | 183 | 173 | 120 | 25 | 26 | 171 |
+| ulcers | Loét miệng | 265 | 243 | 170 | 37 | 36 | 243 |
+| **Tổng** | | **5.563** | **3.506** | **2.450** | **526** | **523** | **3.499** |
 
-Pipeline dùng chung cho Train, Validation, Test và API inference:
+| Độ đo kiểm tra | V1 | V2 |
+| --- | ---: | ---: |
+| Train / Validation / Test | 2454 / 526 / 526 | 2450 / 526 / 523 |
+| Cross-split candidates (điều kiện OR, trên tập ảnh giữ lại) | 2.056 | 578 |
+| Cross-split candidates theo điều kiện gom nhóm AND (trên tập giữ lại) | 1.325 | 0 |
+| Tỷ lệ ảnh Test có ứng viên gần trùng ở split khác, loại false positives đã biết | 56,84% | 21,03% |
+| Số nhóm V2 giao nhau giữa các split | — | 0 |
+
+V2 có 2.218 nhóm và giảm 71,89% số cặp ứng viên cross-split theo điều kiện OR. Sau khi bỏ các false positives đã biết, còn 574 cặp cross-split chưa xác minh. Không được diễn giải các ứng viên này là số cặp rò rỉ đã xác nhận, cũng không được kết luận dataset hoàn toàn độc lập hoặc không còn rò rỉ.
+
+### 4.4. Tiền xử lý ảnh
 
 ```text
 EXIF correction → RGB → Resize(256) → CenterCrop(224)
-→ ToTensor → ImageNet Normalize
+→ ToTensor → ImageNet Normalize → Tensor 3 × 224 × 224
 ```
 
-- Kích thước tensor đầu vào: `3 × 224 × 224`.
-- Mean: `[0.485, 0.456, 0.406]`.
-- Standard deviation: `[0.229, 0.224, 0.225]`.
-- Không áp dụng Fourier, Wavelet hoặc data augmentation ngẫu nhiên trong pipeline Baseline V1.
+Mean `[0.485, 0.456, 0.406]`, standard deviation `[0.229, 0.224, 0.225]`. Pipeline xác định dùng chung cho train, validation, test và inference. Không bổ sung augmentation ngẫu nhiên trong V2.
 
 ## 5. Phương pháp thực nghiệm
 
-### 5.1. Các mô hình
-
-| Mô hình | Phương pháp huấn luyện | Số tham số |
+| Mô hình | Chiến lược | Số tham số |
 | --- | --- | ---: |
-| Custom CNN | Huấn luyện từ đầu; bốn khối Conv–BatchNorm–ReLU–MaxPool, Adaptive Average Pooling, Dropout 0,3 và Linear 6 lớp. | 390.438 |
-| ResNet50 | Transfer learning từ pretrained weights, thay classification head và fine-tune toàn bộ mạng. | 23.520.326 |
-| CrossViT (`crossvit_9_240`) | Transfer learning với timm, fine-tune toàn bộ mạng. | 8.169.612 |
+| Custom CNN | Huấn luyện từ đầu: 4 khối Conv–BN–ReLU–MaxPool, Adaptive Average Pooling, Dropout 0,3, Linear 6 | 390.438 |
+| ResNet50 | Pretrained weights, thay classification head, fine-tune toàn bộ | 23.520.326 |
+| CrossViT (`crossvit_9_240`) | Pretrained weights từ timm, fine-tune toàn bộ | 8.169.612 |
 
-### 5.2. Cấu hình chung
+Cấu hình chung V1 và V2:
 
 | Thông số | Giá trị |
 | --- | --- |
 | Epochs | 10 |
 | Batch size | 16 |
-| Learning rate ban đầu | 0,0001 |
-| Random seed | 42 |
-| Optimizer | AdamW |
-| Weight decay | 0,0001 |
-| Loss function | CrossEntropyLoss (không có trọng số lớp) |
-| LR scheduler | ReduceLROnPlateau, mode=max, patience=2, factor=0,5 |
+| Learning rate | 1e-4 |
+| Seed | 42 |
+| Optimizer | AdamW, weight decay 1e-4 |
+| Loss | CrossEntropyLoss, không trọng số lớp |
+| Scheduler | ReduceLROnPlateau, mode=max, patience=2, factor=0,5 |
 | Early stopping | Không |
-| Lựa chọn checkpoint | Validation Macro F1 cao nhất |
-| Chỉ số đánh giá | Accuracy, Macro Precision, Macro Recall, Macro F1, Loss |
+| Checkpoint/model selection | Validation Macro F1 cao nhất |
 
-Custom CNN không dùng pretrained weights; ResNet50 và CrossViT có dùng pretrained weights. Vì vậy, đây là so sánh ba cấu hình mô hình và chiến lược học, không phải thí nghiệm tách riêng ảnh hưởng của kiến trúc mạng.
+Custom CNN không dùng pretrained weights; hai mô hình còn lại có dùng. Kết quả so sánh phản ánh cả kiến trúc và chiến lược huấn luyện, không cô lập riêng ảnh hưởng kiến trúc. Cấu hình huấn luyện được giữ nhất quán giữa V1 và V2; không khẳng định môi trường phần cứng/thư viện giống hệt nhau.
 
-## 6. Kết quả thực nghiệm Baseline V1
+## 6. Kết quả thực nghiệm
 
-| Chỉ số | Custom CNN | ResNet50 | CrossViT |
+### 6.1. Baseline V1
+
+| Mô hình | Best epoch | Val Macro F1 (%) | Test Accuracy (%) | Macro Precision (%) | Macro Recall (%) | Macro F1 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Custom CNN | 10 | 46,71 | 71,67 | 54,83 | 48,08 | 49,13 |
+| **ResNet50** | **8** | **92,53** | **96,39** | **96,02** | **92,39** | **94,05** |
+| CrossViT | 4 | 91,83 | 94,30 | 91,47 | 87,11 | 89,06 |
+
+### 6.2. Baseline V2
+
+| Mô hình | Best epoch | Val Macro F1 (%) | Test Accuracy (%) | Macro Precision (%) | Macro Recall (%) | Macro F1 (%) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Custom CNN | 10 | 48,66 | 71,89 | 67,89 | 52,28 | 52,75 |
+| **ResNet50** | **9** | **92,55** | **96,18** | **93,87** | **89,51** | **91,22** |
+| CrossViT | 9 | 89,71 | 92,54 | 88,75 | 84,44 | 85,91 |
+
+| Mô hình | Thay đổi Accuracy (điểm %) | Thay đổi Macro F1 (điểm %) | Thời gian V2 (giây) |
 | --- | ---: | ---: | ---: |
-| Best epoch | 10 | 8 | 4 |
-| Validation Macro F1 (%) | 46,71 | **92,53** | 91,83 |
-| Test Accuracy (%) | 71,67 | **96,39** | 94,30 |
-| Test Macro Precision (%) | 54,83 | **96,02** | 91,47 |
-| Test Macro Recall (%) | 48,08 | **92,39** | 87,11 |
-| Test Macro F1 (%) | 49,13 | **94,05** | 89,06 |
-| Test Loss | 0,7815 | **0,1089** | 0,1793 |
-| Số ảnh dự đoán đúng / 526 | 377 | **507** | 496 |
-| Số ảnh dự đoán sai | 149 | **19** | 30 |
-| Thời gian thực nghiệm (giây) | 225,59 | 458,77 | 316,11 |
+| Custom CNN | +0,22 | +3,62 | 219,38 |
+| ResNet50 | −0,21 | −2,83 | 463,82 |
+| CrossViT | −1,75 | −3,15 | 314,17 |
 
-Thời gian ghi nhận bao gồm vòng lặp huấn luyện, validation, lưu checkpoint và đánh giá cuối cùng; không phải thời gian huấn luyện thuần túy hoặc tốc độ inference. Chưa xác nhận điều kiện GPU và tài nguyên Colab giống nhau giữa mọi lần chạy.
+Thời gian bao gồm huấn luyện, validation, lưu checkpoint và đánh giá cuối, không phải độ trễ inference. Hai tập Test V1/V2 chỉ có 76 ảnh chung (526 và 523 ảnh tương ứng). Các chênh lệch là so sánh mô tả, không phải phép đo nhân quả của data leakage hoặc so sánh trên cùng tập Test.
 
-**Mô hình được chọn: ResNet50**, dựa trên Validation Macro F1 cao nhất. Tập Test được dùng để báo cáo kết quả và phân tích hạn chế, không dùng để chọn checkpoint hoặc mô hình baseline.
+### 6.3. Mô hình cuối cùng — ResNet50 V2
 
-Checkpoint được xuất thành `Project1_Backend/models/selected_model.pth` (khoảng 90,03 MiB), gồm `arch`, `classes`, `state_dict` và `config`.
+ResNet50 được chọn theo Validation Macro F1 92,5469%, cao hơn CrossViT 2,8324 điểm phần trăm. Best checkpoint ở epoch 9. Test metrics không được dùng cho quyết định lựa chọn. Kết quả Test: 503/523 ảnh đúng, 20 ảnh sai.
 
-Kết quả chi tiết nằm trong `Project3_Notebooks/results/`, gồm `history.csv`, `metrics.json`, `classification_report.txt`, `confusion_matrix.csv`, `confusion_matrix.png`, `learning_curve.png`, `test_predictions.csv` cho từng mô hình, cùng `model_comparison.csv` và `model_comparison.png`.
+| Lớp | Precision (%) | Recall (%) | F1 (%) | Support |
+| --- | ---: | ---: | ---: | ---: |
+| Calculus | 92,96 | 100,00 | 96,35 | 66 |
+| Caries | 85,00 | 60,71 | 70,83 | 28 |
+| Gingivitis | 98,38 | 98,38 | 98,38 | 185 |
+| Hypodontia | 96,81 | 100,00 | 98,38 | 182 |
+| Tooth Discoloration | 95,45 | 80,77 | 87,50 | 26 |
+| Ulcers | 94,59 | 97,22 | 95,89 | 36 |
 
-## 7. Cài đặt
+Caries là lớp yếu nhất về recall (17/28 ảnh đúng). Kết quả chi tiết, confusion matrices, learning curves, test predictions và bảng so sánh nằm trong `Project3_Notebooks/results/` và `Project3_Notebooks/results/v2/`.
 
-Các lệnh sau dùng PowerShell tại thư mục gốc repository. Môi trường Windows Python 3.13.5 đã được sử dụng để chạy ứng dụng và kiểm thử. Huấn luyện chính thức được thực hiện trên Google Colab với GPU CUDA. Nên sử dụng môi trường Python riêng để tránh xung đột thư viện với các đồ án khác.
+## 7. Cài đặt và chuẩn bị mô hình
+
+### 7.1. Môi trường
+
+Môi trường đã kiểm thử local: Windows, Python 3.13.5, PyTorch 2.9.1+cpu, torchvision 0.24.1+cpu, timm 1.0.25, FastAPI 0.143.0 và Streamlit 1.65.0. Huấn luyện V2 thực hiện trên Google Colab với Tesla T4. Môi trường Colab chi tiết được lưu trong `results/v2/environment.json`.
 
 ```powershell
+git clone https://github.com/bibo0610/ORAL_PATTERN_PRJ.git
+cd ORAL_PATTERN_PRJ
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m pip check
 ```
 
-Chọn bản PyTorch và torchvision tương thích với hệ điều hành, Python và GPU nếu cần CUDA: <https://pytorch.org/get-started/locally/>. Không cần GPU để chạy ứng dụng inference trên CPU. Các khoảng phiên bản trong `requirements.txt` không phải bản khóa đầy đủ môi trường thực nghiệm.
+`requirements-tested.txt` ghi nhận phiên bản trực tiếp đã kiểm thử, không phải lock file đầy đủ. Có thể dùng nó thay cho `requirements.txt` khi cần bám sát phiên bản local. Chọn cặp torch/torchvision phù hợp CPU hoặc CUDA theo [hướng dẫn PyTorch](https://pytorch.org/get-started/locally/). Không cần GPU cho inference.
 
-### 7.1. Chuẩn bị dataset (chỉ cần khi tái lập thực nghiệm)
+### 7.2. Checkpoint triển khai
 
-Tải và giải nén dataset từ nguồn Kaggle ở mục 4. Chép các ảnh đã lựa chọn vào `Project3_Notebooks/data/raw/`, gồm đúng sáu thư mục theo thứ tự lớp đã công bố. Dùng các nhánh `caries original data set`, `ulcer original dataset`, `tooth discoloration original dataset`; với calculus, gingivitis và hypodontia cần kiểm tra nguồn gốc nhánh dữ liệu. Không sao chép nhánh Object Detection hoặc augmented.
+Nếu chỉ chạy ứng dụng, không cần tải dataset hay huấn luyện lại. Cần lấy gói `ORAL_PATTERN_V2_EXPORT.zip` từ bản sao lưu riêng của đồ án (chưa có đường dẫn tải công khai được xác nhận), giải nén vào thư mục riêng và lấy hai file từ `Project3_Notebooks/final_model_v2/`:
 
-`data/processed/` chỉ chứa các CSV, không nhân bản ảnh. Notebook 01 không phụ thuộc `data_org` hoặc tự tải lại dataset. Khi tái lập Baseline V1, sử dụng đúng tập ảnh và manifest đã lưu. Nếu cần thay đổi dữ liệu hoặc tạo lại manifest, sao lưu bản baseline trước, xác minh hash và không trộn kết quả từ hai cách chia dữ liệu khác nhau.
+- `selected_model.pth` (~90,03 MiB)
+- `selected_model_metadata.json`
 
-### 7.2. Chuẩn bị checkpoint triển khai
+Đặt cả hai vào `Project1_Backend/models/`. Metadata có thể đã có trong repository; dùng bản khớp với checkpoint V2. Không thay bằng checkpoint V1 hoặc gọi `export_best()` của baseline V1 để triển khai V2.
 
-Nếu chỉ chạy sản phẩm, không cần tải toàn bộ dataset hoặc huấn luyện lại ba mô hình. Lấy checkpoint đã huấn luyện từ bản sao lưu đi kèm đồ án và đặt tại:
+Kiểm tra SHA-256 tại thư mục gốc:
 
-```text
-Project1_Backend/models/selected_model.pth
+```powershell
+(Get-FileHash .\Project1_Backend\models\selected_model.pth -Algorithm SHA256).Hash
 ```
 
-Nếu đã có cả ba checkpoint và kết quả thực nghiệm trong đúng thư mục, có thể xuất lại mô hình bằng Notebook 05 hoặc hàm `export_best()` trong `training.py` (không cần train lại).
+Giá trị checkpoint V2 chính thức:
 
-Không có checkpoint mặc định đi kèm repository Git. Backend yêu cầu checkpoint định dạng mới hợp lệ; không sử dụng mô hình legacy hoặc fallback về đồ án cũ. Có thể chỉ định checkpoint khác bằng biến môi trường `ORAL_MODEL_PATH` nếu cần kiểm thử.
+```text
+f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf
+```
+
+Gói ZIP ban đầu gồm 58 file (57 file được liệt kê trong export manifest và chính manifest), dung lượng 200,49 MiB; SHA-256:
+
+```text
+d41cc332dcdb17186aaad59d4837e58459e056aa3e3ea2c12c5af5586d46300a
+```
+
+Backend mặc định yêu cầu metadata V2, kiểm tra hash checkpoint, kiến trúc, thứ tự lớp và fingerprint dataset. `ORAL_MODEL_PATH` cho phép kiểm thử với checkpoint tùy chỉnh; nếu không có metadata tương ứng thì phiên bản được ghi nhận là `unknown`. Chỉ tải checkpoint từ nguồn đáng tin cậy.
 
 ## 8. Chạy ứng dụng
 
-### 8.1. Backend (Terminal 1)
+Mở hai terminal tại thư mục gốc repository, kích hoạt cùng môi trường Python.
 
-Từ thư mục gốc:
+**Terminal 1 — FastAPI**
 
 ```powershell
-cd Project1_Backend
-python -m uvicorn main:app --host 127.0.0.1 --port 8000
+Remove-Item Env:ORAL_MODEL_PATH -ErrorAction SilentlyContinue
+python -m uvicorn main:app --app-dir Project1_Backend --host 127.0.0.1 --port 8000
 ```
 
 - Swagger UI: <http://127.0.0.1:8000/docs>
-- Health check: <http://127.0.0.1:8000/health>
+- Health: <http://127.0.0.1:8000/health>
+- Model information: <http://127.0.0.1:8000/model-info>
 
-Kết quả health check khi chạy checkpoint ResNet50 Baseline V1:
+Chờ Backend khởi động hoàn tất và giữ terminal đang chạy.
 
-```json
-{
-  "status": "ok",
-  "model": "resnet50",
-  "model_source": "new_experiment"
-}
-```
-
-Khởi động lại Backend sau khi thay checkpoint.
-
-### 8.2. Frontend (Terminal 2)
-
-Giữ Backend đang chạy, mở terminal khác tại thư mục gốc:
+**Terminal 2 — OralScan AI**
 
 ```powershell
-python -m streamlit run Project2_Frontend/app.py
+python -m streamlit run .\Project2_Frontend\app.py --server.port 8501
 ```
 
-Truy cập <http://localhost:8501>, tải ảnh và nhấn **Phân loại**. Có thể thay địa chỉ Backend bằng biến môi trường `ORAL_API_URL`.
+Truy cập <http://localhost:8501>. Tải ảnh và nhấn **Phân tích hình ảnh**. Giao diện hiển thị nhóm dự đoán, điểm Softmax và phân bố điểm sáu lớp; các chỉ số thực nghiệm chi tiết được giữ ở API và tài liệu thay vì hiển thị trên màn hình chính. Có thể đổi địa chỉ Backend bằng `ORAL_API_URL`.
 
-## 9. REST API
+## 9. REST API (v2.0.0)
 
 | Method | Endpoint | Chức năng |
 | --- | --- | --- |
-| GET | `/health` | Trạng thái và thông tin mô hình đang sử dụng. |
-| GET | `/classes` | Danh sách sáu lớp, class ID và tên tiếng Việt. |
-| POST | `/predict` | Nhận ảnh qua multipart/form-data với trường `file` và trả về kết quả JSON. |
+| GET | `/health` | Trạng thái, phiên bản model/dataset, metadata verification và thiết bị |
+| GET | `/classes` | Class ID, nhãn và tên tiếng Việt |
+| GET | `/model-info` | Fingerprints, số tham số, tiêu chí lựa chọn và số liệu đánh giá đã lưu |
+| POST | `/predict` | Nhận ảnh multipart/form-data (`file`) và trả JSON |
 
-Định dạng được hỗ trợ: JPEG, PNG, WEBP. Giới hạn file ảnh: 10 MiB. Giới hạn độ phân giải: 25 megapixel.
+Ảnh hỗ trợ JPEG, PNG, WEBP; giới hạn 10 MiB và 25 megapixel. HTTP 400: ảnh không hợp lệ; 413: vượt giới hạn file/pixel khi mở được ảnh; 415: định dạng không hỗ trợ; 422: thiếu trường bắt buộc hoặc request không hợp lệ.
 
-| HTTP status | Ý nghĩa |
-| --- | --- |
-| 200 | Thành công. |
-| 400 | Ảnh không hợp lệ hoặc không giải mã được. |
-| 413 | Vượt giới hạn kích thước file hoặc số pixel (khi ảnh được mở và kiểm tra thành công). |
-| 415 | Định dạng ảnh không được hỗ trợ. |
-| 422 | Thiếu trường file bắt buộc hoặc request không hợp lệ. |
-
-JSON từ `/predict` chứa `model`, `model_source`, `prediction`, `scores` và `disclaimer`. Mỗi mục dự đoán có `class_id`, `label`, `label_vi` và `score`; `scores` chứa sáu lớp được sắp xếp theo điểm Softmax giảm dần.
-
-Kiểm thử chức năng bằng ảnh `(27).jpg` thuộc lớp calculus đã cho kết quả ResNet50 dự đoán `calculus` với điểm Softmax 0,8760676384 (87,61%). Swagger và Streamlit cho kết quả nhất quán. Đây là kiểm thử chức năng trên một ảnh, không phải đánh giá tổng quát hóa hoặc chẩn đoán lâm sàng.
-
-## 10. Chạy notebook và tái lập thực nghiệm
-
-Cài kernel và mở JupyterLab từ thư mục gốc nếu chạy local:
+Ví dụ gọi API từ PowerShell:
 
 ```powershell
-python -m ipykernel install --user --name oral-pattern --display-name "Python (Oral Pattern)"
-python -m jupyterlab
+curl.exe -F "file=@D:\path\to\image.jpg" http://127.0.0.1:8000/predict
 ```
+
+Response gồm `model`, `model_source`, `model_version`, `dataset_version`, `prediction`, `scores`, `disclaimer`. Mỗi mục điểm có `class_id`, `label`, `label_vi`, `score`. Sáu điểm được sắp xếp giảm dần và tổng xấp xỉ 1. Một lần kiểm thử ảnh Calculus V2 cho điểm Softmax 99,3749%; đây chỉ là ví dụ kiểm thử chức năng, không phải độ chính xác lâm sàng.
+
+## 10. Notebook và khả năng tái lập
 
 | Notebook | Nội dung |
 | --- | --- |
-| `01_data_preparation.ipynb` | Kiểm tra dữ liệu, EDA, làm sạch, chia tập và kiểm tra batch. |
-| `02_custom_cnn.ipynb` | Huấn luyện và đánh giá Custom CNN. |
-| `03_resnet50.ipynb` | Huấn luyện và đánh giá ResNet50. |
-| `04_crossvit.ipynb` | Huấn luyện và đánh giá CrossViT. |
-| `05_model_evaluation.ipynb` | Tổng hợp kết quả, phân tích lỗi, lựa chọn và xuất checkpoint. |
+| `01_data_preparation.ipynb` | Kiểm tra, EDA, làm sạch và chia V1 |
+| `02_custom_cnn.ipynb` | Custom CNN V1 |
+| `03_resnet50.ipynb` | ResNet50 V1 |
+| `04_crossvit.ipynb` | CrossViT V1 |
+| `05_model_evaluation.ipynb` | So sánh và lựa chọn baseline V1 |
+| `06_dataset_quality_audit.ipynb` | Kiểm tra ảnh gần trùng và nguy cơ leakage |
+| `07_group_based_dataset_split.ipynb` | Gom nhóm, chia tập và đóng băng V2 |
+| `08_baseline_retraining_v2.ipynb` | Huấn luyện lại, đánh giá, lựa chọn và export V2 |
 
-Trên Colab, bật GPU CUDA cho notebook 02–04, mount Google Drive, giải nén bản sao `Project3_Notebooks` đã chuẩn bị, cài `timm==1.0.25` và kiểm tra đường dẫn cùng manifest trước khi train. Sau mỗi thực nghiệm, sao lưu checkpoint và thư mục kết quả về Drive. Notebook 05 chỉ cần khôi phục các kết quả đã lưu, không cần huấn luyện lại.
+Để tái lập, tải dữ liệu Kaggle, chuẩn bị đúng các ảnh đã lựa chọn trong `Project3_Notebooks/data/raw/` theo đường dẫn tương đối của manifest. Không dùng các nhánh augmented hoặc Object Detection. Kiểm tra file ảnh thực tế và fingerprint trước khi chạy. Dùng GPU Colab cho huấn luyện chính thức; điều chỉnh đường dẫn Drive theo môi trường. Notebook 08 dùng workspace thực nghiệm riêng để giữ nguyên V1. Không chạy đè kết quả hoặc checkpoint chính thức.
 
-Các đường dẫn local và Google Drive trong notebook có thể cần điều chỉnh theo môi trường chạy. `run_experiment()` ghi kết quả theo tên kiến trúc; chạy lại có thể ghi đè baseline. Hãy sao lưu checkpoint, manifest và thư mục kết quả trước khi thực hiện thí nghiệm mới.
+Fingerprint SHA-256 của các file đóng băng:
+
+```text
+manifest.csv
+b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616
+
+manifest_v2.csv
+6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd
+
+duplicate_groups_v2.csv
+ef2cc3e76994b4ac0d03387ad48416c1c044f80d6cfac0cc9749801c77d92b2c
+```
+
+Hash manifest xác nhận nội dung file CSV chứ không tự xác nhận tất cả ảnh trên đĩa. Giữ nguyên byte và kiểu xuống dòng của CSV khi sao chép; việc tự động đổi LF/CRLF có thể làm sai fingerprint.
+
+Notebook 06–07 đã loại output hình ảnh nhúng để giảm dung lượng; mã nguồn, Markdown và bản đầy đủ được lưu riêng. Các file kết quả thực nghiệm không bị thay đổi bởi thao tác này.
 
 ## 11. Kiểm thử hệ thống
 
-Tại thư mục gốc:
+Sau khi chuẩn bị checkpoint và metadata V2 cùng các manifest, chạy:
 
 ```powershell
-python -m pytest tests -v
+python -m pytest .\tests\test_project.py -v --durations=13
 ```
 
-Kết quả ghi nhận: **8 passed in 13.10s** trên môi trường đã chuẩn bị checkpoint ResNet50.
+Kết quả ghi nhận trong môi trường phát triển: **13/13 automated tests PASS**, **8/8 manual end-to-end tests PASS** theo kiểm thử của nhóm phát triển.
 
-| Test case | Nội dung |
+| Test | Nội dung |
 | --- | --- |
-| TC01 — `test_api_real_cnn` | Kiểm tra API với Custom CNN, cấu trúc điểm Softmax và lỗi HTTP 400/413/422. |
-| TC02 — `test_layout_and_split` | Kiểm tra cấu trúc dữ liệu, loại ảnh trùng cùng nhãn và chia tập. |
-| TC03 — `test_train_eval_export` | Kiểm tra huấn luyện/đánh giá trên dữ liệu tổng hợp và từ chối so sánh thiếu thực nghiệm. |
-| TC04 — `test_reject_augmented_and_missing_classes` | Từ chối thư mục augmented và cấu trúc thiếu lớp. |
-| TC05 — `test_api_selected_resnet50` | Tải checkpoint ResNet50 thực tế và kiểm tra cấu trúc kết quả inference. |
-| TC06 — `test_reject_unsupported_image` | Kiểm tra HTTP 415 với ảnh BMP. |
-| TC07 — `test_remove_conflicting_labels` | Loại toàn bộ ảnh trùng nội dung chính xác nhưng khác nhãn. |
-| TC08 — `test_compare_and_export_best` | Kiểm tra lựa chọn theo Validation Macro F1 và sao chép checkpoint giả lập. |
+| TC01 | API integration với Custom CNN tổng hợp, HTTP 400/413/422 |
+| TC02 | Dataset layout, exact duplicate removal, split |
+| TC03 | Training/evaluation trên dataset tổng hợp |
+| TC04 | Từ chối cấu trúc dataset sai |
+| TC05 | Checkpoint ResNet50 V2, metadata, endpoints và consistency |
+| TC06 | Từ chối BMP (HTTP 415) |
+| TC07 | Loại ảnh trùng chính xác khác nhãn |
+| TC08 | Model selection theo validation và export checkpoint |
+| TC09 | Từ chối checkpoint hash mismatch |
+| TC10 | Từ chối metadata thiếu hoặc không nhất quán |
+| TC11 | Fingerprint Dataset V2, phân bố và group disjointness |
+| TC12 | Custom checkpoint không bị gắn nhầm V2 |
+| TC13 | Từ chối ảnh vượt 25 megapixel |
 
-TC05 sẽ bị bỏ qua nếu thiếu `selected_model.pth`. Các fixture tổng hợp và checkpoint giả lập chỉ phục vụ kiểm thử chức năng, không phải số liệu đánh giá chất lượng mô hình.
+TC05 yêu cầu checkpoint V2 thật và metadata; TC11 yêu cầu hai CSV V2 đóng băng. Các test tổng hợp không dùng để đánh giá độ chính xác mô hình. Test metadata kiểm tra số liệu đã lưu, không tái chạy toàn bộ tập Test.
 
-Kiểm thử thủ công đã thực hiện: nhận dạng qua Swagger và Streamlit, đối chiếu JSON, xử lý Backend mất kết nối và khôi phục hoạt động khi khởi động lại Backend.
+Kiểm thử thủ công: kết nối Backend, upload/phân loại, đổi ảnh, xóa ảnh, phân loại ảnh mới, Backend offline, recovery, đối chiếu API–Frontend trên cùng ảnh. Các bài E2E không phải bộ test tự động.
 
 ## 12. Hạn chế và hướng phát triển
 
-- Chưa loại trừ near-duplicate images, ảnh cùng bệnh nhân hoặc ảnh đã augmentation từ nguồn dữ liệu; chưa xác minh nhãn bởi chuyên gia nha khoa.
-- Dataset mất cân bằng lớp, đặc biệt ở Caries và Tooth Discoloration. ResNet50 vẫn dự đoán sai 7/29 ảnh Caries trong tập Test.
-- ResNet50 và CrossViT có dấu hiệu overfitting; mới thực nghiệm trên một seed và một cách chia tập.
-- Chưa đánh giá trên bộ dữ liệu độc lập hoặc xác nhận hiệu quả lâm sàng.
-- Điểm Softmax chưa hiệu chuẩn; hệ thống phân loại đơn nhãn, không có lớp khỏe mạnh hoặc ngoài phạm vi.
-- Hướng nghiên cứu tiếp theo: kiểm tra ảnh gần trùng và chia tập theo nhóm nếu có thông tin phù hợp; class-weighted loss, augmentation chỉ trên Train, regularization, early stopping, Grad-CAM, temperature scaling trên Validation và đo tốc độ inference.
-
-Các hướng trên chưa được thực nghiệm trong Baseline V1. Nếu thay đổi cách chia dữ liệu, cần xây dựng lại baseline trên cùng split mới để so sánh công bằng; không dùng tập Test hiện tại để điều chỉnh mô hình rồi coi kết quả trên chính tập đó là đánh giá độc lập.
+- V2 giảm nguy cơ rò rỉ nhưng vẫn còn ứng viên gần trùng chưa xác minh; không có patient ID để chứng minh độc lập ở cấp bệnh nhân.
+- Dataset mất cân bằng, đặc biệt Caries và Tooth Discoloration; recall Caries của ResNet50 V2 chỉ 60,71%.
+- Có dấu hiệu overfitting; mỗi phiên bản mới thực nghiệm với một seed và một split.
+- Chưa xác minh độc lập nhãn bởi chuyên gia, chưa đánh giá dataset ngoài và chưa kiểm chứng lâm sàng.
+- Mô hình đơn nhãn, không có Healthy/Unknown; Softmax chưa hiệu chuẩn.
+- Hướng phát triển: xác minh near-duplicates còn lại, patient-level split khi có ID, đánh giá ngoài, augmentation chỉ trên Train, class weighting, regularization, Grad-CAM, calibration trên Validation và đo latency inference. Đây là đề xuất, không phải các thực nghiệm đã hoàn thành trong V2.
 
 ## 13. Lưu trữ và chia sẻ
 
-Dataset gốc và file trọng số được lưu riêng trên máy thực nghiệm hoặc Google Drive, không đưa vào Git. Giữ bản sao notebook đã chạy, manifest, checkpoint và các kết quả thực nghiệm phục vụ báo cáo. Nếu dataset lớn hơn 20 MB, cung cấp link nguồn theo yêu cầu môn học. Kiểm tra quyền sử dụng và phân phối dữ liệu, đồng thời rà soát notebook output, ảnh minh chứng và metadata trước khi công khai repository.
+Dataset gốc và trọng số được lưu riêng, không nằm trong Git. Gói export V2 bảo toàn ba checkpoint, các kết quả, metadata và bản tổng hợp. Bản notebook đầy đủ được lưu riêng để phục vụ giảng viên kiểm tra khi cần và khi quyền sử dụng cho phép.
+
+Kiểm tra giấy phép dataset, quyền phân phối ảnh răng miệng, thông tin nhận dạng và nội dung notebook/HTML/ảnh minh chứng trước khi công khai. Việc xóa output ở commit mới không xóa nội dung đã có trong lịch sử Git.

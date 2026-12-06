@@ -1,183 +1,370 @@
+"""Minimal Streamlit interface for the Oral Pattern Recognition REST API."""
+
+import hashlib
+import html
+import math
 import os
+from io import BytesIO
 
 import requests
 import streamlit as st
+from PIL import Image, ImageOps
 
-
-# Application configuration
-API_URL = os.getenv(
-    "ORAL_API_URL",
-    "http://127.0.0.1:8000"
-).rstrip("/")
-
+API_URL = os.getenv("ORAL_API_URL", "http://127.0.0.1:8000").rstrip("/")
 MAX_BYTES = 10 * 1024 * 1024
+MAX_PIXELS = 25_000_000
+INFO_TIMEOUT = 5
 REQUEST_TIMEOUT = 60
 SUPPORTED_TYPES = ["jpg", "jpeg", "png", "webp"]
+MODEL_NAMES = {
+    "custom_cnn": "Custom CNN",
+    "resnet50": "ResNet50",
+    "crossvit_9_240": "CrossViT",
+}
+
+CSS = """
+<style>
+.stApp { background: #f3f7f8; }
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stToolbar"] { display: none; }
+.block-container { max-width: 1160px; padding-top: 2.2rem; padding-bottom: 2rem; }
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: #dbe7e8 !important;
+    border-radius: 20px !important;
+    background: #ffffff;
+}
+[data-testid="stFileUploaderDropzone"] {
+    background: #f1faf8;
+    border: 1px dashed #a5cecb;
+    border-radius: 12px;
+}
+.stButton button { border-radius: 10px; font-weight: 600; min-height: 42px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-icon { width:44px; height:44px; border-radius:12px; background:#087f80;
+    display:grid; place-items:center; flex-shrink:0; }
+.brand-name { color:#12383f; font-size:23px; font-weight:750; line-height:1.2; }
+.brand-tag { color:#617780; font-size:12px; margin-top:4px; }
+.connection { display:inline-flex; align-items:center; gap:7px; font-size:13px;
+    font-weight:600; color:#176b59; margin:9px 0 0; }
+.connection.offline { color:#a24939; }
+.connection-dot { width:8px; height:8px; border-radius:50%; background:currentColor; }
+.hero { margin:26px 0 18px; }
+.hero h1 { color:#12383f; font-size:clamp(24px,3vw,35px); line-height:1.25;
+    font-weight:750; margin:0 0 7px; padding:0; letter-spacing:-.6px; }
+.hero p { color:#617780; font-size:15px; margin:0; }
+.panel-title { color:#12383f; font-weight:700; font-size:17px; margin-bottom:4px; }
+.panel-copy { color:#617780; font-size:13px; margin-bottom:12px; }
+.empty-result { min-height:260px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; text-align:center; padding:24px 16px; }
+.empty-icon { width:58px; height:58px; border-radius:18px; background:#e7f4f2;
+    color:#087f80; display:grid; place-items:center; margin-bottom:15px; }
+.empty-title { color:#12383f; font-weight:650; font-size:17px; }
+.empty-copy { color:#617780; font-size:13px; max-width:280px; margin-top:6px; }
+.result-card { background:#e9f5f3; border:1px solid #d4ebe5; border-radius:14px;
+    padding:18px 20px; margin:8px 0 17px; }
+.result-kicker { color:#176b67; font-size:11px; font-weight:700; letter-spacing:.9px; }
+.result-name { color:#12383f; font-size:clamp(23px,2.4vw,30px); font-weight:750;
+    margin-top:7px; line-height:1.2; overflow-wrap:anywhere; }
+.result-en { color:#617780; font-size:13px; margin-top:3px; }
+.result-score { color:#087f80; font-size:37px; font-weight:750; line-height:1.3; margin-top:10px; }
+.result-note { color:#617780; font-size:12px; }
+.score-title { color:#12383f; font-size:14px; font-weight:650; margin:12px 0; }
+.score-row { margin-bottom:12px; }
+.score-label { display:flex; justify-content:space-between; gap:8px; color:#344e56;
+    font-size:13px; margin-bottom:5px; }
+.score-value { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.score-track { height:7px; border-radius:20px; background:#edf2f3; overflow:hidden; }
+.score-fill { height:100%; border-radius:20px; background:#99c5c1; }
+.score-fill.top { background:#087f80; }
+.safety-note { color:#526970; font-size:13px; line-height:1.55; padding:13px 15px;
+    border:1px solid #dce7e8; background:#f9fbfb; border-radius:11px; margin:14px 0 0; }
+.app-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    border-top:1px solid #dce7e8; margin-top:24px; padding-top:14px;
+    font-size:12px; color:#617780; }
+@media(max-width:640px) {
+    .block-container { padding-top:1.5rem; }
+    .hero { margin-top:16px; }
+    .empty-result { min-height:180px; }
+}
+</style>
+"""
+
+SCAN_ICON = """<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>"""
 
 
-# Page configuration
-st.set_page_config(
-    page_title="Nhận dạng bệnh lý răng miệng",
-    page_icon="🦷",
-    layout="centered"
-)
+def get_api_data(endpoint):
+    response = requests.get(
+        f"{API_URL}/{endpoint.lstrip('/')}", timeout=INFO_TIMEOUT
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict):
+        raise ValueError("Invalid API response")
+    return data
+
+
+def get_backend_status():
+    return get_api_data("/health")
+
+
+def get_model_info():
+    return get_api_data("/model-info")
+
+
+def get_supported_classes():
+    return get_api_data("/classes")
 
 
 def predict_image(uploaded):
-    """Send an uploaded image to the REST API."""
-
     response = requests.post(
         f"{API_URL}/predict",
-        files={
-            "file": (
-                uploaded.name,
-                uploaded.getvalue(),
-                uploaded.type or "application/octet-stream"
-            )
-        },
-        timeout=REQUEST_TIMEOUT
+        files={"file": (uploaded.name, uploaded.getvalue(),
+                        uploaded.type or "application/octet-stream")},
+        timeout=REQUEST_TIMEOUT,
     )
-
     response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict):
+        raise ValueError("Invalid prediction response")
+    return data
 
-    return response.json()
+
+def display_api_error(exc):
+    if isinstance(exc, requests.Timeout):
+        st.error("API phản hồi quá thời gian cho phép. Vui lòng thử lại.")
+    elif isinstance(exc, requests.ConnectionError):
+        st.error("Không thể kết nối với Backend. Hãy khởi động FastAPI và nhấn Làm mới.")
+    elif isinstance(exc, requests.HTTPError):
+        response = exc.response
+        if response is None:
+            st.error("API trả về lỗi HTTP.")
+            return
+        messages = {
+            400: "Ảnh không hợp lệ hoặc không thể đọc được.",
+            413: "Ảnh vượt quá giới hạn dung lượng hoặc độ phân giải.",
+            415: "Định dạng ảnh không được hỗ trợ.",
+            422: "Yêu cầu tải ảnh không hợp lệ.",
+        }
+        st.error(messages.get(response.status_code,
+                              f"Backend trả về lỗi HTTP {response.status_code}."))
+    elif isinstance(exc, requests.exceptions.JSONDecodeError):
+        st.error("API trả về JSON không hợp lệ.")
+    elif isinstance(exc, requests.RequestException):
+        st.error("Không thể nhận dữ liệu từ Backend. Vui lòng thử lại.")
+    else:
+        st.error("API trả về dữ liệu không hợp lệ hoặc không nhất quán.")
+
+
+def load_backend():
+    health = get_backend_status()
+    info = get_model_info()
+    classes = get_supported_classes()["classes"]
+    if health["status"] != "ok":
+        raise ValueError("Backend not ready")
+    for field in ("model", "model_source", "model_version", "dataset_version", "metadata_verified"):
+        if health[field] != info[field]:
+            raise ValueError("Inconsistent Backend information")
+    if not isinstance(classes, list) or len(classes) != 6:
+        raise ValueError("Unexpected classes")
+    if len({(item["class_id"], item["label"]) for item in classes}) != 6:
+        raise ValueError("Duplicate classes")
+    if not isinstance(info["checkpoint_sha256"], str) or not info["checkpoint_sha256"]:
+        raise ValueError("Missing checkpoint fingerprint")
+    return health, info, classes
+
+
+def validate_prediction(result, health, classes):
+    for field in ("model", "model_source", "model_version", "dataset_version"):
+        if result[field] != health[field]:
+            raise ValueError("Prediction model information mismatch")
+    scores = result["scores"]
+    if not isinstance(scores, list) or len(scores) != len(classes):
+        raise ValueError("Unexpected number of scores")
+    expected = {(x["class_id"], x["label"], x["label_vi"]) for x in classes}
+    actual = {(x["class_id"], x["label"], x["label_vi"]) for x in scores}
+    if actual != expected:
+        raise ValueError("Unexpected classification labels")
+    values = [float(item["score"]) for item in scores]
+    if not all(math.isfinite(value) and 0 <= value <= 1 for value in values):
+        raise ValueError("Invalid prediction scores")
+    if abs(sum(values) - 1) > 1e-5:
+        raise ValueError("Invalid Softmax normalization")
+    if values != sorted(values, reverse=True) or result["prediction"] != scores[0]:
+        raise ValueError("Invalid prediction ranking")
+
+
+def clear_prediction():
+    st.session_state.pop("prediction_result", None)
+    st.session_state.pop("prediction_context", None)
+
+
+def preview_image(uploaded):
+    """Validate and create a bounded preview; POST uses the original bytes."""
+    if uploaded.size > MAX_BYTES:
+        raise ValueError("Ảnh vượt quá giới hạn 10 MiB.")
+    try:
+        with Image.open(BytesIO(uploaded.getvalue())) as image:
+            if image.format not in ("JPEG", "PNG", "WEBP"):
+                raise ValueError("Chỉ hỗ trợ ảnh JPEG, PNG và WEBP.")
+            if image.width * image.height > MAX_PIXELS:
+                raise ValueError("Ảnh vượt quá giới hạn 25 megapixel.")
+            preview = ImageOps.exif_transpose(image).convert("RGB")
+            preview.thumbnail((1000, 760))
+            return preview
+    except (OSError, Image.DecompressionBombError) as exc:
+        raise ValueError("Không thể đọc ảnh hoặc độ phân giải quá lớn.") from exc
 
 
 def display_result(result):
-    """Display classification results."""
-
     pred = result["prediction"]
-
-    st.subheader("Kết quả dự đoán")
-
-    st.caption(
-        f"Model: {result['model']} — "
-        f"{result['model_source']}"
+    label_vi = html.escape(str(pred["label_vi"]))
+    label = html.escape(str(pred["label"]))
+    score = float(pred["score"])
+    st.markdown(
+        f'<div class="result-card"><div class="result-kicker">NHÓM CÓ ĐIỂM CAO NHẤT</div>'
+        f'<div class="result-name">{label_vi}</div><div class="result-en">{label}</div>'
+        f'<div class="result-score">{score:.2%}</div>'
+        '<div class="result-note">Điểm dự đoán Softmax</div></div>',
+        unsafe_allow_html=True,
     )
-
-    st.write(
-        f"**{pred['label_vi']}** ({pred['label']})"
-    )
-
-    st.metric(
-        "Điểm Softmax",
-        f"{pred['score']:.2%}"
-    )
-
-    st.caption(
-        "Điểm Softmax chưa được hiệu chuẩn; "
-        "không phải xác suất mắc bệnh."
-    )
-
-    # Display scores for all classes
-    for item in result["scores"]:
-        st.progress(
-            float(item["score"]),
-            text=(
-                f"{item['label_vi']}: "
-                f"{item['score']:.2%}"
-            )
+    rows = []
+    for index, item in enumerate(result["scores"]):
+        name = html.escape(str(item["label_vi"]))
+        value = float(item["score"])
+        fill_class = "score-fill top" if index == 0 else "score-fill"
+        rows.append(
+            f'<div class="score-row"><div class="score-label"><span>{name}</span>'
+            f'<span class="score-value">{value:.2%}</span></div>'
+            f'<div class="score-track" role="progressbar" aria-label="{name}" '
+            f'aria-valuemin="0" aria-valuemax="100" aria-valuenow="{value*100:.4f}">'
+            f'<div class="{fill_class}" style="width:{value*100:.5f}%"></div></div></div>'
         )
+    st.markdown('<div class="score-title">Phân bố điểm dự đoán</div>' + ''.join(rows),
+                unsafe_allow_html=True)
+    st.caption("Điểm Softmax chưa được hiệu chuẩn lâm sàng; không phải xác suất mắc bệnh.")
 
-    # Display the original API response
-    with st.expander("JSON trả về từ API"):
-        st.json(result)
+
+def display_empty_result(online):
+    message = ("Tải ảnh và nhấn Phân tích hình ảnh để xem kết quả." if online else
+               "Kết nối Backend để bắt đầu phân tích hình ảnh.")
+    st.markdown(
+        f'<div class="empty-result"><div class="empty-icon">{SCAN_ICON}</div>'
+        '<div class="empty-title">Chưa có kết quả</div>'
+        f'<div class="empty-copy">{message}</div></div>',
+        unsafe_allow_html=True,
+    )
 
 
 def main():
+    st.set_page_config(page_title="OralScan AI", page_icon="🦷", layout="wide",
+                       initial_sidebar_state="collapsed")
+    st.markdown(CSS, unsafe_allow_html=True)
 
-    # Application header
-    st.title("Nhận dạng bệnh lý răng miệng")
-
-    st.caption(
-        "Nhận dạng mẫu · "
-        "6 nhóm bệnh lý / tình trạng răng miệng"
-    )
-
-    st.warning(
-        "Demo học thuật, không dùng để chẩn đoán y khoa. "
-        "Mô hình không có lớp khỏe mạnh "
-        "hoặc không xác định."
-    )
-
-    # Image upload
-    uploaded = st.file_uploader(
-        "Tải ảnh răng miệng",
-        type=SUPPORTED_TYPES
-    )
-
-    if uploaded is None:
-        return
-
-    # Validate image size
-    if uploaded.size > MAX_BYTES:
-        st.error("Ảnh vượt quá giới hạn 10 MiB.")
-        return
-
-    # Display the uploaded image
-    try:
-        st.image(
-            uploaded.getvalue(),
-            caption="Ảnh đầu vào"
+    brand, status, refresh = st.columns([5, 2, 1], vertical_alignment="center")
+    with brand:
+        st.markdown(
+            f'<div class="brand"><div class="brand-icon" style="color:#fff">{SCAN_ICON}</div>'
+            '<div><div class="brand-name">OralScan AI</div>'
+            '<div class="brand-tag">Intelligent oral image recognition</div></div></div>',
+            unsafe_allow_html=True,
         )
+    with refresh:
+        st.button("Làm mới", width="stretch", help="Kiểm tra lại kết nối Backend")
 
-    except Exception:
-        st.error("Không thể hiển thị ảnh.")
-        return
+    online = False
+    health = info = classes = None
+    connection_error = None
+    try:
+        health, info, classes = load_backend()
+        online = True
+    except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
+        connection_error = exc
+        clear_prediction()
 
-    # Classification
-    if st.button("Phân loại", type="primary"):
+    with status:
+        status_class = "connection" if online else "connection offline"
+        status_text = "Đã kết nối" if online else "Chưa kết nối"
+        st.markdown(f'<div class="{status_class}"><span class="connection-dot"></span>'
+                    f'{status_text}</div>', unsafe_allow_html=True)
 
-        try:
-            with st.spinner("Đang phân loại..."):
-                result = predict_image(uploaded)
+    st.markdown('<div class="hero"><h1>Nhận dạng bệnh lý răng miệng</h1>'
+                '<p>Phân tích hình ảnh bằng trí tuệ nhân tạo.</p></div>',
+                unsafe_allow_html=True)
+    if connection_error is not None:
+        display_api_error(connection_error)
+    elif not health.get("metadata_verified", False):
+        st.warning("Metadata của checkpoint đang sử dụng chưa được xác thực.")
 
-            display_result(result)
-
-        except requests.Timeout:
-            st.error(
-                "API phản hồi quá thời gian cho phép. "
-                "Vui lòng thử lại."
-            )
-
-        except requests.ConnectionError:
-            st.error(
-                "Không thể kết nối với Backend. "
-                "Hãy kiểm tra FastAPI đã khởi động chưa."
-            )
-
-        except requests.HTTPError as exc:
-
-            response = exc.response
-
-            if response is not None:
-                try:
-                    detail = response.json().get(
-                        "detail",
-                        "Unknown error"
-                    )
-                except (ValueError, AttributeError):
-                    detail = response.reason
-
-                st.error(
-                    f"API Error ({response.status_code}): "
-                    f"{detail}"
-                )
+    left, right = st.columns([1, 1.08], gap="large")
+    result = None
+    with left:
+        with st.container(border=True):
+            st.markdown('<div class="panel-title">01 — Hình ảnh đầu vào</div>'
+                        '<div class="panel-copy">Chọn một ảnh răng miệng rõ nét để phân tích.</div>',
+                        unsafe_allow_html=True)
+            uploaded = st.file_uploader("Tải ảnh răng miệng", type=SUPPORTED_TYPES,
+                                        label_visibility="collapsed", key="oral_image")
+            st.caption("JPEG, PNG, WEBP · Tối đa 10 MiB · 25 megapixel")
+            image_valid = False
+            context = None
+            if uploaded is None:
+                clear_prediction()
             else:
-                st.error("API trả về lỗi HTTP.")
+                try:
+                    preview = preview_image(uploaded)
+                    st.image(preview, caption="Ảnh đầu vào", width="stretch")
+                    image_valid = True
+                except (ValueError, OSError) as exc:
+                    clear_prediction()
+                    st.error(str(exc))
 
-        except requests.exceptions.JSONDecodeError:
-            st.error("API trả về JSON không hợp lệ.")
+            if online and image_valid:
+                context = (API_URL, hashlib.sha256(uploaded.getvalue()).hexdigest(),
+                           info["checkpoint_sha256"], info["model_version"], info["dataset_version"])
+                if st.session_state.get("prediction_context") != context:
+                    clear_prediction()
 
-        except requests.RequestException as exc:
-            st.error(
-                f"Không thể nhận kết quả từ API: {exc}"
-            )
+            if st.button("Phân tích hình ảnh", type="primary", width="stretch",
+                         disabled=not (online and image_valid)):
+                clear_prediction()
+                try:
+                    with st.spinner("Đang phân tích hình ảnh..."):
+                        prediction = predict_image(uploaded)
+                        validate_prediction(prediction, health, classes)
+                    st.session_state["prediction_result"] = prediction
+                    st.session_state["prediction_context"] = context
+                except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
+                    display_api_error(exc)
 
-        except (KeyError, ValueError, TypeError):
-            st.error(
-                "API trả về dữ liệu không hợp lệ."
-            )
+            if online and image_valid and context == st.session_state.get("prediction_context"):
+                result = st.session_state.get("prediction_result")
+
+    with right:
+        with st.container(border=True):
+            st.markdown('<div class="panel-title">02 — Kết quả nhận dạng</div>'
+                        '<div class="panel-copy">Kết quả phân loại từ mô hình đang triển khai.</div>',
+                        unsafe_allow_html=True)
+            if result is None:
+                display_empty_result(online)
+            else:
+                display_result(result)
+
+    st.markdown('<div class="safety-note"><strong>Lưu ý:</strong> Công cụ học tập và nghiên cứu, '
+                'không thay thế chẩn đoán của bác sĩ hoặc nha sĩ. Mô hình chỉ phân loại vào sáu nhóm '
+                'đã học, không hỗ trợ lớp khỏe mạnh hoặc không xác định.</div>',
+                unsafe_allow_html=True)
+    with st.expander("Các nhóm nhận dạng được hỗ trợ"):
+        if online:
+            st.write(" · ".join(item["label_vi"] for item in classes))
+        else:
+            st.caption("Kết nối Backend để xem danh sách nhóm nhận dạng.")
+
+    footer_model = "FastAPI · Streamlit" if not online else (
+        f"Powered by {MODEL_NAMES.get(health['model'], health['model'])} "
+        f"{str(health['model_version']).upper()}"
+    )
+    st.markdown(f'<div class="app-footer"><span>OralScan AI · Academic prototype</span>'
+                f'<span>{html.escape(footer_model)}</span></div>', unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
