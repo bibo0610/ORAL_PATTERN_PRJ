@@ -1,0 +1,7 @@
+,calculus,caries,gingivitis,hypodontia,toothDiscoloration,ulcers
+calculus,66,0,0,0,0,0
+caries,1,17,3,4,1,2
+gingivitis,2,1,182,0,0,0
+hypodontia,0,0,0,182,0,0
+toothDiscoloration,2,1,0,2,21,0
+ulcers,0,1,0,0,0,35

@@ -1,0 +1,4 @@
+arch,result_files,test_images,best_epoch,checkpoint_valid,metrics_valid,confusion_matrix_valid,backup_valid,status
+custom_cnn,7,523,10,True,True,True,True,PASS
+resnet50,7,523,9,True,True,True,True,PASS
+crossvit_9_240,7,523,9,True,True,True,True,PASS

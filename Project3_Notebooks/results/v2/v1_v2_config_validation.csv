@@ -1,0 +1,4 @@
+arch,epochs_match,batch_size_match,learning_rate_match,seed_match,pretrained_setting_match,status
+custom_cnn,True,True,True,True,True,PASS
+resnet50,True,True,True,True,True,PASS
+crossvit_9_240,True,True,True,True,True,PASS

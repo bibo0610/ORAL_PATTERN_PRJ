@@ -1,0 +1,14 @@
+{
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "torchvision": "0.29.1+cu130",
+    "timm": "1.0.25",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "manifest_sha256": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+    "training_source_sha256": "301e0a8f5ba3d468080012f81f255424baa49bfa36304b0a7b3d33a2d95448c6",
+    "modeling_source_sha256": "d33ad41f2104bc505bfe59003428348d2a99188b8aaafc3811d2f48c479fc0ff"
+}

@@ -1,0 +1,5 @@
+metric,v1,v2,delta
+Total retained images,3506,3499,-7
+Training images,2454,2450,-4
+Validation images,526,526,0
+Test images,526,523,-3

@@ -1,0 +1,295 @@
+{
+    "project": "ORAL_PATTERN_PRJ",
+    "export_version": "v2",
+    "manifest_sha256": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+    "selected_arch": "resnet50",
+    "selected_checkpoint_sha256": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf",
+    "file_count": 57,
+    "files": [
+        {
+            "path": "Project3_Notebooks/final_model_v2/final_model_ranking.csv",
+            "size_bytes": 985,
+            "sha256": "bfe15b6603f37070362b0458cf81ba1243fa9a6bc80f416d27c1dcfee3f825c5"
+        },
+        {
+            "path": "Project3_Notebooks/final_model_v2/final_model_selection.md",
+            "size_bytes": 1615,
+            "sha256": "475212372c5f7d903fe09135ecb6709f9cd303088b5b78ff6a4879f847c7309d"
+        },
+        {
+            "path": "Project3_Notebooks/final_model_v2/selected_model.pth",
+            "size_bytes": 94400005,
+            "sha256": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf"
+        },
+        {
+            "path": "Project3_Notebooks/final_model_v2/selected_model_metadata.json",
+            "size_bytes": 3665,
+            "sha256": "88973dd8cd40fbf42307bd61b1913cfe07f1cffe062cfc4542bdaf53d02aa41e"
+        },
+        {
+            "path": "Project3_Notebooks/final_model_v2/selected_model_per_class.csv",
+            "size_bytes": 542,
+            "sha256": "723dc945cf6e7bd6ec3e67401aa46961215b9ffb4fcc89af6c1f49a1aa5bd67f"
+        },
+        {
+            "path": "Project3_Notebooks/models/v2/crossvit_9_240.pth",
+            "size_bytes": 32787045,
+            "sha256": "ecf65d4b7783990a7373d27e65a664a589f36f542e8f135305403df91e31e9fc"
+        },
+        {
+            "path": "Project3_Notebooks/models/v2/custom_cnn.pth",
+            "size_bytes": 1575349,
+            "sha256": "de711f94fd28b9f9fc918659367377e62051143082c271aca2eb08f745839986"
+        },
+        {
+            "path": "Project3_Notebooks/models/v2/resnet50.pth",
+            "size_bytes": 94400005,
+            "sha256": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/checkpoint_hashes.json",
+            "size_bytes": 262,
+            "sha256": "7ac7f62c4251eb73ded00219542194f5da91c88e739400901f146ca9168e8fc1"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/class_error_analysis.csv",
+            "size_bytes": 1868,
+            "sha256": "a9e2c71c4b7640e1bf25d52b1f86f8a2a7afb31245aae7b99fecd6a670c818f3"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/combined_confusion_matrices.png",
+            "size_bytes": 267640,
+            "sha256": "6fdd4ae0b0b8eea002879bbc4fa9cc5b06149233d0d78ef885ec25c9dd669c9c"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/combined_learning_curves.png",
+            "size_bytes": 689362,
+            "sha256": "c152edf40edf1c7f4e9952d95faf364a35b1bde1bf06d5fba9518c0ed8baf011"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/classification_report.txt",
+            "size_bytes": 602,
+            "sha256": "0fb928ce38a559e06f9d0840fbff66159dfd152a6520e910cdebeac31cc6ffb1"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/confusion_matrix.csv",
+            "size_bytes": 209,
+            "sha256": "b096a3624e1071540ee5877ccc8f4ceeaa1748b31fac6c050b83462c2536c680"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/confusion_matrix.png",
+            "size_bytes": 58821,
+            "sha256": "e07ffc4544602eb38a76df3d37b8f72ea2dcf706df12929135908b376415e16b"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/history.csv",
+            "size_bytes": 1971,
+            "sha256": "e49b7fb9f90dae9f6605713ac9c85fd655dffd5ce49e4a7aa521a3927d1065b2"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/learning_curve.png",
+            "size_bytes": 71136,
+            "sha256": "f451d99c289bd22635491c03acea91b284651015b277839c5ebcf7cf851a7c3b"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/metrics.json",
+            "size_bytes": 484,
+            "sha256": "2e8a61e430f62c8c613157879b051fb06948a27a3f7a98ca961cc3d5efd28cb5"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/crossvit_9_240/test_predictions.csv",
+            "size_bytes": 35536,
+            "sha256": "0a8eee3115fa84dc2d9dc60299a3840e20aece1fd94d70130e872c43b53407fc"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/classification_report.txt",
+            "size_bytes": 602,
+            "sha256": "742a82382bbe411a9ad1690962755171f7d79ee07ddcfbc8042f5ecb3b852d38"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/confusion_matrix.csv",
+            "size_bytes": 211,
+            "sha256": "ca568454bdd770c3468ea32adc358e6161afa76ff28adca7d51d852fea647706"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/confusion_matrix.png",
+            "size_bytes": 60484,
+            "sha256": "6cea12b652f8f01ee97f000171bb4338ac2859f7e286cc8a6c8a09418390e5d2"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/history.csv",
+            "size_bytes": 2086,
+            "sha256": "d55328320db87c35bf98ac9c9dc180c53f7a32225d3d38978aafc734e07b8ef5"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/learning_curve.png",
+            "size_bytes": 73226,
+            "sha256": "aa1330cf4492f2e8732d5010758991adb48f4c1bf6a75a1523fa8fdfdde77a15"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/metrics.json",
+            "size_bytes": 481,
+            "sha256": "7040bfcde560b3fa36c057aefb701d7e568519cc4c02222c859c05542b74362e"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/custom_cnn/test_predictions.csv",
+            "size_bytes": 35668,
+            "sha256": "89efeeafb3dd5570822b9397f008659c0cd63d20a3d29dfc992f14e146e53fdf"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/dataset_v1_v2_comparison.csv",
+            "size_bytes": 134,
+            "sha256": "02e22e6d3e85eb44f22f25e411cef8566ac63e9ebaa1d2ae45df8dd1dc968561"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/dataset_v1_v2_distribution.png",
+            "size_bytes": 127265,
+            "sha256": "9ba64db4ae221bd5af017d9c2aa42900f9b52254e9321d944b4ac7b925946c6a"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/environment.json",
+            "size_bytes": 517,
+            "sha256": "109e1104ca683a83eb380c1c74c3ca85faf2e65f488f8a0f1ecc925cf8f4649a"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/model_comparison.csv",
+            "size_bytes": 985,
+            "sha256": "bfe15b6603f37070362b0458cf81ba1243fa9a6bc80f416d27c1dcfee3f825c5"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/model_comparison.png",
+            "size_bytes": 231788,
+            "sha256": "a7fcd683e4f7bcdd3e8ef314a3e5bbf00c1d115c4465c9003db6cacfc4b03ef0"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/model_efficiency_comparison.png",
+            "size_bytes": 187777,
+            "sha256": "067b622c2525eedeb4847dc2e432a0d44dce76a5d3c29f937bcd50793f96a8cc"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/per_class_f1_comparison.csv",
+            "size_bytes": 434,
+            "sha256": "095c72ec99ffbad6b20652692871f48c8580ad589eb9da6bbf9c73147df1b0ad"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/per_class_f1_comparison.png",
+            "size_bytes": 319312,
+            "sha256": "a7c196b54e0bfcbfa20e00e1c2e9346f51a9d275aaf3deb57d8de2ad70fdbe53"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/per_class_metrics.csv",
+            "size_bytes": 1497,
+            "sha256": "e47247f8b93f02c250eddb2924459bb063a3a46bf377160cda7716b7006173ee"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/per_class_recall_comparison.csv",
+            "size_bytes": 388,
+            "sha256": "374758d6d8fef1ffd0ac8c5f7a6ab7d7518b3a4442886567a21792cd7bd4ccbc"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/per_class_recall_comparison.png",
+            "size_bytes": 317211,
+            "sha256": "6510225c5bc58b7bdd2b0fdfe26f49f0d47684d616442b920d35e50dd227cbd1"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/classification_report.txt",
+            "size_bytes": 602,
+            "sha256": "64445e1db3826633f51eff8fd237b512ea65f95dd68d49acb309381cd46ff9d7"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/confusion_matrix.csv",
+            "size_bytes": 209,
+            "sha256": "1a4f170be89d7c8cf5168a6205043545b463a5ba6768e8a161f8a1387dd10449"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/confusion_matrix.png",
+            "size_bytes": 57722,
+            "sha256": "eebacd20c88c836333b620c877aed4b29a75ef0342230eccbbf1c92fff64d934"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/history.csv",
+            "size_bytes": 2083,
+            "sha256": "8295a72cc547d933788d8a8929c62332cb79ea2b7e88fd46150ecc8e7bd470d1"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/learning_curve.png",
+            "size_bytes": 63001,
+            "sha256": "54585e914b008fd0f69c4f7fe38e7b78c2155a9df77db2ad965d89612e1b1863"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/metrics.json",
+            "size_bytes": 478,
+            "sha256": "48bcd6f8cdd40c4244454c169f0884c855fef15d711fba62760039c17b607450"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/resnet50/test_predictions.csv",
+            "size_bytes": 35416,
+            "sha256": "8c0f522a3f4e287712f44185f81f8b4af43c04ff3449266ca2a14693c201a871"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/training_validation.csv",
+            "size_bytes": 250,
+            "sha256": "31b55baa57ad302cac14294c41cbf0bed3821ed9c1e2d2bae6be2a24d83dad60"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_v2_comparison_metadata.json",
+            "size_bytes": 1007,
+            "sha256": "8c5a7f15965ad0c791a373017e19e29b37937ed172f3d5fb5af47854746ae463"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_v2_config_validation.csv",
+            "size_bytes": 223,
+            "sha256": "647530846909864e1d29404a1336fa2e96139d73dde8bf2096ed0470ef45fc78"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_comparison.csv",
+            "size_bytes": 1647,
+            "sha256": "4d151947c5a02b68e1371eef352988b113fe708e8cfbc3083963a2b87a5d72a6"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_metric_changes.png",
+            "size_bytes": 180975,
+            "sha256": "9ab0c56f413b4e0a9d39e2bdfae021ccf939b810ff9da0f46dca8e67b929fc9e"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_per_class.csv",
+            "size_bytes": 3664,
+            "sha256": "903db76eb30712a5cc0eec864a01645852d0c41b3e1c87d45a63ad814e10eb8e"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_per_class_f1.png",
+            "size_bytes": 492876,
+            "sha256": "165eed50e55001ff7c97d8241d5a52bb9b08380069e6b02f4971491d09759331"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_performance.png",
+            "size_bytes": 389654,
+            "sha256": "90ff201a02c9353ab3a74e81dc997161234313d3a9f474fada2b471e65bd5228"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/v1_vs_v2_validation_macro_f1.png",
+            "size_bytes": 159280,
+            "sha256": "1dff8fd9f237ce3161e8ba3124742d935105ee68564b110a71b37490f477372b"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/validated_model_metrics.csv",
+            "size_bytes": 1070,
+            "sha256": "4dbd32f7f14956659bf8544e7491bd95bd17047e4371da4ad915ea26853b18dc"
+        },
+        {
+            "path": "Project3_Notebooks/results/v2/validation_macro_f1_ranking.png",
+            "size_bytes": 136640,
+            "sha256": "a2780ae7afb71882a84af43cf4119a0b4ac01925e8738d9d0b2826af72e0ee88"
+        },
+        {
+            "path": "experiment_summary.json",
+            "size_bytes": 13009,
+            "sha256": "4e73bac98d1e4f72401e727124eff533a492f5442652cdc66e61783985f1a0b2"
+        },
+        {
+            "path": "experiment_summary.md",
+            "size_bytes": 2498,
+            "sha256": "988059f48d4dc883a31b71a780a7b328b1f87f1855b936a4dcec574c97e87def"
+        }
+    ]
+}

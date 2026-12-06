@@ -1,0 +1,23 @@
+{
+    "v1_manifest_sha256": "b5fcbd28a69ae17f6c54d127bbe9fcf48a569e487a923fbca5eef9eee30d1616",
+    "v2_manifest_sha256": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+    "v1_total_images": 3506,
+    "v2_total_images": 3499,
+    "excluded_images": 7,
+    "v1_test_images": 526,
+    "v2_test_images": 523,
+    "shared_test_images": 76,
+    "identical_test_sets": false,
+    "configuration_validation": "PASS",
+    "detailed_audit_csvs_available": false,
+    "model_selection_metric": "val_macro_f1",
+    "limitations": [
+        "V1 and V2 use different evaluation splits.",
+        "Performance changes are descriptive and do not establish causality.",
+        "Residual unverified near-duplicate candidates may remain.",
+        "Patient-level independence has not been established.",
+        "Experiments use one random seed.",
+        "Library and runtime equivalence between V1 and V2 has not been fully established.",
+        "Results do not establish clinical validity."
+    ]
+}
