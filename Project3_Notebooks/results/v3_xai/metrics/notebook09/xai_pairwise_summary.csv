@@ -1,0 +1,4 @@
+method_pair,samples,valid_pairs,mean_cosine_similarity,std_cosine_similarity,mean_absolute_difference,mean_peak_distance_px
+Grad-CAM vs Grad-CAM++,6,6,0.9797088399827047,0.03530444247312911,0.033272411596650876,23.77732346398793
+Grad-CAM vs Occlusion Sensitivity,6,6,0.5512574470797643,0.12421966694837913,0.1739821583032608,67.64693078726408
+Grad-CAM++ vs Occlusion Sensitivity,6,6,0.5527771135817016,0.1195141317384391,0.1892205278078715,89.12170640717865

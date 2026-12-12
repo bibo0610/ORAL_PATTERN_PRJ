@@ -1,0 +1,221 @@
+{
+    "notebook": "09_xai_methods.ipynb",
+    "experiment_version": "v3_xai",
+    "dataset_version": "v2",
+    "model_version": "v2",
+    "architecture": "resnet50",
+    "environment": {
+        "experiment_version": "v3_xai",
+        "dataset_version": "v2",
+        "model_version": "v2",
+        "python": "3.13.5",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "torch": "2.10.0+cpu",
+        "torchvision": "0.25.0+cpu",
+        "timm": "1.0.25",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "matplotlib": "3.10.9",
+        "pillow": "11.3.0",
+        "scikit_learn": "1.8.0",
+        "device": "cpu",
+        "cuda_available": false,
+        "cuda_version": null,
+        "seed": 42
+    },
+    "dataset": {
+        "total_images": 3499,
+        "train_images": 2450,
+        "validation_images": 526,
+        "test_images": 523,
+        "total_groups": 2218,
+        "cross_split_groups": 0,
+        "verified_validation_test_images": 1049
+    },
+    "model": {
+        "parameters": 23520326,
+        "trainable_parameters": 0,
+        "checkpoint_sha256": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf",
+        "manifest_sha256": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+        "groups_sha256": "ef2cc3e76994b4ac0d03387ad48416c1c044f80d6cfac0cc9749801c77d92b2c",
+        "modeling_source_sha256": "9e871bc248e4b479cc31f7bfcf0ea79d540f7d659739cc9f3d76a6c51f261352",
+        "saved_predictions_sha256": "8c0f522a3f4e287712f44185f81f8b4af43c04ff3449266ca2a14693c201a871",
+        "evaluation_mode": true,
+        "retrained": false
+    },
+    "preprocessing": {
+        "resize_shorter_side": 256,
+        "image_size": 224,
+        "mean": [
+            0.485,
+            0.456,
+            0.406
+        ],
+        "std": [
+            0.229,
+            0.224,
+            0.225
+        ]
+    },
+    "configuration": {
+        "seed": 42,
+        "dataset_split": "val",
+        "sample_selection": "One random sample per class",
+        "target_class": "Predicted class",
+        "target_layer": "layer4[-1]",
+        "methods": [
+            "Grad-CAM",
+            "Grad-CAM++",
+            "Occlusion Sensitivity"
+        ],
+        "comparison_resolution": [
+            224,
+            224
+        ],
+        "interpolation": "bilinear",
+        "align_corners": false,
+        "normalization": "min-max",
+        "medium_attribution_threshold": 0.3,
+        "high_attribution_threshold": 0.7,
+        "overlay_alpha": 0.45,
+        "colormap": "jet",
+        "occlusion": {
+            "window_size": 32,
+            "stride": 16,
+            "batch_size": 16,
+            "baseline": 0.0,
+            "baseline_type": "ImageNet mean colour",
+            "num_windows": 169,
+            "primary_metric": "target_logit_drop"
+        }
+    },
+    "results": {
+        "validation_samples": 6,
+        "correct_samples": 6,
+        "incorrect_samples": 0,
+        "total_explanations": 18,
+        "degenerate_maps": 0,
+        "pairwise_comparisons": 18,
+        "valid_pairwise_comparisons": 18,
+        "total_execution_time_s": 97.81321529997513,
+        "method_statistics": [
+            {
+                "method": "Grad-CAM",
+                "samples": 6,
+                "degenerate_maps": 0,
+                "mean_execution_time_s": 0.12961135,
+                "median_execution_time_s": 0.1418743997,
+                "std_execution_time_s": 0.0488709796,
+                "valid_maps": 6,
+                "mean_attribution": 0.1486619016,
+                "mean_positive_coverage_pct": 91.156462585,
+                "mean_medium_coverage_pct": 17.1768707483,
+                "mean_high_coverage_pct": 3.0951052296
+            },
+            {
+                "method": "Grad-CAM++",
+                "samples": 6,
+                "degenerate_maps": 0,
+                "mean_execution_time_s": 0.1106020499,
+                "median_execution_time_s": 0.1266441997,
+                "std_execution_time_s": 0.0372364886,
+                "valid_maps": 6,
+                "mean_attribution": 0.1795132322,
+                "mean_positive_coverage_pct": 99.2346938776,
+                "mean_medium_coverage_pct": 18.6104910714,
+                "mean_high_coverage_pct": 4.9764827806
+            },
+            {
+                "method": "Occlusion Sensitivity",
+                "samples": 6,
+                "degenerate_maps": 0,
+                "mean_execution_time_s": 15.9120526499,
+                "median_execution_time_s": 17.38832925,
+                "std_execution_time_s": 3.8603696276,
+                "valid_maps": 6,
+                "mean_attribution": 0.1673750759,
+                "mean_positive_coverage_pct": 68.8775510204,
+                "mean_medium_coverage_pct": 16.3265306122,
+                "mean_high_coverage_pct": 4.6768707483
+            }
+        ],
+        "pairwise_statistics": [
+            {
+                "method_pair": "Grad-CAM vs Grad-CAM++",
+                "samples": 6,
+                "valid_pairs": 6,
+                "mean_cosine_similarity": 0.97970884,
+                "std_cosine_similarity": 0.0353044425,
+                "mean_absolute_difference": 0.0332724116,
+                "mean_peak_distance_px": 23.777323464
+            },
+            {
+                "method_pair": "Grad-CAM vs Occlusion Sensitivity",
+                "samples": 6,
+                "valid_pairs": 6,
+                "mean_cosine_similarity": 0.5512574471,
+                "std_cosine_similarity": 0.1242196669,
+                "mean_absolute_difference": 0.1739821583,
+                "mean_peak_distance_px": 67.6469307873
+            },
+            {
+                "method_pair": "Grad-CAM++ vs Occlusion Sensitivity",
+                "samples": 6,
+                "valid_pairs": 6,
+                "mean_cosine_similarity": 0.5527771136,
+                "std_cosine_similarity": 0.1195141317,
+                "mean_absolute_difference": 0.1892205278,
+                "mean_peak_distance_px": 89.1217064072
+            }
+        ]
+    },
+    "implementation_validation": {
+        "gradcam_max_raw_cam_error": 1.9073486328125e-06,
+        "gradcam_max_normalized_cam_error": 1.1920928955078125e-07,
+        "max_logit_reconstruction_error": 0.0,
+        "gradcam_reproducibility_error": 0.0,
+        "gradcam_pp_reference_error": 0.0,
+        "gradcam_pp_analytical_weight_error": 9.313225746154785e-10,
+        "occlusion_max_serial_logit_error": 4.76837158203125e-07,
+        "reference_map_consistency": true
+    },
+    "occlusion_reference_sample": {
+        "method": "Occlusion Sensitivity",
+        "target_class": "calculus",
+        "window_size": 32,
+        "stride": 16,
+        "baseline": 0.0,
+        "batch_size": 16,
+        "num_windows": 169,
+        "original_score": 0.6828173995018005,
+        "positive_windows": 97,
+        "negative_windows": 72,
+        "zero_windows": 0,
+        "maximum_logit_drop": 2.58445405960083,
+        "minimum_logit_drop": -1.384591817855835,
+        "mean_logit_drop": 0.10515426813498051,
+        "positive_coverage_pct": 58.673469387755105,
+        "high_coverage_pct": 3.061224489795918,
+        "mean_attribution": 0.1185729131102562,
+        "peak_position_xy": [
+            112,
+            0
+        ],
+        "prediction_changes": 27,
+        "execution_time_s": 8.20239150011912,
+        "degenerate": false
+    },
+    "limitations": [
+        "Only six validation samples are evaluated",
+        "No clinically validated lesion localisation annotations",
+        "Method agreement does not establish faithfulness",
+        "Execution times are descriptive measurements",
+        "Occlusion may introduce out-of-distribution inputs",
+        "Attribution coverage depends on normalisation and thresholds",
+        "Test V2 was previously evaluated during model development"
+    ],
+    "dataset_modified": false,
+    "model_retrained": false,
+    "clinical_validation": false,
+    "faithfulness_evaluated": false
+}

@@ -1,0 +1,19 @@
+path,true_label,predicted_label,method_a,method_b,method_pair,cosine_similarity,mean_absolute_difference,peak_distance_px,valid_pair
+calculus/(513).jpg,calculus,calculus,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.9835679918359018,0.03158694878220558,0.0,True
+calculus/(513).jpg,calculus,calculus,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.6076419744855718,0.12156781554222107,101.82828683622247,True
+calculus/(513).jpg,calculus,calculus,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.594260718325681,0.13969862461090088,101.82828683622247,True
+caries/70.jpg,caries,caries,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.9990066853773945,0.0072523257695138454,0.0,True
+caries/70.jpg,caries,caries,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.33451706663505254,0.13455355167388916,35.77708763999664,True
+caries/70.jpg,caries,caries,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.35092168651034156,0.13135337829589844,35.77708763999664,True
+gingivitis/(2210).jpg,gingivitis,gingivitis,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.998910135911572,0.00651829969137907,0.0,True
+gingivitis/(2210).jpg,gingivitis,gingivitis,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.6289672551876131,0.14530718326568604,44.553338819890925,True
+gingivitis/(2210).jpg,gingivitis,gingivitis,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.6445843844895053,0.1417665034532547,44.553338819890925,True
+hypodontia/(1155).JPG,hypodontia,hypodontia,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.9987183055444664,0.006975485943257809,0.0,True
+hypodontia/(1155).JPG,hypodontia,hypodontia,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.47478146387681164,0.2613975703716278,112.0,True
+hypodontia/(1155).JPG,hypodontia,hypodontia,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.47686684347183844,0.26174062490463257,112.0,True
+toothDiscoloration/161.jpg,toothDiscoloration,toothDiscoloration,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.9892223980268129,0.03769418224692345,0.0,True
+toothDiscoloration/161.jpg,toothDiscoloration,toothDiscoloration,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.6658164656325923,0.16780756413936615,89.09545442950498,True
+toothDiscoloration/161.jpg,toothDiscoloration,toothDiscoloration,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.671512935058918,0.17514409124851227,89.09545442950498,True
+ulcers/206.jpg,ulcers,ulcers,Grad-CAM,Grad-CAM++,Grad-CAM vs Grad-CAM++,0.9088275232000809,0.10960722714662552,142.6639407839276,True
+ulcers/206.jpg,ulcers,ulcers,Grad-CAM,Occlusion Sensitivity,Grad-CAM vs Occlusion Sensitivity,0.5958204566609442,0.2132592648267746,22.627416997969522,True
+ulcers/206.jpg,ulcers,ulcers,Grad-CAM++,Occlusion Sensitivity,Grad-CAM++ vs Occlusion Sensitivity,0.5785161136339251,0.28561994433403015,151.47607071745688,True

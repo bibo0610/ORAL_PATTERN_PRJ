@@ -1,0 +1,7 @@
+path,group_id,true_label,predicted_label,target_class_id,softmax_score,correct
+calculus/(513).jpg,G00098,calculus,calculus,0,0.6828173995018005,True
+caries/70.jpg,G00415,caries,caries,1,0.9999934434890747,True
+gingivitis/(2210).jpg,G00677,gingivitis,gingivitis,2,0.9978311657905579,True
+hypodontia/(1155).JPG,G01315,hypodontia,hypodontia,3,0.9999620914459229,True
+toothDiscoloration/161.jpg,G01898,toothDiscoloration,toothDiscoloration,4,0.9801967144012451,True
+ulcers/206.jpg,G02106,ulcers,ulcers,5,0.8665174245834351,True

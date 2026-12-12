@@ -1,0 +1,4 @@
+method,maximum_absolute_error,verified
+Grad-CAM,0.0,True
+Grad-CAM++,0.0,True
+Occlusion Sensitivity,0.0,True
