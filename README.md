@@ -131,7 +131,7 @@ Tái kiểm tra 523 ảnh Test và chọn 60 ảnh đúng (10 mỗi lớp) cùng
 | Ảnh sai có ít nhất một reference recovery | 8/20 |
 | Reference recoveries trên ảnh bị che | 73/3.380 |
 
-Cosine similarity trung bình giữa bản đồ predicted class và reference class (20 ảnh sai): Grad-CAM 0,3545; Grad-CAM++ 0,9302; Occlusion 0,1954. Khác biệt bản đồ theo lớp không tự chứng minh faithfulness. Phân tích còn gồm confidence, calibration, class-matched comparisons và 8 case studies (4 bản nháp quan sát trực quan, 4 chưa hoàn tất review trực quan).
+Cosine similarity trung bình giữa bản đồ predicted class và reference class (20 ảnh sai): Grad-CAM 0,3545; Grad-CAM++ 0,9302; Occlusion 0,1954. Khác biệt bản đồ theo lớp không tự chứng minh faithfulness. Phân tích còn gồm confidence, calibration, class-matched comparisons và 8 case studies. Bản [nhận xét trực quan bổ sung](Project3_Notebooks/results/v3_xai/metrics/notebook10/case_study_qualitative_review_supplement.csv) đã có đủ 8 trường hợp ở mức bản nháp quan sát, chưa được chuyên gia nha khoa xác nhận. CSV gốc và export manifest của Notebook 10 được giữ nguyên để bảo toàn fingerprint dùng trong Notebook 11.
 
 ### Notebook 11 — Faithfulness Evaluation
 
@@ -241,6 +241,8 @@ duplicate_groups_v2.csv ef2cc3e76994b4ac0d03387ad48416c1c044f80d6cfac0cc9749801c
 
 Giữ nguyên file thực nghiệm và kiểu xuống dòng khi chuyển máy. Hash của manifest không thay thế việc kiểm tra ảnh thực tế.
 
+`experiment_summary.md`, `experiment_summary.json` và `export_manifest.json` ở thư mục gốc là tài liệu lưu trữ tại thời điểm kết thúc thực nghiệm V2, trước khi tích hợp Backend. Các số liệu và fingerprint gốc được giữ nguyên; README này mô tả trạng thái triển khai V3 hiện tại.
+
 ## 11. Kiểm thử
 
 Từ repository root, sau khi chuẩn bị checkpoint V2 và manifest:
@@ -261,7 +263,7 @@ Kết quả ghi nhận trên máy phát triển: **25/25 PASS** (13 regression t
 
 ## 13. Dữ liệu và chia sẻ
 
-Dataset gốc, model weights, private XAI checkpoints và ảnh chứa nội dung bệnh lý được lưu riêng, không đưa lên Git. Kiểm tra quyền phân phối dữ liệu và xóa output chứa ảnh riêng tư trong notebook trước khi công bố. Xóa output ở commit mới không xóa nội dung từng xuất hiện trong lịch sử Git.
+Dataset gốc, model weights và private XAI checkpoints được lưu riêng, không đưa lên Git. Một số notebook vẫn chứa ảnh răng miệng và bản đồ giải thích trong outputs. Quyền phân phối lại các ảnh này chưa được xác minh; cần kiểm tra trước khi tái sử dụng hoặc phân phối. Xóa output ở commit mới không xóa nội dung từng xuất hiện trong lịch sử Git.
 
 ### Tài liệu tham khảo chính
 
