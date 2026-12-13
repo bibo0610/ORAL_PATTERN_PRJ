@@ -1,0 +1,13 @@
+method,score_metric,evaluation_mode,images,mean_reference_minus_predicted,median_reference_minus_predicted
+Grad-CAM,logit,deletion,20,0.3785042748117121,0.3332620023575145
+Grad-CAM,logit,insertion,20,-0.4359503295389004,-0.4615313578862697
+Grad-CAM,softmax,deletion,20,0.048110488771584366,0.0403724323768609
+Grad-CAM,softmax,insertion,20,-0.1388027746800544,-0.15139075867776855
+Grad-CAM++,logit,deletion,20,0.21155841748113743,0.19686030796729026
+Grad-CAM++,logit,insertion,20,-0.6842111421050504,-0.7509754013502971
+Grad-CAM++,softmax,deletion,20,0.04355326022756863,0.014779684207996427
+Grad-CAM++,softmax,insertion,20,-0.19605782566305835,-0.16592317652049832
+Occlusion Sensitivity,logit,deletion,20,0.11019610102521257,0.10856580580584707
+Occlusion Sensitivity,logit,insertion,20,-0.5363701998838224,-0.2922971869120373
+Occlusion Sensitivity,softmax,deletion,20,-0.02908995313842594,-0.039334562466260645
+Occlusion Sensitivity,softmax,insertion,20,-0.08129834699391493,-0.09865979431136779

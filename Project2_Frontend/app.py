@@ -1,11 +1,14 @@
-"""Minimal Streamlit interface for the Oral Pattern Recognition REST API."""
+"""OralScan AI V3 — classification and on-demand explainability."""
 
+import base64
 import hashlib
 import html
 import math
 import os
 from io import BytesIO
 
+import numpy as np
+from matplotlib import colormaps
 import requests
 import streamlit as st
 from PIL import Image, ImageOps
@@ -39,6 +42,15 @@ CSS = """
     border-radius: 12px;
 }
 .stButton button { border-radius: 10px; font-weight: 600; min-height: 42px; }
+.stButton button[kind="primary"], [data-testid="stBaseButton-primary"] {
+    background: #087f80 !important; border-color: #087f80 !important; color: #ffffff !important;
+}
+.stButton button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover {
+    background: #066a6b !important; border-color: #066a6b !important;
+}
+.stButton button[kind="primary"]:disabled, [data-testid="stBaseButton-primary"]:disabled {
+    background: #e1ebeb !important; border-color: #e1ebeb !important; color: #84999b !important;
+}
 .brand { display:flex; align-items:center; gap:12px; }
 .brand-icon { width:44px; height:44px; border-radius:12px; background:#087f80;
     display:grid; place-items:center; flex-shrink:0; }
@@ -69,7 +81,7 @@ CSS = """
 .result-score { color:#087f80; font-size:37px; font-weight:750; line-height:1.3; margin-top:10px; }
 .result-note { color:#617780; font-size:12px; }
 .score-title { color:#12383f; font-size:14px; font-weight:650; margin:12px 0; }
-.score-row { margin-bottom:12px; }
+.score-row { margin-bottom:9px; }
 .score-label { display:flex; justify-content:space-between; gap:8px; color:#344e56;
     font-size:13px; margin-bottom:5px; }
 .score-value { font-variant-numeric:tabular-nums; white-space:nowrap; }
@@ -143,7 +155,8 @@ def display_api_error(exc):
             400: "Ảnh không hợp lệ hoặc không thể đọc được.",
             413: "Ảnh vượt quá giới hạn dung lượng hoặc độ phân giải.",
             415: "Định dạng ảnh không được hỗ trợ.",
-            422: "Yêu cầu tải ảnh không hợp lệ.",
+            409: "Checkpoint hiện tại không hỗ trợ XAI.",
+            422: "Yêu cầu tải ảnh hoặc tham số XAI không hợp lệ.",
         }
         st.error(messages.get(response.status_code,
                               f"Backend trả về lỗi HTTP {response.status_code}."))
@@ -193,7 +206,13 @@ def validate_prediction(result, health, classes):
         raise ValueError("Invalid prediction ranking")
 
 
+def clear_explanation():
+    for key in ("xai_result", "xai_images", "xai_context"):
+        st.session_state.pop(key, None)
+
+
 def clear_prediction():
+    clear_explanation()
     st.session_state.pop("prediction_result", None)
     st.session_state.pop("prediction_context", None)
 
@@ -215,16 +234,20 @@ def preview_image(uploaded):
         raise ValueError("Không thể đọc ảnh hoặc độ phân giải quá lớn.") from exc
 
 
+def format_score(score):
+    return "<0.01%" if 0 < score < 0.00005 else f"{score:.2%}"
+
+
 def display_result(result):
     pred = result["prediction"]
     label_vi = html.escape(str(pred["label_vi"]))
     label = html.escape(str(pred["label"]))
     score = float(pred["score"])
     st.markdown(
-        f'<div class="result-card"><div class="result-kicker">NHÓM CÓ ĐIỂM CAO NHẤT</div>'
+        f'<div class="result-card"><div class="result-kicker">KẾT QUẢ DỰ ĐOÁN</div>'
         f'<div class="result-name">{label_vi}</div><div class="result-en">{label}</div>'
-        f'<div class="result-score">{score:.2%}</div>'
-        '<div class="result-note">Điểm dự đoán Softmax</div></div>',
+        f'<div class="result-score">{html.escape(format_score(score))}</div>'
+        '<div class="result-note">Điểm Softmax</div></div>',
         unsafe_allow_html=True,
     )
     rows = []
@@ -234,14 +257,14 @@ def display_result(result):
         fill_class = "score-fill top" if index == 0 else "score-fill"
         rows.append(
             f'<div class="score-row"><div class="score-label"><span>{name}</span>'
-            f'<span class="score-value">{value:.2%}</span></div>'
+            f'<span class="score-value">{html.escape(format_score(value))}</span></div>'
             f'<div class="score-track" role="progressbar" aria-label="{name}" '
             f'aria-valuemin="0" aria-valuemax="100" aria-valuenow="{value*100:.4f}">'
             f'<div class="{fill_class}" style="width:{value*100:.5f}%"></div></div></div>'
         )
     st.markdown('<div class="score-title">Phân bố điểm dự đoán</div>' + ''.join(rows),
                 unsafe_allow_html=True)
-    st.caption("Điểm Softmax chưa được hiệu chuẩn lâm sàng; không phải xác suất mắc bệnh.")
+    st.caption("Softmax không phải xác suất mắc bệnh.")
 
 
 def display_empty_result(online):
@@ -255,6 +278,144 @@ def display_empty_result(online):
     )
 
 
+# On-demand explanations use the same image and frozen classifier as prediction.
+XAI_METHODS = {
+    "gradcam": ("Grad-CAM", "Nhanh, mặc định; phù hợp để xem giải thích lần đầu."),
+    "gradcam_pp": ("Grad-CAM++", "Phương pháp gradient bổ sung để đối chiếu."),
+    "occlusion": ("Occlusion Sensitivity", "Che từng vùng ảnh; 169 lượt đánh giá ảnh bị che, có thể chạy lâu hơn.")
+}
+XAI_TIMEOUT = (5, 300)
+
+
+def explain_image(uploaded, method):
+    response = requests.post(
+        f"{API_URL}/explain",
+        files={"file": (uploaded.name, uploaded.getvalue(), uploaded.type or "application/octet-stream")},
+        data={"method": method, "alpha": "0.45"},
+        timeout=XAI_TIMEOUT,
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not isinstance(data, dict):
+        raise ValueError("Invalid XAI response")
+    return data
+
+
+def decode_xai_png(encoded):
+    if not isinstance(encoded, str) or len(encoded) > 2_000_000:
+        raise ValueError("Invalid XAI image")
+    with Image.open(BytesIO(base64.b64decode(encoded, validate=True))) as image:
+        if image.format != "PNG" or image.size != (224, 224):
+            raise ValueError("Unexpected XAI image format or dimensions")
+        return image.convert("RGB")
+
+
+def validate_explanation(result, prediction, method, classes):
+    target_id = prediction["prediction"]["class_id"]
+    if result["method"] != method or result["explanation_version"] != "v3_xai":
+        raise ValueError("Unexpected XAI method or version")
+    for field in ("model", "model_version", "dataset_version"):
+        if result[field] != prediction[field]:
+            raise ValueError("XAI model mismatch")
+    if result["image_encoding"] != "base64_png" or (result["image_width"], result["image_height"]) != (224, 224):
+        raise ValueError("Invalid image metadata")
+    # Reuse the prediction contract (the XAI endpoint does not expose model_source).
+    validate_prediction({**result, "model_source": prediction["model_source"]}, prediction, classes)
+    if result["prediction"]["class_id"] != prediction["prediction"]["class_id"]:
+        raise ValueError("Prediction changed between requests")
+    previous = {s["class_id"]: s for s in prediction["scores"]}
+    current = {s["class_id"]: s for s in result["scores"]}
+    if any(not math.isclose(float(current[i]["score"]), float(previous[i]["score"]), rel_tol=1e-4, abs_tol=1e-4) for i in previous):
+        raise ValueError("XAI score mismatch")
+    if result["target"] != current[target_id] or result["target"] != result["prediction"]:
+        raise ValueError("Unexpected XAI target")
+    if result["masked_evaluations"] != (169 if method == "occlusion" else 0):
+        raise ValueError("Unexpected masked evaluation count")
+    if not isinstance(result["degenerate"], bool) or not math.isclose(float(result["overlay_alpha"]), 0.45, abs_tol=1e-6):
+        raise ValueError("Invalid explanation metadata")
+    for field in ("target_logit", "elapsed_seconds", "high_attribution_coverage_pct"):
+        if not math.isfinite(float(result[field])):
+            raise ValueError("Invalid XAI metric")
+    if result["elapsed_seconds"] < 0 or not 0 <= result["high_attribution_coverage_pct"] <= 100:
+        raise ValueError("Invalid XAI metric range")
+    maps = result["attribution_map"]
+    if not isinstance(maps, list) or len(maps) != 224 or any(not isinstance(row, list) or len(row) != 224 for row in maps):
+        raise ValueError("Invalid attribution map dimensions")
+    if any(not isinstance(v, (float, int)) or not math.isfinite(v) or not 0 <= v <= 1 for row in maps for v in row):
+        raise ValueError("Invalid attribution values")
+    return {key: decode_xai_png(result[key]) for key in ("processed_image", "heatmap", "overlay")}
+
+
+def make_local_overlay(processed, attribution_map, alpha):
+    # Match the shared XAI module: per-pixel opacity = alpha * attribution.
+    rgb = np.asarray(processed, dtype=np.float32) / 255.0
+    cam = np.asarray(attribution_map, dtype=np.float32)
+    colors = colormaps["jet"](cam)[..., :3].astype(np.float32)
+    opacity = float(alpha) * cam[..., None]
+    overlay = np.clip((1 - opacity) * rgb + opacity * colors, 0, 1)
+    return Image.fromarray(np.rint(overlay * 255).astype(np.uint8))
+
+
+def display_xai_section(uploaded, prediction, context, classes):
+    with st.container(border=True):
+        st.markdown('<div class="panel-title">03 — Giải thích dự đoán (XAI)</div>', unsafe_allow_html=True)
+        try:
+            capability = get_api_data("/explanation-methods")
+            if not capability["available"]:
+                st.info("XAI chỉ hỗ trợ checkpoint ResNet50 V2 đã xác thực.")
+                return
+            methods = [m for m in XAI_METHODS if m in {item["id"] for item in capability["methods"]}]
+            if not methods:
+                raise ValueError("No supported XAI method")
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                st.info("Backend hiện tại chưa hỗ trợ XAI. Hãy cập nhật Backend V3.")
+            else:
+                display_api_error(exc)
+            return
+        except (requests.RequestException, KeyError, ValueError, TypeError) as exc:
+            display_api_error(exc)
+            return
+        c1, c2 = st.columns(2)
+        method = c1.selectbox("Phương pháp XAI", methods, format_func=lambda m: XAI_METHODS[m][0], key="xai_method")
+        class_labels = {item["class_id"]: item["label_vi"] for item in classes}
+        pred_id = prediction["prediction"]["class_id"]
+        c2.caption("Lớp dự đoán")
+        c2.markdown(f"**{class_labels[pred_id]}**")
+        if method == "occlusion":
+            st.caption("Occlusion có thể mất nhiều thời gian hơn.")
+        request_context = ("predicted_only", context, method, pred_id)
+        if st.session_state.get("xai_context") != request_context:
+            clear_explanation()
+        if st.button("Tạo giải thích", type="primary", key="generate_xai", width="stretch"):
+            clear_explanation()
+            try:
+                with st.spinner("Đang tạo bản đồ giải thích..."):
+                    result = explain_image(uploaded, method)
+                    images = validate_explanation(result, prediction, method, classes)
+                st.session_state["xai_result"] = result
+                st.session_state["xai_images"] = images
+                st.session_state["xai_context"] = request_context
+            except (requests.RequestException, KeyError, ValueError, TypeError, OSError, OverflowError) as exc:
+                display_api_error(exc)
+        if st.session_state.get("xai_context") != request_context:
+            return
+        result = st.session_state["xai_result"]
+        images = st.session_state["xai_images"]
+        st.caption(f"Thời gian xử lý: {result['elapsed_seconds']:.2f} s")
+        if result["degenerate"]:
+            st.warning("Không có bản đồ đóng góp đủ thông tin để hiển thị.")
+            st.image(images["processed_image"], caption="Ảnh sau tiền xử lý (224 × 224)", width=224)
+        else:
+            alpha = st.slider("Độ đậm lớp phủ", 0.0, 1.0, 0.45, 0.05, key="xai_opacity")
+            overlay = images["overlay"] if math.isclose(alpha, 0.45) else make_local_overlay(images["processed_image"], result["attribution_map"], alpha)
+            panels = st.columns(3)
+            for col, image, caption in zip(panels, (images["processed_image"], images["heatmap"], overlay),
+                                           ("Vùng ảnh mô hình sử dụng", "Heatmap", "Ảnh phủ heatmap")):
+                col.image(image, caption=caption, width=280)
+            st.caption("Ảnh được cắt giữa về 224 × 224 pixel. Xanh: đóng góp thấp; đỏ: đóng góp cao. Màu sắc không biểu thị vị trí bệnh đã được xác nhận.")
+
+
 def main():
     st.set_page_config(page_title="OralScan AI", page_icon="🦷", layout="wide",
                        initial_sidebar_state="collapsed")
@@ -265,7 +426,7 @@ def main():
         st.markdown(
             f'<div class="brand"><div class="brand-icon" style="color:#fff">{SCAN_ICON}</div>'
             '<div><div class="brand-name">OralScan AI</div>'
-            '<div class="brand-tag">Intelligent oral image recognition</div></div></div>',
+            '<div class="brand-tag">Nhận dạng ảnh răng miệng · V3</div></div></div>',
             unsafe_allow_html=True,
         )
     with refresh:
@@ -288,7 +449,7 @@ def main():
                     f'{status_text}</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="hero"><h1>Nhận dạng bệnh lý răng miệng</h1>'
-                '<p>Phân tích hình ảnh bằng trí tuệ nhân tạo.</p></div>',
+                '</div>',
                 unsafe_allow_html=True)
     if connection_error is not None:
         display_api_error(connection_error)
@@ -341,29 +502,25 @@ def main():
 
     with right:
         with st.container(border=True):
-            st.markdown('<div class="panel-title">02 — Kết quả nhận dạng</div>'
-                        '<div class="panel-copy">Kết quả phân loại từ mô hình đang triển khai.</div>',
+            st.markdown('<div class="panel-title">02 — Kết quả nhận dạng</div>',
                         unsafe_allow_html=True)
             if result is None:
                 display_empty_result(online)
             else:
                 display_result(result)
 
-    st.markdown('<div class="safety-note"><strong>Lưu ý:</strong> Công cụ học tập và nghiên cứu, '
-                'không thay thế chẩn đoán của bác sĩ hoặc nha sĩ. Mô hình chỉ phân loại vào sáu nhóm '
-                'đã học, không hỗ trợ lớp khỏe mạnh hoặc không xác định.</div>',
+    if result is not None and online and image_valid:
+        display_xai_section(uploaded, result, context, classes)
+
+    st.markdown('<div class="safety-note"><strong>Lưu ý:</strong> Công cụ nghiên cứu, không dùng để chẩn đoán. '
+                'Mô hình chỉ hỗ trợ sáu nhóm, không có lớp khỏe mạnh hoặc không xác định.</div>',
                 unsafe_allow_html=True)
-    with st.expander("Các nhóm nhận dạng được hỗ trợ"):
-        if online:
-            st.write(" · ".join(item["label_vi"] for item in classes))
-        else:
-            st.caption("Kết nối Backend để xem danh sách nhóm nhận dạng.")
 
     footer_model = "FastAPI · Streamlit" if not online else (
         f"Powered by {MODEL_NAMES.get(health['model'], health['model'])} "
         f"{str(health['model_version']).upper()}"
     )
-    st.markdown(f'<div class="app-footer"><span>OralScan AI · Academic prototype</span>'
+    st.markdown(f'<div class="app-footer"><span>OralScan AI · V3</span>'
                 f'<span>{html.escape(footer_model)}</span></div>', unsafe_allow_html=True)
 
 

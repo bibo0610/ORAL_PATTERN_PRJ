@@ -1,0 +1,169 @@
+cohort,true_label,method,score_metric,evaluation_mode,images,mean_random_gain,median_random_gain,mean_morf_lerf_gain,win_rate
+correct_predicted,calculus,Grad-CAM,logit,deletion,10,0.8576285297051072,0.6964776929002254,2.8678566466551274,1.0
+correct_predicted,calculus,Grad-CAM,logit,insertion,10,2.1134396458824627,2.2507464230060577,2.8678566466551274,1.0
+correct_predicted,calculus,Grad-CAM,softmax,deletion,10,0.1309309318684005,0.13210868282588228,0.3377526087465791,0.7
+correct_predicted,calculus,Grad-CAM,softmax,insertion,10,0.22499448908049824,0.21195683293992082,0.3377526087465791,1.0
+correct_predicted,calculus,Grad-CAM++,logit,deletion,10,0.7011459645582363,0.5684663869673385,2.6353651981335133,1.0
+correct_predicted,calculus,Grad-CAM++,logit,insertion,10,2.0374307625077197,2.1490156430460043,2.6353651981335133,1.0
+correct_predicted,calculus,Grad-CAM++,softmax,deletion,10,0.10919966326523436,0.1353302256851083,0.3177174927662441,0.7
+correct_predicted,calculus,Grad-CAM++,softmax,insertion,10,0.22669064170332942,0.22905298241016556,0.3177174927662441,1.0
+correct_predicted,calculus,Occlusion Sensitivity,logit,deletion,10,0.9225466322153807,1.2749242077814416,2.9183528624475,0.8
+correct_predicted,calculus,Occlusion Sensitivity,logit,insertion,10,2.0990177591645622,2.1331450581550597,2.9183528624475,1.0
+correct_predicted,calculus,Occlusion Sensitivity,softmax,deletion,10,0.1327614844965334,0.19960867108765096,0.3667526336144863,0.8
+correct_predicted,calculus,Occlusion Sensitivity,softmax,insertion,10,0.2521639613202725,0.2587624406396034,0.3667526336144863,1.0
+correct_predicted,caries,Grad-CAM,logit,deletion,10,3.263049953577574,2.8402260639821177,5.516722140507772,1.0
+correct_predicted,caries,Grad-CAM,logit,insertion,10,2.5014521502237765,2.6064587011933327,5.516722140507772,1.0
+correct_predicted,caries,Grad-CAM,softmax,deletion,10,0.3900184269084428,0.4055799972063934,0.5302585234029988,1.0
+correct_predicted,caries,Grad-CAM,softmax,insertion,10,0.1801835498403411,0.16442679645644415,0.5302585234029988,0.9
+correct_predicted,caries,Grad-CAM++,logit,deletion,10,3.1402255004807373,2.767478827026207,5.223708878178149,1.0
+correct_predicted,caries,Grad-CAM++,logit,insertion,10,2.3312633409909904,2.3950088545680046,5.223708878178149,0.9
+correct_predicted,caries,Grad-CAM++,softmax,deletion,10,0.37410434456830577,0.3858516077370723,0.5081877436823531,1.0
+correct_predicted,caries,Grad-CAM++,softmax,insertion,10,0.17402685245983243,0.16440677169738532,0.5081877436823531,0.9
+correct_predicted,caries,Occlusion Sensitivity,logit,deletion,10,2.9073523843265137,3.1585106910904868,6.030042451061308,1.0
+correct_predicted,caries,Occlusion Sensitivity,logit,insertion,10,3.370470030028373,3.669576652906835,6.030042451061308,1.0
+correct_predicted,caries,Occlusion Sensitivity,softmax,deletion,10,0.3648558676502704,0.43420109246223904,0.5401722036002755,0.8
+correct_predicted,caries,Occlusion Sensitivity,softmax,insertion,10,0.2152597892957901,0.15863747905340025,0.5401722036002755,1.0
+correct_predicted,gingivitis,Grad-CAM,logit,deletion,10,1.057868210298475,0.9551834193407558,2.56559306178242,0.9
+correct_predicted,gingivitis,Grad-CAM,logit,insertion,10,1.6531139996624553,1.8684541299473494,2.56559306178242,0.9
+correct_predicted,gingivitis,Grad-CAM,softmax,deletion,10,0.15124437272407162,0.15049637988669962,0.3426426402050159,0.8
+correct_predicted,gingivitis,Grad-CAM,softmax,insertion,10,0.17783691473031987,0.19208131055450878,0.3426426402050159,0.9
+correct_predicted,gingivitis,Grad-CAM++,logit,deletion,10,0.9945998422126288,0.9237079508020543,2.4526386466808616,0.9
+correct_predicted,gingivitis,Grad-CAM++,logit,insertion,10,1.6034279526467436,1.8002845782320946,2.4526386466808616,0.9
+correct_predicted,gingivitis,Grad-CAM++,softmax,deletion,10,0.139275363236013,0.13382977972911084,0.3226475338979587,0.8
+correct_predicted,gingivitis,Grad-CAM++,softmax,insertion,10,0.1698108179113213,0.1813448072636497,0.3226475338979587,0.9
+correct_predicted,gingivitis,Occlusion Sensitivity,logit,deletion,10,1.4242457478912547,1.5732766625937076,3.7182327532093042,1.0
+correct_predicted,gingivitis,Occlusion Sensitivity,logit,insertion,10,2.4393761534965597,2.3714820968918504,3.7182327532093042,1.0
+correct_predicted,gingivitis,Occlusion Sensitivity,softmax,deletion,10,0.1754761715451632,0.17815713113729537,0.38058492881628947,1.0
+correct_predicted,gingivitis,Occlusion Sensitivity,softmax,insertion,10,0.19154740452050187,0.18323957498387355,0.38058492881628947,1.0
+correct_predicted,hypodontia,Grad-CAM,logit,deletion,10,1.3739408149058,1.1812352628912774,3.0250346994027497,0.9
+correct_predicted,hypodontia,Grad-CAM,logit,insertion,10,1.4820881344377994,1.562392073869705,3.0250346994027497,0.9
+correct_predicted,hypodontia,Grad-CAM,softmax,deletion,10,0.10209389080163053,0.08914083559683778,0.19201731205522585,0.6
+correct_predicted,hypodontia,Grad-CAM,softmax,insertion,10,0.0728816702799443,0.04909476379077643,0.19201731205522585,0.9
+correct_predicted,hypodontia,Grad-CAM++,logit,deletion,10,1.3487236835667864,1.263263509608805,2.816907813772559,0.9
+correct_predicted,hypodontia,Grad-CAM++,logit,insertion,10,1.2991783801466226,1.383420434594154,2.816907813772559,0.9
+correct_predicted,hypodontia,Grad-CAM++,softmax,deletion,10,0.09523674484397136,0.10436882999611546,0.15975258519372942,0.7
+correct_predicted,hypodontia,Grad-CAM++,softmax,insertion,10,0.04747408937610706,0.036442661671269694,0.15975258519372942,0.9
+correct_predicted,hypodontia,Occlusion Sensitivity,logit,deletion,10,0.6615242720255627,0.614608136168681,2.8204941251315176,0.9
+correct_predicted,hypodontia,Occlusion Sensitivity,logit,insertion,10,1.9899641030468047,2.2549009524285792,2.8204941251315176,0.9
+correct_predicted,hypodontia,Occlusion Sensitivity,softmax,deletion,10,0.05307655542873189,-5.3364632847330284e-05,0.1628197003359104,0.5
+correct_predicted,hypodontia,Occlusion Sensitivity,softmax,insertion,10,0.0927013939335275,0.04336168666428725,0.1628197003359104,0.9
+correct_predicted,toothDiscoloration,Grad-CAM,logit,deletion,10,1.1073212655074893,1.0286171580431982,3.1942443899810313,1.0
+correct_predicted,toothDiscoloration,Grad-CAM,logit,insertion,10,2.0656594243645667,1.7480878642294557,3.1942443899810313,1.0
+correct_predicted,toothDiscoloration,Grad-CAM,softmax,deletion,10,0.19587056534427577,0.19537581853720049,0.5070523954269305,1.0
+correct_predicted,toothDiscoloration,Grad-CAM,softmax,insertion,10,0.3232978714548886,0.3140427181363357,0.5070523954269305,1.0
+correct_predicted,toothDiscoloration,Grad-CAM++,logit,deletion,10,0.8020282945176586,0.8043772548437118,2.7101260404800995,0.9
+correct_predicted,toothDiscoloration,Grad-CAM++,logit,insertion,10,1.8868340458534658,1.5023279672954233,2.7101260404800995,1.0
+correct_predicted,toothDiscoloration,Grad-CAM++,softmax,deletion,10,0.14202219547060554,0.1844857756430056,0.4190782218167365,0.9
+correct_predicted,toothDiscoloration,Grad-CAM++,softmax,insertion,10,0.2891720677183648,0.27361190523428763,0.4190782218167365,1.0
+correct_predicted,toothDiscoloration,Occlusion Sensitivity,logit,deletion,10,1.5043755922745912,1.1694118907209485,4.047765351226554,1.0
+correct_predicted,toothDiscoloration,Occlusion Sensitivity,logit,insertion,10,2.5221260588429866,2.383581776358187,4.047765351226554,1.0
+correct_predicted,toothDiscoloration,Occlusion Sensitivity,softmax,deletion,10,0.2330025675516633,0.23102120026165865,0.5649484471401005,1.0
+correct_predicted,toothDiscoloration,Occlusion Sensitivity,softmax,insertion,10,0.34406192096067106,0.3344115741512941,0.5649484471401005,1.0
+correct_predicted,ulcers,Grad-CAM,logit,deletion,10,1.941891250689514,1.6493907156400383,3.603437364543788,1.0
+correct_predicted,ulcers,Grad-CAM,logit,insertion,10,1.6113543972279878,1.4916618668939918,3.603437364543788,1.0
+correct_predicted,ulcers,Grad-CAM,softmax,deletion,10,0.25490923320135944,0.2506618897094639,0.4443821433336736,1.0
+correct_predicted,ulcers,Grad-CAM,softmax,insertion,10,0.19125162483449473,0.1865282412367293,0.4443821433336736,0.9
+correct_predicted,ulcers,Grad-CAM++,logit,deletion,10,1.8320802345871925,1.3373518916312606,3.3689568005967887,1.0
+correct_predicted,ulcers,Grad-CAM++,logit,insertion,10,1.4866848493833094,1.5226962172891945,3.3689568005967887,1.0
+correct_predicted,ulcers,Grad-CAM++,softmax,deletion,10,0.24405939687793898,0.23558602737780301,0.42300441895358354,1.0
+correct_predicted,ulcers,Grad-CAM++,softmax,insertion,10,0.18072373677782508,0.17533152470441388,0.42300441895358354,1.0
+correct_predicted,ulcers,Occlusion Sensitivity,logit,deletion,10,1.2468859982211142,1.3733550074044614,3.1237044943496586,0.9
+correct_predicted,ulcers,Occlusion Sensitivity,logit,insertion,10,1.826626779502258,2.001452499721199,3.1237044943496586,1.0
+correct_predicted,ulcers,Occlusion Sensitivity,softmax,deletion,10,0.13449597028320137,0.1289817356595751,0.3311076907284195,0.9
+correct_predicted,ulcers,Occlusion Sensitivity,softmax,insertion,10,0.19839043514739868,0.13440464664964896,0.3311076907284195,1.0
+incorrect_predicted,caries,Grad-CAM,logit,deletion,11,1.0298206094059754,1.012233435967937,2.7458223989233375,0.9090909090909091
+incorrect_predicted,caries,Grad-CAM,logit,insertion,11,1.6377340540459209,1.8062691941857338,2.7458223989233375,0.9090909090909091
+incorrect_predicted,caries,Grad-CAM,softmax,deletion,11,0.14216032150907906,0.13151670926374548,0.44673278173835657,0.9090909090909091
+incorrect_predicted,caries,Grad-CAM,softmax,insertion,11,0.2858518514989263,0.34042452291493397,0.44673278173835657,0.9090909090909091
+incorrect_predicted,caries,Grad-CAM++,logit,deletion,11,0.7832549123791978,0.4641826397739351,2.1074968266660687,0.7272727272727273
+incorrect_predicted,caries,Grad-CAM++,logit,insertion,11,1.24597417881543,1.555141271604225,2.1074968266660687,0.8181818181818182
+incorrect_predicted,caries,Grad-CAM++,softmax,deletion,11,0.07757493848282042,0.03359919806685022,0.31289781250323306,0.7272727272727273
+incorrect_predicted,caries,Grad-CAM++,softmax,insertion,11,0.21660226529006146,0.30042169579306865,0.31289781250323306,0.8181818181818182
+incorrect_predicted,caries,Occlusion Sensitivity,logit,deletion,11,1.184137716838582,1.1304071456193925,3.1984064701775257,1.0
+incorrect_predicted,caries,Occlusion Sensitivity,logit,insertion,11,1.9360010178675027,2.0475538477301596,3.1984064701775257,0.9090909090909091
+incorrect_predicted,caries,Occlusion Sensitivity,softmax,deletion,11,0.2000750484933741,0.19830302339266875,0.5274490251465678,1.0
+incorrect_predicted,caries,Occlusion Sensitivity,softmax,insertion,11,0.3086533679228426,0.35169406729737973,0.5274490251465678,0.9090909090909091
+incorrect_predicted,gingivitis,Grad-CAM,logit,deletion,3,0.938439886411652,1.1470005325041712,3.0744736885341504,0.6666666666666666
+incorrect_predicted,gingivitis,Grad-CAM,logit,insertion,3,1.7636549462874729,1.4208715512417256,3.0744736885341504,1.0
+incorrect_predicted,gingivitis,Grad-CAM,softmax,deletion,3,0.16995329412322047,0.23740627236420203,0.5594405262915078,1.0
+incorrect_predicted,gingivitis,Grad-CAM,softmax,insertion,3,0.3374052968237152,0.3513264015090888,0.5594405262915078,1.0
+incorrect_predicted,gingivitis,Grad-CAM++,logit,deletion,3,0.7713534504640848,1.0583264766260982,2.3699585692957044,1.0
+incorrect_predicted,gingivitis,Grad-CAM++,logit,insertion,3,1.226226262996594,0.7315600077621639,2.3699585692957044,1.0
+incorrect_predicted,gingivitis,Grad-CAM++,softmax,deletion,3,0.15402885541101263,0.18757813761919961,0.4120275864774028,1.0
+incorrect_predicted,gingivitis,Grad-CAM++,softmax,insertion,3,0.20591679572181806,0.16012466703216344,0.4120275864774028,1.0
+incorrect_predicted,gingivitis,Occlusion Sensitivity,logit,deletion,3,1.6034199559905877,1.7551211069803685,4.863216063939035,1.0
+incorrect_predicted,gingivitis,Occlusion Sensitivity,logit,insertion,3,2.8874172521134214,3.066695445869118,4.863216063939035,1.0
+incorrect_predicted,gingivitis,Occlusion Sensitivity,softmax,deletion,3,0.20229101845391828,0.22300516454130093,0.6732092933486883,1.0
+incorrect_predicted,gingivitis,Occlusion Sensitivity,softmax,insertion,3,0.4188363395501978,0.4341254133395622,0.6732092933486883,1.0
+incorrect_predicted,toothDiscoloration,Grad-CAM,logit,deletion,5,0.353933776698541,-0.06302352980710557,1.376480250095483,0.4
+incorrect_predicted,toothDiscoloration,Grad-CAM,logit,insertion,5,0.8210605594329536,0.8685548850335181,1.376480250095483,0.8
+incorrect_predicted,toothDiscoloration,Grad-CAM,softmax,deletion,5,0.06371880113339654,0.026852364815559637,0.25732379845651715,0.6
+incorrect_predicted,toothDiscoloration,Grad-CAM,softmax,insertion,5,0.15051579330270556,0.18272892417814235,0.25732379845651715,0.8
+incorrect_predicted,toothDiscoloration,Grad-CAM++,logit,deletion,5,0.3550342638324947,0.1679382365196943,0.9816281870938838,0.8
+incorrect_predicted,toothDiscoloration,Grad-CAM++,logit,insertion,5,0.4251080092974007,0.4501878940500319,0.9816281870938838,0.8
+incorrect_predicted,toothDiscoloration,Grad-CAM++,softmax,deletion,5,0.06821596022117823,0.07267933220172462,0.15952193186376407,0.8
+incorrect_predicted,toothDiscoloration,Grad-CAM++,softmax,insertion,5,0.04821676762217082,0.0967362108225297,0.15952193186376407,0.8
+incorrect_predicted,toothDiscoloration,Occlusion Sensitivity,logit,deletion,5,0.704515231801197,0.6017935393843801,2.0120575060136616,0.6
+incorrect_predicted,toothDiscoloration,Occlusion Sensitivity,logit,insertion,5,1.1060563602484763,0.5712708288803696,2.0120575060136616,1.0
+incorrect_predicted,toothDiscoloration,Occlusion Sensitivity,softmax,deletion,5,0.13264632720714467,0.07331230517260562,0.30666325532833116,0.6
+incorrect_predicted,toothDiscoloration,Occlusion Sensitivity,softmax,insertion,5,0.13092772410077153,0.11986315796197144,0.30666325532833116,1.0
+incorrect_predicted,ulcers,Grad-CAM,logit,deletion,1,1.36506013488397,1.36506013488397,2.6240634694695473,1.0
+incorrect_predicted,ulcers,Grad-CAM,logit,insertion,1,0.9163972152397037,0.9163972152397037,2.6240634694695473,1.0
+incorrect_predicted,ulcers,Grad-CAM,softmax,deletion,1,0.09759531751645245,0.09759531751645245,0.4057402775774942,1.0
+incorrect_predicted,ulcers,Grad-CAM,softmax,insertion,1,0.1608432454831099,0.1608432454831099,0.4057402775774942,1.0
+incorrect_predicted,ulcers,Grad-CAM++,logit,deletion,1,1.2234369386918842,1.2234369386918842,2.6306477589532733,1.0
+incorrect_predicted,ulcers,Grad-CAM++,logit,insertion,1,1.0646047009155155,1.0646047009155155,2.6306477589532733,1.0
+incorrect_predicted,ulcers,Grad-CAM++,softmax,deletion,1,0.0645741400530298,0.0645741400530298,0.3958480399536041,1.0
+incorrect_predicted,ulcers,Grad-CAM++,softmax,insertion,1,0.18397218532264248,0.18397218532264248,0.3958480399536041,1.0
+incorrect_predicted,ulcers,Occlusion Sensitivity,logit,deletion,1,1.8253088976256548,1.8253088976256548,5.809044437482953,1.0
+incorrect_predicted,ulcers,Occlusion Sensitivity,logit,insertion,1,3.6411294205114246,3.6411294205114246,5.809044437482953,1.0
+incorrect_predicted,ulcers,Occlusion Sensitivity,softmax,deletion,1,0.35751310898786104,0.35751310898786104,0.8635800143109243,1.0
+incorrect_predicted,ulcers,Occlusion Sensitivity,softmax,insertion,1,0.35876519074513147,0.35876519074513147,0.8635800143109243,1.0
+incorrect_reference,caries,Grad-CAM,logit,deletion,11,1.6415365267248654,1.7158987894654274,2.2657818689688365,0.9090909090909091
+incorrect_reference,caries,Grad-CAM,logit,insertion,11,0.7277987931389363,0.6860318356193602,2.2657818689688365,0.9090909090909091
+incorrect_reference,caries,Grad-CAM,softmax,deletion,11,0.24588919046298588,0.27892656200448496,0.3148676318386382,0.8181818181818182
+incorrect_reference,caries,Grad-CAM,softmax,insertion,11,0.09408577389969341,0.14482783909339308,0.3148676318386382,0.7272727272727273
+incorrect_reference,caries,Grad-CAM++,logit,deletion,11,1.3952905172101138,1.3222241952084004,1.2313676411285996,0.9090909090909091
+incorrect_reference,caries,Grad-CAM++,logit,insertion,11,-0.06036942518654869,0.09305675327777863,1.2313676411285996,0.5454545454545454
+incorrect_reference,caries,Grad-CAM++,softmax,deletion,11,0.1952496341222152,0.18510078612920894,0.09003362655426336,0.9090909090909091
+incorrect_reference,caries,Grad-CAM++,softmax,insertion,11,-0.0801086750439107,-0.12516227122504928,0.09003362655426336,0.2727272727272727
+incorrect_reference,caries,Occlusion Sensitivity,logit,deletion,11,1.5163878853983161,1.9921225478872657,2.5672417352695693,0.8181818181818182
+incorrect_reference,caries,Occlusion Sensitivity,logit,insertion,11,1.154407300766219,1.1132204296067356,2.5672417352695693,0.8181818181818182
+incorrect_reference,caries,Occlusion Sensitivity,softmax,deletion,11,0.2215902770595494,0.24664320744849133,0.3758813432140817,0.8181818181818182
+incorrect_reference,caries,Occlusion Sensitivity,softmax,insertion,11,0.17939839867857332,0.22552368832584424,0.3758813432140817,0.8181818181818182
+incorrect_reference,gingivitis,Grad-CAM,logit,deletion,3,0.336668249918148,0.32487276531755926,2.481443787769725,1.0
+incorrect_reference,gingivitis,Grad-CAM,logit,insertion,3,2.279486425065746,2.323423592094332,2.481443787769725,1.0
+incorrect_reference,gingivitis,Grad-CAM,softmax,deletion,3,0.05860800838989192,0.027020460306123775,0.2919249582359688,1.0
+incorrect_reference,gingivitis,Grad-CAM,softmax,insertion,3,0.25817227743508364,0.284936293469675,0.2919249582359688,1.0
+incorrect_reference,gingivitis,Grad-CAM++,logit,deletion,3,0.04826704606724289,0.07012716084718706,1.786327168578282,0.6666666666666666
+incorrect_reference,gingivitis,Grad-CAM++,logit,insertion,3,1.8727710097252082,2.2426240758039055,1.786327168578282,1.0
+incorrect_reference,gingivitis,Grad-CAM++,softmax,deletion,3,0.04394431778896062,0.015359975578249072,0.13194092789541123,0.6666666666666666
+incorrect_reference,gingivitis,Grad-CAM++,softmax,insertion,3,0.11285193769545739,0.13580030012140576,0.13194092789541123,0.6666666666666666
+incorrect_reference,gingivitis,Occlusion Sensitivity,logit,deletion,3,0.37631415862900525,0.20209246133454162,2.6204238830444715,1.0
+incorrect_reference,gingivitis,Occlusion Sensitivity,logit,insertion,3,2.378820611629635,3.11606151945889,2.6204238830444715,1.0
+incorrect_reference,gingivitis,Occlusion Sensitivity,softmax,deletion,3,0.07100169255980644,0.020273689688217945,0.3106205783861797,1.0
+incorrect_reference,gingivitis,Occlusion Sensitivity,softmax,insertion,3,0.26447421341538,0.23620735790085023,0.3106205783861797,1.0
+incorrect_reference,toothDiscoloration,Grad-CAM,logit,deletion,5,0.7012604409921914,0.6760073004756122,1.100505094602704,1.0
+incorrect_reference,toothDiscoloration,Grad-CAM,logit,insertion,5,0.5899715252779425,0.45707122124731536,1.100505094602704,0.6
+incorrect_reference,toothDiscoloration,Grad-CAM,softmax,deletion,5,0.05532155004914933,0.022676694414073932,0.11611276514911965,1.0
+incorrect_reference,toothDiscoloration,Grad-CAM,softmax,insertion,5,0.08879576205440941,-0.004925022507329922,0.11611276514911965,0.4
+incorrect_reference,toothDiscoloration,Grad-CAM++,logit,deletion,5,0.08429225660860537,-0.054189217090606645,-0.056458783661946656,0.4
+incorrect_reference,toothDiscoloration,Grad-CAM++,logit,insertion,5,0.04997583139687778,-0.17840526364743714,-0.056458783661946656,0.4
+incorrect_reference,toothDiscoloration,Grad-CAM++,softmax,deletion,5,0.004223916460225756,-0.018283527097664495,-0.017541699321282044,0.4
+incorrect_reference,toothDiscoloration,Grad-CAM++,softmax,insertion,5,0.006238931172931261,-0.01473267049267566,-0.017541699321282044,0.4
+incorrect_reference,toothDiscoloration,Occlusion Sensitivity,logit,deletion,5,0.958545611249283,0.8366499007679522,1.9043896662537008,1.0
+incorrect_reference,toothDiscoloration,Occlusion Sensitivity,logit,insertion,5,1.1365709266718478,0.5812099267262966,1.9043896662537008,1.0
+incorrect_reference,toothDiscoloration,Occlusion Sensitivity,softmax,deletion,5,0.05653208506222722,0.018536642959973537,0.18975708358139748,1.0
+incorrect_reference,toothDiscoloration,Occlusion Sensitivity,softmax,insertion,5,0.16122954547360935,0.02631824032272579,0.18975708358139748,0.8
+incorrect_reference,ulcers,Grad-CAM,logit,deletion,1,2.274952128622681,2.274952128622681,2.6492239418439567,1.0
+incorrect_reference,ulcers,Grad-CAM,logit,insertion,1,1.8146292288787662,1.8146292288787662,2.6492239418439567,1.0
+incorrect_reference,ulcers,Grad-CAM,softmax,deletion,1,0.2948096470763865,0.2948096470763865,0.10563373291863364,1.0
+incorrect_reference,ulcers,Grad-CAM,softmax,insertion,1,0.04051381988095901,0.04051381988095901,0.10563373291863364,1.0
+incorrect_reference,ulcers,Grad-CAM++,logit,deletion,1,2.2451828844845294,2.2451828844845294,2.491013620980084,1.0
+incorrect_reference,ulcers,Grad-CAM++,logit,insertion,1,1.6861881521530449,1.6861881521530449,2.491013620980084,1.0
+incorrect_reference,ulcers,Grad-CAM++,softmax,deletion,1,0.2914315242419783,0.2914315242419783,0.07746156226371514,1.0
+incorrect_reference,ulcers,Grad-CAM++,softmax,insertion,1,0.015719772060448722,0.015719772060448722,0.07746156226371514,1.0
+incorrect_reference,ulcers,Occlusion Sensitivity,logit,deletion,1,2.785644558817148,2.785644558817148,4.229760543443263,1.0
+incorrect_reference,ulcers,Occlusion Sensitivity,logit,insertion,1,2.8844734002836048,2.8844734002836048,4.229760543443263,1.0
+incorrect_reference,ulcers,Occlusion Sensitivity,softmax,deletion,1,0.3134857203983361,0.3134857203983361,0.5499761704536831,1.0
+incorrect_reference,ulcers,Occlusion Sensitivity,softmax,insertion,1,0.46618018409405887,0.46618018409405887,0.5499761704536831,1.0

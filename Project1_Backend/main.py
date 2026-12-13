@@ -1,237 +1,86 @@
-"""FastAPI backend for Oral Pattern Recognition V2."""
-
+"""FastAPI backend for Oral Pattern Recognition V3 (frozen V2 classifier)."""
 from contextlib import asynccontextmanager
 from io import BytesIO
-
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from threading import RLock
+from typing import Literal
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from PIL import Image, ImageOps
-
 from inference import CLASSES, LABELS_VI, OralClassifier
-
-
-# ============================================================
-# IMAGE VALIDATION SETTINGS
-# ============================================================
+from xai_service import METHODS, METHOD_NAMES, DEFAULT_METHOD, supported, explain_image, XAI_DISCLAIMER
 
 MAX_BYTES = 10 * 1024 * 1024
-
 MAX_PIXELS = 25_000_000
-
 SUPPORTED_FORMATS = ("JPEG", "PNG", "WEBP")
 
 
-# ============================================================
-# APPLICATION FACTORY
-# ============================================================
+def decode_upload(file: UploadFile):
+    data = file.file.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise HTTPException(status_code=413, detail="Image exceeds 10 MiB")
+    try:
+        with Image.open(BytesIO(data)) as image:
+            if image.format not in SUPPORTED_FORMATS:
+                raise HTTPException(status_code=415, detail="Only JPEG, PNG, WEBP supported")
+            if image.width * image.height > MAX_PIXELS:
+                raise HTTPException(status_code=413, detail="Image exceeds 25 megapixels")
+            return ImageOps.exif_transpose(image).convert("RGB")
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid image") from exc
+
 
 def create_app(factory=OralClassifier):
-
-    # Initialise classifier once at application startup
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-
         app.state.classifier = factory()
-
+        app.state.model_lock = RLock()
+        if supported(app.state.classifier):
+            app.state.classifier.model.requires_grad_(False)
+            app.state.classifier.model.eval()
         yield
 
+    app = FastAPI(title="Oral Pattern Recognition API", version="3.0.0", lifespan=lifespan,
+                  description="Six-class oral image recognition with on-demand XAI. Educational and research use only; not a medical diagnosis.")
 
-    app = FastAPI(
-
-        title="Oral Pattern Recognition API",
-
-        description=(
-            "REST API for six-class oral image recognition "
-            "using machine learning models. "
-            "Educational and research use only; "
-            "not intended for medical diagnosis."
-        ),
-
-        version="2.0.0",
-
-        lifespan=lifespan
-
-    )
-
-
-    # ========================================================
-    # HEALTH CHECK ENDPOINT
-    # ========================================================
-
-    @app.get(
-        "/health",
-        tags=["System"],
-        summary="Check API and model availability"
-    )
-
+    @app.get("/health", tags=["System"], summary="Check API and model availability")
     def health():
-
         classifier = app.state.classifier
+        return {"status": "ok", "model": classifier.arch, "model_source": classifier.source,
+                "model_version": classifier.model_version, "dataset_version": classifier.dataset_version,
+                "metadata_verified": classifier.metadata_verified, "device": str(classifier.device)}
 
-        return {
-
-            "status": "ok",
-
-            "model": classifier.arch,
-
-            "model_source": classifier.source,
-
-            "model_version": classifier.model_version,
-
-            "dataset_version": classifier.dataset_version,
-
-            "metadata_verified": classifier.metadata_verified,
-
-            "device": str(classifier.device)
-
-        }
-
-
-    # ========================================================
-    # CLASS LABELS ENDPOINT
-    # ========================================================
-
-    @app.get(
-        "/classes",
-        tags=["Model"],
-        summary="List supported classification labels"
-    )
-
+    @app.get("/classes", tags=["Model"], summary="List supported classification labels")
     def classes():
+        return {"classes": [{"class_id": i, "label": label, "label_vi": LABELS_VI[i]} for i, label in enumerate(CLASSES)]}
 
-        return {
-
-            "classes": [
-
-                {
-
-                    "class_id": i,
-
-                    "label": label,
-
-                    "label_vi": LABELS_VI[i]
-
-                }
-
-                for i, label in enumerate(CLASSES)
-
-            ]
-
-        }
-
-
-    # ========================================================
-    # MODEL INFORMATION ENDPOINT
-    # ========================================================
-
-    @app.get(
-        "/model-info",
-        tags=["Model"],
-        summary="Get deployed model information"
-    )
-
+    @app.get("/model-info", tags=["Model"], summary="Get deployed model information")
     def model_info():
-
         return app.state.classifier.get_model_info()
 
-
-    # ========================================================
-    # IMAGE CLASSIFICATION ENDPOINT
-    # ========================================================
-
-    @app.post(
-        "/predict",
-        tags=["Prediction"],
-        summary="Classify an oral image"
-    )
-
+    @app.post("/predict", tags=["Prediction"], summary="Classify an oral image")
     def predict(file: UploadFile = File(...)):
+        rgb = decode_upload(file)
+        # A gradient hook must never observe another request's forward pass.
+        with app.state.model_lock:
+            return app.state.classifier.predict(rgb)
 
-        # ----------------------------------------------------
-        # Validate uploaded file size
-        # ----------------------------------------------------
+    @app.get("/explanation-methods", tags=["Explainability"])
+    def explanation_methods():
+        return {"available": supported(app.state.classifier), "default_method": DEFAULT_METHOD,
+                "methods": [{"id": m, "name": METHOD_NAMES[m], "masked_evaluations": 169 if m == "occlusion" else 0} for m in METHODS],
+                "disclaimer": XAI_DISCLAIMER}
 
-        data = file.file.read(MAX_BYTES + 1)
-
-        if len(data) > MAX_BYTES:
-
-            raise HTTPException(
-
-                status_code=413,
-
-                detail="Image exceeds 10 MiB"
-
-            )
-
-
-        # ----------------------------------------------------
-        # Validate and decode image
-        # ----------------------------------------------------
-
-        try:
-
-            with Image.open(BytesIO(data)) as image:
-
-                # Validate actual image format
-                if image.format not in SUPPORTED_FORMATS:
-
-                    raise HTTPException(
-
-                        status_code=415,
-
-                        detail="Only JPEG, PNG, WEBP supported"
-
-                    )
-
-
-                # Validate image resolution
-                if image.width * image.height > MAX_PIXELS:
-
-                    raise HTTPException(
-
-                        status_code=413,
-
-                        detail="Image exceeds 25 megapixels"
-
-                    )
-
-
-                # Correct image orientation and colour mode
-                rgb = ImageOps.exif_transpose(
-                    image
-                ).convert("RGB")
-
-
-        except (
-
-            OSError,
-
-            ValueError,
-
-            Image.DecompressionBombError
-
-        ) as exc:
-
-            raise HTTPException(
-
-                status_code=400,
-
-                detail="Invalid image"
-
-            ) from exc
-
-
-        # ----------------------------------------------------
-        # Run model inference
-        # ----------------------------------------------------
-
-        return app.state.classifier.predict(rgb)
-
+    @app.post("/explain", tags=["Explainability"], summary="Generate a target-specific attribution map")
+    def explain(file: UploadFile = File(...),
+                method: Literal["gradcam", "gradcam_pp", "occlusion"] = Form(DEFAULT_METHOD),
+                target_class_id: int | None = Form(None, ge=0, le=len(CLASSES)-1),
+                alpha: float = Form(0.45, ge=0, le=1)):
+        if not supported(app.state.classifier):
+            raise HTTPException(status_code=409, detail="Explainability requires the verified frozen ResNet50 V2 checkpoint")
+        rgb = decode_upload(file)
+        with app.state.model_lock:
+            return explain_image(app.state.classifier, rgb, method, target_class_id, alpha)
 
     return app
 
-
-# ============================================================
-# APPLICATION ENTRY POINT
-# ============================================================
 
 app = create_app()

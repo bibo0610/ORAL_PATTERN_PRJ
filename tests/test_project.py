@@ -635,7 +635,7 @@ def test_api_selected_resnet50(monkeypatch):
 
         assert (
             response.json()["info"]["version"]
-            == "2.0.0"
+            == "3.0.0"
         )
 
 

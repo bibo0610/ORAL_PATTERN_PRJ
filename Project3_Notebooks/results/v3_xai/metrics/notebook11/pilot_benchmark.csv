@@ -1,0 +1,3 @@
+sample_id,unique_evaluations,logical_points,cache_hit,new_evaluations,stored_compute_seconds,current_seconds,serial_max_logit_error
+C001,232,374,False,232,19.404109600000083,19.418101799994474,4.76837158203125e-07
+E001,320,748,False,320,23.450631299987435,23.49394570000004,3.5762786865234375e-07
