@@ -1,0 +1,3 @@
+cohort,images,masked_evaluations,original_prediction_retained,changed_predictions,prediction_change_pct,reference_class_recoveries,reference_recovery_pct
+correct,60,10140,10131,9,0.08875739644970414,,
+incorrect,20,3380,3085,295,8.727810650887575,73.0,2.1597633136094676

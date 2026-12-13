@@ -1,0 +1,87 @@
+comparison,metric_group,metric,weighting,supported_classes,expected_supported_classes,total_error_samples,included_error_samples,included_valid_errors,correct_standardised_mean,incorrect_standardised_mean,standardised_difference
+reference_target,Grad-CAM,mean_attribution,equal_class,4,4,20,20,20,0.160321700014174,0.10537072349001061,-0.05495097652416338
+reference_target,Grad-CAM,mean_attribution,error_frequency,4,4,20,20,20,0.14135088372975588,0.09381085895001888,-0.047540024779737
+reference_target,Grad-CAM++,mean_attribution,equal_class,4,4,20,20,20,0.1693228971213102,0.14751512051531762,-0.021807776605992608
+reference_target,Grad-CAM++,mean_attribution,error_frequency,4,4,20,20,20,0.14953351713716984,0.16192521005868912,0.01239169292151927
+reference_target,Occlusion Sensitivity,mean_attribution,equal_class,4,4,20,20,20,0.1543637616559863,0.09982379975756912,-0.054539961898417186
+reference_target,Occlusion Sensitivity,mean_attribution,error_frequency,4,4,20,20,20,0.12771229159086941,0.10855387207120656,-0.019158419519662857
+reference_target,Grad-CAM,positive_coverage_pct,equal_class,4,4,20,20,20,93.87755102040816,77.22789115646259,-16.649659863945573
+reference_target,Grad-CAM,positive_coverage_pct,error_frequency,4,4,20,20,20,92.03571428571428,70.45918367346938,-21.57653061224489
+reference_target,Grad-CAM++,positive_coverage_pct,equal_class,4,4,20,20,20,99.33673469387756,99.71320346320346,0.376468769325907
+reference_target,Grad-CAM++,positive_coverage_pct,error_frequency,4,4,20,20,20,99.24489795918367,99.56632653061224,0.3214285714285644
+reference_target,Occlusion Sensitivity,positive_coverage_pct,equal_class,4,4,20,20,20,69.15816326530611,49.40940012368584,-19.748763141620284
+reference_target,Occlusion Sensitivity,positive_coverage_pct,error_frequency,4,4,20,20,20,64.77551020408163,45.91836734693877,-18.85714285714285
+reference_target,Grad-CAM,medium_coverage_pct,equal_class,4,4,20,20,20,15.732023278061225,9.724711439973717,-6.007311838087508
+reference_target,Grad-CAM,medium_coverage_pct,error_frequency,4,4,20,20,20,13.335100446428573,8.87027662627551,-4.464823820153062
+reference_target,Grad-CAM++,medium_coverage_pct,equal_class,4,4,20,20,20,16.63120814732143,14.502593295841063,-2.1286148514803656
+reference_target,Grad-CAM++,medium_coverage_pct,error_frequency,4,4,20,20,20,14.045649314413268,15.73780293367347,1.6921536192602027
+reference_target,Occlusion Sensitivity,medium_coverage_pct,equal_class,4,4,20,20,20,15.293367346938776,8.792517006802722,-6.500850340136055
+reference_target,Occlusion Sensitivity,medium_coverage_pct,error_frequency,4,4,20,20,20,12.160714285714286,10.918367346938776,-1.2423469387755106
+reference_target,Grad-CAM,high_coverage_pct,equal_class,4,4,20,20,20,4.740613042091837,3.34773113790971,-1.3928819041821277
+reference_target,Grad-CAM,high_coverage_pct,error_frequency,4,4,20,20,20,4.46418606505102,2.3441485969387754,-2.120037468112245
+reference_target,Grad-CAM++,high_coverage_pct,equal_class,4,4,20,20,20,4.769511320153061,3.6873236510513294,-1.0821876691017311
+reference_target,Grad-CAM++,high_coverage_pct,error_frequency,4,4,20,20,20,4.372987085459183,4.196428571428571,-0.1765585140306113
+reference_target,Occlusion Sensitivity,high_coverage_pct,equal_class,4,4,20,20,20,3.533163265306122,2.879560915275201,-0.6536023500309212
+reference_target,Occlusion Sensitivity,high_coverage_pct,error_frequency,4,4,20,20,20,2.8341836734693873,2.7295918367346936,-0.1045918367346936
+reference_target,Grad-CAM vs Grad-CAM++,cosine_similarity,equal_class,4,4,20,20,20,0.9885753850770244,0.7469408208901537,-0.24163456418687063
+reference_target,Grad-CAM vs Grad-CAM++,cosine_similarity,error_frequency,4,4,20,20,20,0.9876134521121547,0.670880962343709,-0.31673248976844565
+reference_target,Grad-CAM vs Occlusion Sensitivity,cosine_similarity,equal_class,4,4,20,20,20,0.6323425691986643,0.5836820757325101,-0.04866049346615427
+reference_target,Grad-CAM vs Occlusion Sensitivity,cosine_similarity,error_frequency,4,4,20,20,20,0.6175403290186845,0.4889993925492176,-0.12854093646946682
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,cosine_similarity,equal_class,4,4,20,20,20,0.6223765485232051,0.5717820660219861,-0.050594482501218924
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,cosine_similarity,error_frequency,4,4,20,20,20,0.6078355298995035,0.4611351256862945,-0.14670040421320893
+reference_target,Grad-CAM vs Grad-CAM++,mean_absolute_difference,equal_class,4,4,20,20,20,0.021136513433884827,0.0970241909987773,0.07588767756489247
+reference_target,Grad-CAM vs Grad-CAM++,mean_absolute_difference,error_frequency,4,4,20,20,20,0.019863728929776697,0.11463955761864782,0.0947758286888711
+reference_target,Grad-CAM vs Occlusion Sensitivity,mean_absolute_difference,equal_class,4,4,20,20,20,0.15092858690768482,0.1106218887831677,-0.0403066981245171
+reference_target,Grad-CAM vs Occlusion Sensitivity,mean_absolute_difference,error_frequency,4,4,20,20,20,0.13589409787207843,0.12103675063699484,-0.01485734723508359
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,mean_absolute_difference,equal_class,4,4,20,20,20,0.15608619153499603,0.13587044872569315,-0.02021574280930288
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,mean_absolute_difference,error_frequency,4,4,20,20,20,0.14048014096915723,0.1655401185154915,0.02505997754633426
+reference_target,Grad-CAM vs Grad-CAM++,peak_distance_px,equal_class,4,4,20,20,20,10.782966488739017,50.327207266442045,39.544240777703024
+reference_target,Grad-CAM vs Grad-CAM++,peak_distance_px,error_frequency,4,4,20,20,20,6.619045308752767,55.0544526446735,48.43540733592073
+reference_target,Grad-CAM vs Occlusion Sensitivity,peak_distance_px,equal_class,4,4,20,20,20,41.508273650488526,41.55005247090017,0.041778820411646045
+reference_target,Grad-CAM vs Occlusion Sensitivity,peak_distance_px,error_frequency,4,4,20,20,20,38.17886261509233,46.19408577764313,8.015223162550805
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,peak_distance_px,equal_class,4,4,20,20,20,48.07764635520259,45.4594365606598,-2.618209794542791
+reference_target,Grad-CAM++ vs Occlusion Sensitivity,peak_distance_px,error_frequency,4,4,20,20,20,40.71913632977513,57.5858002056345,16.866663875859366
+predicted_target,Grad-CAM,mean_attribution,equal_class,6,6,20,20,20,0.1466822302589814,0.12078678345100746,-0.025895446807973916
+predicted_target,Grad-CAM,mean_attribution,error_frequency,6,6,20,20,20,0.13345640555024146,0.11051128190010787,-0.022945123650133604
+predicted_target,Grad-CAM++,mean_attribution,equal_class,6,6,20,20,20,0.1554938603192568,0.14735133623083432,-0.008142524088422455
+predicted_target,Grad-CAM++,mean_attribution,error_frequency,6,6,20,20,20,0.14227602444589138,0.14052451811730862,-0.0017515063285827629
+predicted_target,Occlusion Sensitivity,mean_attribution,equal_class,6,6,20,20,20,0.15620495465894538,0.1255739094896449,-0.0306310451693005
+predicted_target,Occlusion Sensitivity,mean_attribution,error_frequency,6,6,20,20,20,0.15493356496095656,0.1235494252294302,-0.03138413973152637
+predicted_target,Grad-CAM,positive_coverage_pct,equal_class,6,6,20,20,20,92.40646258503402,86.09693877551022,-6.3095238095238
+predicted_target,Grad-CAM,positive_coverage_pct,error_frequency,6,6,20,20,20,90.65816326530611,82.21938775510205,-8.438775510204076
+predicted_target,Grad-CAM++,positive_coverage_pct,equal_class,6,6,20,20,20,98.94557823129252,99.01360544217687,0.06802721088435011
+predicted_target,Grad-CAM++,positive_coverage_pct,error_frequency,6,6,20,20,20,98.56377551020408,98.80102040816328,0.2372448979591802
+predicted_target,Occlusion Sensitivity,positive_coverage_pct,equal_class,6,6,20,20,20,67.30442176870748,60.884353741496604,-6.420068027210885
+predicted_target,Occlusion Sensitivity,positive_coverage_pct,error_frequency,6,6,20,20,20,65.40306122448979,60.63775510204082,-4.76530612244898
+predicted_target,Grad-CAM,medium_coverage_pct,equal_class,6,6,20,20,20,14.489098373724488,11.208457341269842,-3.2806410324546484
+predicted_target,Grad-CAM,medium_coverage_pct,error_frequency,6,6,20,20,20,13.286322146045919,10.231883769132654,-3.0544383769132657
+predicted_target,Grad-CAM++,medium_coverage_pct,equal_class,6,6,20,20,20,15.32572013180272,14.100012400793652,-1.22570773100907
+predicted_target,Grad-CAM++,medium_coverage_pct,error_frequency,6,6,20,20,20,14.106495137117346,13.441685267857144,-0.6648098692602042
+predicted_target,Occlusion Sensitivity,medium_coverage_pct,equal_class,6,6,20,20,20,15.824829931972788,11.544784580498865,-4.280045351473922
+predicted_target,Occlusion Sensitivity,medium_coverage_pct,error_frequency,6,6,20,20,20,16.007653061224488,11.479591836734695,-4.528061224489795
+predicted_target,Grad-CAM,high_coverage_pct,equal_class,6,6,20,20,20,4.162846779336736,3.4074059311224487,-0.7554408482142857
+predicted_target,Grad-CAM,high_coverage_pct,error_frequency,6,6,20,20,20,3.5832170758928568,3.145627391581633,-0.4375896843112244
+predicted_target,Grad-CAM++,high_coverage_pct,equal_class,6,6,20,20,20,4.204500159438775,3.742016989087302,-0.46248317035147374
+predicted_target,Grad-CAM++,high_coverage_pct,error_frequency,6,6,20,20,20,3.642049984056122,3.5145288584183674,-0.12752112563775495
+predicted_target,Occlusion Sensitivity,high_coverage_pct,equal_class,6,6,20,20,20,3.69047619047619,3.078231292517007,-0.6122448979591834
+predicted_target,Occlusion Sensitivity,high_coverage_pct,error_frequency,6,6,20,20,20,3.704081632653061,2.8316326530612246,-0.8724489795918366
+predicted_target,Grad-CAM vs Grad-CAM++,cosine_similarity,equal_class,6,6,20,20,20,0.9904003975307182,0.9495262221592465,-0.0408741753714717
+predicted_target,Grad-CAM vs Grad-CAM++,cosine_similarity,error_frequency,6,6,20,20,20,0.9924241548469324,0.9434545032492905,-0.04896965159764196
+predicted_target,Grad-CAM vs Occlusion Sensitivity,cosine_similarity,equal_class,6,6,20,20,20,0.5785728355679696,0.5674223680143923,-0.011150467553577181
+predicted_target,Grad-CAM vs Occlusion Sensitivity,cosine_similarity,error_frequency,6,6,20,20,20,0.528369986509259,0.5229737044513422,-0.005396282057916951
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,cosine_similarity,equal_class,6,6,20,20,20,0.5731544091602405,0.5853677363905994,0.01221332723035884
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,cosine_similarity,error_frequency,6,6,20,20,20,0.5278864958505315,0.5423159775273281,0.014429481676796568
+predicted_target,Grad-CAM vs Grad-CAM++,mean_absolute_difference,equal_class,6,6,20,20,20,0.01797027779587855,0.04024870695235829,0.022278429156479738
+predicted_target,Grad-CAM vs Grad-CAM++,mean_absolute_difference,error_frequency,6,6,20,20,20,0.01493330011726357,0.04205657795537263,0.027123277838109063
+predicted_target,Grad-CAM vs Occlusion Sensitivity,mean_absolute_difference,equal_class,6,6,20,20,20,0.15756293746332328,0.13117387737664912,-0.026389060086674163
+predicted_target,Grad-CAM vs Occlusion Sensitivity,mean_absolute_difference,error_frequency,6,6,20,20,20,0.16324889820069072,0.13388036824762822,-0.02936852995306254
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,mean_absolute_difference,equal_class,6,6,20,20,20,0.16181107647717,0.1410050734463665,-0.020806003030803474
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,mean_absolute_difference,error_frequency,6,6,20,20,20,0.16660824175924063,0.1444784641265869,-0.022129777632653717
+predicted_target,Grad-CAM vs Grad-CAM++,peak_distance_px,equal_class,6,6,20,20,20,8.9312139138259,20.50332442598205,11.572110512156149
+predicted_target,Grad-CAM vs Grad-CAM++,peak_distance_px,error_frequency,6,6,20,20,20,7.423032665190457,23.21421023452811,15.791177569337652
+predicted_target,Grad-CAM vs Occlusion Sensitivity,peak_distance_px,equal_class,6,6,20,20,20,47.64080675998999,44.82050003836872,-2.8203067216212703
+predicted_target,Grad-CAM vs Occlusion Sensitivity,peak_distance_px,error_frequency,6,6,20,20,20,52.35092915935267,48.59041573410527,-3.760513425247396
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,peak_distance_px,equal_class,6,6,20,20,20,51.31669595042808,42.37673731095385,-8.93995863947422
+predicted_target,Grad-CAM++ vs Occlusion Sensitivity,peak_distance_px,error_frequency,6,6,20,20,20,54.0812107720662,46.986696629101935,-7.094514142964265
+perturbation_reference,Occlusion Sensitivity,prediction_change_pct,equal_class,4,4,20,20,20,0.044378698224852076,10.590819436973284,10.546440738748432
+perturbation_reference,Occlusion Sensitivity,prediction_change_pct,error_frequency,4,4,20,20,20,0.09763313609467457,8.727810650887573,8.6301775147929

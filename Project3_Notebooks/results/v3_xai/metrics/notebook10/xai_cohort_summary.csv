@@ -1,0 +1,4 @@
+cohort,unique_images,explanation_maps,degenerate_maps,valid_maps,pairwise_comparisons,valid_pairwise_comparisons
+correct_predicted,60,180,0,180,180,180
+incorrect_predicted,20,60,0,60,60,60
+incorrect_reference,20,60,0,60,60,60

@@ -1,0 +1,6 @@
+predictor,outcome,total_samples,valid_samples,spearman_rho,valid_correlation,status
+predicted_true_logit_gap,gradcam_target_similarity,20,20,-0.44360902255639095,True,valid
+predicted_true_logit_gap,gradcam_pp_target_similarity,20,20,0.23458646616541348,True,valid
+predicted_true_logit_gap,occlusion_target_similarity,20,20,0.4781954887218045,True,valid
+predicted_true_logit_gap,reference_recovery_pct,20,20,-0.6313887882427036,True,valid
+predicted_true_logit_gap,maximum_gap_reduction,20,20,-0.12932330827067667,True,valid

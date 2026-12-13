@@ -1,0 +1,301 @@
+sample_id,path,group_id,prediction_status,true_label,predicted_label,target_mode,target_class_id,target_label,target_score,target_logit,method,explanation_id
+C001,calculus/(1014).jpg,G00006,correct,calculus,calculus,predicted,0,calculus,0.9972776770591736,5.69428825378418,Grad-CAM,C001_predicted_gradcam
+C001,calculus/(1014).jpg,G00006,correct,calculus,calculus,predicted,0,calculus,0.9972776770591736,5.69428825378418,Grad-CAM++,C001_predicted_gradcam_pp
+C001,calculus/(1014).jpg,G00006,correct,calculus,calculus,predicted,0,calculus,0.9972776770591736,5.69428825378418,Occlusion Sensitivity,C001_predicted_occlusion
+C002,calculus/(1043).jpg,G00024,correct,calculus,calculus,predicted,0,calculus,0.9966539144515991,6.005046844482422,Grad-CAM,C002_predicted_gradcam
+C002,calculus/(1043).jpg,G00024,correct,calculus,calculus,predicted,0,calculus,0.9966539144515991,6.005046844482422,Grad-CAM++,C002_predicted_gradcam_pp
+C002,calculus/(1043).jpg,G00024,correct,calculus,calculus,predicted,0,calculus,0.9966539144515991,6.005046844482422,Occlusion Sensitivity,C002_predicted_occlusion
+C003,calculus/(176).jpg,G00074,correct,calculus,calculus,predicted,0,calculus,0.999283492565155,6.710508823394775,Grad-CAM,C003_predicted_gradcam
+C003,calculus/(176).jpg,G00074,correct,calculus,calculus,predicted,0,calculus,0.999283492565155,6.710508823394775,Grad-CAM++,C003_predicted_gradcam_pp
+C003,calculus/(176).jpg,G00074,correct,calculus,calculus,predicted,0,calculus,0.999283492565155,6.710508823394775,Occlusion Sensitivity,C003_predicted_occlusion
+C004,calculus/(584).jpg,G00114,correct,calculus,calculus,predicted,0,calculus,0.9995287656784058,6.966178894042969,Grad-CAM,C004_predicted_gradcam
+C004,calculus/(584).jpg,G00114,correct,calculus,calculus,predicted,0,calculus,0.9995287656784058,6.966178894042969,Grad-CAM++,C004_predicted_gradcam_pp
+C004,calculus/(584).jpg,G00114,correct,calculus,calculus,predicted,0,calculus,0.9995287656784058,6.966178894042969,Occlusion Sensitivity,C004_predicted_occlusion
+C005,calculus/(619).jpg,G00135,correct,calculus,calculus,predicted,0,calculus,0.9894393086433411,5.715799808502197,Grad-CAM,C005_predicted_gradcam
+C005,calculus/(619).jpg,G00135,correct,calculus,calculus,predicted,0,calculus,0.9894393086433411,5.715799808502197,Grad-CAM++,C005_predicted_gradcam_pp
+C005,calculus/(619).jpg,G00135,correct,calculus,calculus,predicted,0,calculus,0.9894393086433411,5.715799808502197,Occlusion Sensitivity,C005_predicted_occlusion
+C006,calculus/(667).jpg,G00155,correct,calculus,calculus,predicted,0,calculus,0.9992092251777649,6.728598594665527,Grad-CAM,C006_predicted_gradcam
+C006,calculus/(667).jpg,G00155,correct,calculus,calculus,predicted,0,calculus,0.9992092251777649,6.728598594665527,Grad-CAM++,C006_predicted_gradcam_pp
+C006,calculus/(667).jpg,G00155,correct,calculus,calculus,predicted,0,calculus,0.9992092251777649,6.728598594665527,Occlusion Sensitivity,C006_predicted_occlusion
+C007,calculus/(689).jpg,G00159,correct,calculus,calculus,predicted,0,calculus,0.9997939467430115,8.203466415405273,Grad-CAM,C007_predicted_gradcam
+C007,calculus/(689).jpg,G00159,correct,calculus,calculus,predicted,0,calculus,0.9997939467430115,8.203466415405273,Grad-CAM++,C007_predicted_gradcam_pp
+C007,calculus/(689).jpg,G00159,correct,calculus,calculus,predicted,0,calculus,0.9997939467430115,8.203466415405273,Occlusion Sensitivity,C007_predicted_occlusion
+C008,calculus/(760).jpg,G00183,correct,calculus,calculus,predicted,0,calculus,0.8789554834365845,2.632931709289551,Grad-CAM,C008_predicted_gradcam
+C008,calculus/(760).jpg,G00183,correct,calculus,calculus,predicted,0,calculus,0.8789554834365845,2.632931709289551,Grad-CAM++,C008_predicted_gradcam_pp
+C008,calculus/(760).jpg,G00183,correct,calculus,calculus,predicted,0,calculus,0.8789554834365845,2.632931709289551,Occlusion Sensitivity,C008_predicted_occlusion
+C009,calculus/(848).jpg,G00211,correct,calculus,calculus,predicted,0,calculus,0.9961315393447876,5.488899230957031,Grad-CAM,C009_predicted_gradcam
+C009,calculus/(848).jpg,G00211,correct,calculus,calculus,predicted,0,calculus,0.9961315393447876,5.488899230957031,Grad-CAM++,C009_predicted_gradcam_pp
+C009,calculus/(848).jpg,G00211,correct,calculus,calculus,predicted,0,calculus,0.9961315393447876,5.488899230957031,Occlusion Sensitivity,C009_predicted_occlusion
+C010,calculus/(992).jpg,G00258,correct,calculus,calculus,predicted,0,calculus,0.9997770190238953,7.348708629608154,Grad-CAM,C010_predicted_gradcam
+C010,calculus/(992).jpg,G00258,correct,calculus,calculus,predicted,0,calculus,0.9997770190238953,7.348708629608154,Grad-CAM++,C010_predicted_gradcam_pp
+C010,calculus/(992).jpg,G00258,correct,calculus,calculus,predicted,0,calculus,0.9997770190238953,7.348708629608154,Occlusion Sensitivity,C010_predicted_occlusion
+C011,caries/109.jpg,G00271,correct,caries,caries,predicted,1,caries,0.9999961853027344,11.013191223144531,Grad-CAM,C011_predicted_gradcam
+C011,caries/109.jpg,G00271,correct,caries,caries,predicted,1,caries,0.9999961853027344,11.013191223144531,Grad-CAM++,C011_predicted_gradcam_pp
+C011,caries/109.jpg,G00271,correct,caries,caries,predicted,1,caries,0.9999961853027344,11.013191223144531,Occlusion Sensitivity,C011_predicted_occlusion
+C012,caries/115.jpg,G00277,correct,caries,caries,predicted,1,caries,0.9999372959136963,9.790960311889648,Grad-CAM,C012_predicted_gradcam
+C012,caries/115.jpg,G00277,correct,caries,caries,predicted,1,caries,0.9999372959136963,9.790960311889648,Grad-CAM++,C012_predicted_gradcam_pp
+C012,caries/115.jpg,G00277,correct,caries,caries,predicted,1,caries,0.9999372959136963,9.790960311889648,Occlusion Sensitivity,C012_predicted_occlusion
+C013,caries/141.jpg,G00302,correct,caries,caries,predicted,1,caries,0.9999607801437378,9.327451705932617,Grad-CAM,C013_predicted_gradcam
+C013,caries/141.jpg,G00302,correct,caries,caries,predicted,1,caries,0.9999607801437378,9.327451705932617,Grad-CAM++,C013_predicted_gradcam_pp
+C013,caries/141.jpg,G00302,correct,caries,caries,predicted,1,caries,0.9999607801437378,9.327451705932617,Occlusion Sensitivity,C013_predicted_occlusion
+C014,caries/147.jpg,G00307,correct,caries,caries,predicted,1,caries,0.9961197376251221,6.391574382781982,Grad-CAM,C014_predicted_gradcam
+C014,caries/147.jpg,G00307,correct,caries,caries,predicted,1,caries,0.9961197376251221,6.391574382781982,Grad-CAM++,C014_predicted_gradcam_pp
+C014,caries/147.jpg,G00307,correct,caries,caries,predicted,1,caries,0.9961197376251221,6.391574382781982,Occlusion Sensitivity,C014_predicted_occlusion
+C015,caries/160.jpg,G00320,correct,caries,caries,predicted,1,caries,0.994543194770813,4.778553485870361,Grad-CAM,C015_predicted_gradcam
+C015,caries/160.jpg,G00320,correct,caries,caries,predicted,1,caries,0.994543194770813,4.778553485870361,Grad-CAM++,C015_predicted_gradcam_pp
+C015,caries/160.jpg,G00320,correct,caries,caries,predicted,1,caries,0.994543194770813,4.778553485870361,Occlusion Sensitivity,C015_predicted_occlusion
+C016,caries/199.jpg,G00353,correct,caries,caries,predicted,1,caries,0.9990940093994141,7.090089797973633,Grad-CAM,C016_predicted_gradcam
+C016,caries/199.jpg,G00353,correct,caries,caries,predicted,1,caries,0.9990940093994141,7.090089797973633,Grad-CAM++,C016_predicted_gradcam_pp
+C016,caries/199.jpg,G00353,correct,caries,caries,predicted,1,caries,0.9990940093994141,7.090089797973633,Occlusion Sensitivity,C016_predicted_occlusion
+C017,caries/36.jpg,G00327,correct,caries,caries,predicted,1,caries,0.9850987195968628,4.81590461730957,Grad-CAM,C017_predicted_gradcam
+C017,caries/36.jpg,G00327,correct,caries,caries,predicted,1,caries,0.9850987195968628,4.81590461730957,Grad-CAM++,C017_predicted_gradcam_pp
+C017,caries/36.jpg,G00327,correct,caries,caries,predicted,1,caries,0.9850987195968628,4.81590461730957,Occlusion Sensitivity,C017_predicted_occlusion
+C018,caries/41.jpg,G00389,correct,caries,caries,predicted,1,caries,0.9983291029930115,6.636775016784668,Grad-CAM,C018_predicted_gradcam
+C018,caries/41.jpg,G00389,correct,caries,caries,predicted,1,caries,0.9983291029930115,6.636775016784668,Grad-CAM++,C018_predicted_gradcam_pp
+C018,caries/41.jpg,G00389,correct,caries,caries,predicted,1,caries,0.9983291029930115,6.636775016784668,Occlusion Sensitivity,C018_predicted_occlusion
+C019,caries/95.jpg,G00436,correct,caries,caries,predicted,1,caries,0.899868369102478,3.1510472297668457,Grad-CAM,C019_predicted_gradcam
+C019,caries/95.jpg,G00436,correct,caries,caries,predicted,1,caries,0.899868369102478,3.1510472297668457,Grad-CAM++,C019_predicted_gradcam_pp
+C019,caries/95.jpg,G00436,correct,caries,caries,predicted,1,caries,0.899868369102478,3.1510472297668457,Occlusion Sensitivity,C019_predicted_occlusion
+C020,caries/99.jpg,G00438,correct,caries,caries,predicted,1,caries,0.9926268458366394,5.425060272216797,Grad-CAM,C020_predicted_gradcam
+C020,caries/99.jpg,G00438,correct,caries,caries,predicted,1,caries,0.9926268458366394,5.425060272216797,Grad-CAM++,C020_predicted_gradcam_pp
+C020,caries/99.jpg,G00438,correct,caries,caries,predicted,1,caries,0.9926268458366394,5.425060272216797,Occlusion Sensitivity,C020_predicted_occlusion
+C021,gingivitis/(1087).jpg,G00504,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9975305199623108,5.697000503540039,Grad-CAM,C021_predicted_gradcam
+C021,gingivitis/(1087).jpg,G00504,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9975305199623108,5.697000503540039,Grad-CAM++,C021_predicted_gradcam_pp
+C021,gingivitis/(1087).jpg,G00504,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9975305199623108,5.697000503540039,Occlusion Sensitivity,C021_predicted_occlusion
+C022,gingivitis/(1238).jpg,G00589,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.999950647354126,9.21632194519043,Grad-CAM,C022_predicted_gradcam
+C022,gingivitis/(1238).jpg,G00589,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.999950647354126,9.21632194519043,Grad-CAM++,C022_predicted_gradcam_pp
+C022,gingivitis/(1238).jpg,G00589,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.999950647354126,9.21632194519043,Occlusion Sensitivity,C022_predicted_occlusion
+C023,gingivitis/(1469).jpg,G00727,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9935755133628845,5.069483757019043,Grad-CAM,C023_predicted_gradcam
+C023,gingivitis/(1469).jpg,G00727,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9935755133628845,5.069483757019043,Grad-CAM++,C023_predicted_gradcam_pp
+C023,gingivitis/(1469).jpg,G00727,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9935755133628845,5.069483757019043,Occlusion Sensitivity,C023_predicted_occlusion
+C024,gingivitis/(1603).jpg,G00802,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9998583793640137,8.135629653930664,Grad-CAM,C024_predicted_gradcam
+C024,gingivitis/(1603).jpg,G00802,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9998583793640137,8.135629653930664,Grad-CAM++,C024_predicted_gradcam_pp
+C024,gingivitis/(1603).jpg,G00802,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9998583793640137,8.135629653930664,Occlusion Sensitivity,C024_predicted_occlusion
+C025,gingivitis/(1896).jpg,G00969,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9851894974708557,4.277050018310547,Grad-CAM,C025_predicted_gradcam
+C025,gingivitis/(1896).jpg,G00969,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9851894974708557,4.277050018310547,Grad-CAM++,C025_predicted_gradcam_pp
+C025,gingivitis/(1896).jpg,G00969,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9851894974708557,4.277050018310547,Occlusion Sensitivity,C025_predicted_occlusion
+C026,gingivitis/(1903).jpg,G00972,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9922987818717957,5.298428058624268,Grad-CAM,C026_predicted_gradcam
+C026,gingivitis/(1903).jpg,G00972,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9922987818717957,5.298428058624268,Grad-CAM++,C026_predicted_gradcam_pp
+C026,gingivitis/(1903).jpg,G00972,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9922987818717957,5.298428058624268,Occlusion Sensitivity,C026_predicted_occlusion
+C027,gingivitis/(1946).jpg,G00996,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9979850053787231,6.352574825286865,Grad-CAM,C027_predicted_gradcam
+C027,gingivitis/(1946).jpg,G00996,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9979850053787231,6.352574825286865,Grad-CAM++,C027_predicted_gradcam_pp
+C027,gingivitis/(1946).jpg,G00996,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9979850053787231,6.352574825286865,Occlusion Sensitivity,C027_predicted_occlusion
+C028,gingivitis/(2023).jpg,G01038,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9999097585678101,10.1647367477417,Grad-CAM,C028_predicted_gradcam
+C028,gingivitis/(2023).jpg,G01038,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9999097585678101,10.1647367477417,Grad-CAM++,C028_predicted_gradcam_pp
+C028,gingivitis/(2023).jpg,G01038,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9999097585678101,10.1647367477417,Occlusion Sensitivity,C028_predicted_occlusion
+C029,gingivitis/(466).jpg,G01125,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9985468983650208,6.855245590209961,Grad-CAM,C029_predicted_gradcam
+C029,gingivitis/(466).jpg,G01125,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9985468983650208,6.855245590209961,Grad-CAM++,C029_predicted_gradcam_pp
+C029,gingivitis/(466).jpg,G01125,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9985468983650208,6.855245590209961,Occlusion Sensitivity,C029_predicted_occlusion
+C030,gingivitis/(570).jpg,G01094,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9691433310508728,4.172896385192871,Grad-CAM,C030_predicted_gradcam
+C030,gingivitis/(570).jpg,G01094,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9691433310508728,4.172896385192871,Grad-CAM++,C030_predicted_gradcam_pp
+C030,gingivitis/(570).jpg,G01094,correct,gingivitis,gingivitis,predicted,2,gingivitis,0.9691433310508728,4.172896385192871,Occlusion Sensitivity,C030_predicted_occlusion
+C031,hypodontia/(1054).jpg,G01210,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9615837931632996,4.999990463256836,Grad-CAM,C031_predicted_gradcam
+C031,hypodontia/(1054).jpg,G01210,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9615837931632996,4.999990463256836,Grad-CAM++,C031_predicted_gradcam_pp
+C031,hypodontia/(1054).jpg,G01210,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9615837931632996,4.999990463256836,Occlusion Sensitivity,C031_predicted_occlusion
+C032,hypodontia/(516).JPG,G01376,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999675750732422,8.667045593261719,Grad-CAM,C032_predicted_gradcam
+C032,hypodontia/(516).JPG,G01376,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999675750732422,8.667045593261719,Grad-CAM++,C032_predicted_gradcam_pp
+C032,hypodontia/(516).JPG,G01376,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999675750732422,8.667045593261719,Occlusion Sensitivity,C032_predicted_occlusion
+C033,hypodontia/(533).jpg,G01399,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9061300158500671,4.211008548736572,Grad-CAM,C033_predicted_gradcam
+C033,hypodontia/(533).jpg,G01399,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9061300158500671,4.211008548736572,Grad-CAM++,C033_predicted_gradcam_pp
+C033,hypodontia/(533).jpg,G01399,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9061300158500671,4.211008548736572,Occlusion Sensitivity,C033_predicted_occlusion
+C034,hypodontia/(571).JPG,G01420,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.999983549118042,9.33919906616211,Grad-CAM,C034_predicted_gradcam
+C034,hypodontia/(571).JPG,G01420,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.999983549118042,9.33919906616211,Grad-CAM++,C034_predicted_gradcam_pp
+C034,hypodontia/(571).JPG,G01420,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.999983549118042,9.33919906616211,Occlusion Sensitivity,C034_predicted_occlusion
+C035,hypodontia/(623).JPG,G01472,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9998377561569214,8.009299278259277,Grad-CAM,C035_predicted_gradcam
+C035,hypodontia/(623).JPG,G01472,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9998377561569214,8.009299278259277,Grad-CAM++,C035_predicted_gradcam_pp
+C035,hypodontia/(623).JPG,G01472,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9998377561569214,8.009299278259277,Occlusion Sensitivity,C035_predicted_occlusion
+C036,hypodontia/(667).jpg,G01515,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9807532429695129,5.806220054626465,Grad-CAM,C036_predicted_gradcam
+C036,hypodontia/(667).jpg,G01515,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9807532429695129,5.806220054626465,Grad-CAM++,C036_predicted_gradcam_pp
+C036,hypodontia/(667).jpg,G01515,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9807532429695129,5.806220054626465,Occlusion Sensitivity,C036_predicted_occlusion
+C037,hypodontia/(812).jpg,G01654,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9889638423919678,5.594505310058594,Grad-CAM,C037_predicted_gradcam
+C037,hypodontia/(812).jpg,G01654,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9889638423919678,5.594505310058594,Grad-CAM++,C037_predicted_gradcam_pp
+C037,hypodontia/(812).jpg,G01654,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9889638423919678,5.594505310058594,Occlusion Sensitivity,C037_predicted_occlusion
+C038,hypodontia/(896).JPG,G01734,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999972581863403,10.578807830810547,Grad-CAM,C038_predicted_gradcam
+C038,hypodontia/(896).JPG,G01734,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999972581863403,10.578807830810547,Grad-CAM++,C038_predicted_gradcam_pp
+C038,hypodontia/(896).JPG,G01734,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9999972581863403,10.578807830810547,Occlusion Sensitivity,C038_predicted_occlusion
+C039,hypodontia/(912).JPG,G01749,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9991532564163208,6.100100994110107,Grad-CAM,C039_predicted_gradcam
+C039,hypodontia/(912).JPG,G01749,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9991532564163208,6.100100994110107,Grad-CAM++,C039_predicted_gradcam_pp
+C039,hypodontia/(912).JPG,G01749,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9991532564163208,6.100100994110107,Occlusion Sensitivity,C039_predicted_occlusion
+C040,hypodontia/(933).JPG,G01770,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9994841814041138,6.8336405754089355,Grad-CAM,C040_predicted_gradcam
+C040,hypodontia/(933).JPG,G01770,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9994841814041138,6.8336405754089355,Grad-CAM++,C040_predicted_gradcam_pp
+C040,hypodontia/(933).JPG,G01770,correct,hypodontia,hypodontia,predicted,3,hypodontia,0.9994841814041138,6.8336405754089355,Occlusion Sensitivity,C040_predicted_occlusion
+C041,toothDiscoloration/107.jpg,G01842,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9869756698608398,5.100111484527588,Grad-CAM,C041_predicted_gradcam
+C041,toothDiscoloration/107.jpg,G01842,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9869756698608398,5.100111484527588,Grad-CAM++,C041_predicted_gradcam_pp
+C041,toothDiscoloration/107.jpg,G01842,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9869756698608398,5.100111484527588,Occlusion Sensitivity,C041_predicted_occlusion
+C042,toothDiscoloration/128.jpg,G01864,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.8990386724472046,2.3865952491760254,Grad-CAM,C042_predicted_gradcam
+C042,toothDiscoloration/128.jpg,G01864,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.8990386724472046,2.3865952491760254,Grad-CAM++,C042_predicted_gradcam_pp
+C042,toothDiscoloration/128.jpg,G01864,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.8990386724472046,2.3865952491760254,Occlusion Sensitivity,C042_predicted_occlusion
+C043,toothDiscoloration/16.jpg,G01896,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9660326242446899,4.058232307434082,Grad-CAM,C043_predicted_gradcam
+C043,toothDiscoloration/16.jpg,G01896,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9660326242446899,4.058232307434082,Grad-CAM++,C043_predicted_gradcam_pp
+C043,toothDiscoloration/16.jpg,G01896,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9660326242446899,4.058232307434082,Occlusion Sensitivity,C043_predicted_occlusion
+C044,toothDiscoloration/3.jpg,G01927,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9996117949485779,7.128204822540283,Grad-CAM,C044_predicted_gradcam
+C044,toothDiscoloration/3.jpg,G01927,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9996117949485779,7.128204822540283,Grad-CAM++,C044_predicted_gradcam_pp
+C044,toothDiscoloration/3.jpg,G01927,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9996117949485779,7.128204822540283,Occlusion Sensitivity,C044_predicted_occlusion
+C045,toothDiscoloration/60.jpg,G01958,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.936964750289917,3.6657161712646484,Grad-CAM,C045_predicted_gradcam
+C045,toothDiscoloration/60.jpg,G01958,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.936964750289917,3.6657161712646484,Grad-CAM++,C045_predicted_gradcam_pp
+C045,toothDiscoloration/60.jpg,G01958,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.936964750289917,3.6657161712646484,Occlusion Sensitivity,C045_predicted_occlusion
+C046,toothDiscoloration/62.jpg,G01960,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9960249662399292,5.008138179779053,Grad-CAM,C046_predicted_gradcam
+C046,toothDiscoloration/62.jpg,G01960,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9960249662399292,5.008138179779053,Grad-CAM++,C046_predicted_gradcam_pp
+C046,toothDiscoloration/62.jpg,G01960,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9960249662399292,5.008138179779053,Occlusion Sensitivity,C046_predicted_occlusion
+C047,toothDiscoloration/72.jpg,G01971,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9993471503257751,6.709735870361328,Grad-CAM,C047_predicted_gradcam
+C047,toothDiscoloration/72.jpg,G01971,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9993471503257751,6.709735870361328,Grad-CAM++,C047_predicted_gradcam_pp
+C047,toothDiscoloration/72.jpg,G01971,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9993471503257751,6.709735870361328,Occlusion Sensitivity,C047_predicted_occlusion
+C048,toothDiscoloration/87.jpg,G01983,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9743014574050903,3.4314088821411133,Grad-CAM,C048_predicted_gradcam
+C048,toothDiscoloration/87.jpg,G01983,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9743014574050903,3.4314088821411133,Grad-CAM++,C048_predicted_gradcam_pp
+C048,toothDiscoloration/87.jpg,G01983,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9743014574050903,3.4314088821411133,Occlusion Sensitivity,C048_predicted_occlusion
+C049,toothDiscoloration/95.jpg,G01992,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9995312690734863,6.727001190185547,Grad-CAM,C049_predicted_gradcam
+C049,toothDiscoloration/95.jpg,G01992,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9995312690734863,6.727001190185547,Grad-CAM++,C049_predicted_gradcam_pp
+C049,toothDiscoloration/95.jpg,G01992,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9995312690734863,6.727001190185547,Occlusion Sensitivity,C049_predicted_occlusion
+C050,toothDiscoloration/97.jpg,G01994,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9998652935028076,8.345807075500488,Grad-CAM,C050_predicted_gradcam
+C050,toothDiscoloration/97.jpg,G01994,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9998652935028076,8.345807075500488,Grad-CAM++,C050_predicted_gradcam_pp
+C050,toothDiscoloration/97.jpg,G01994,correct,toothDiscoloration,toothDiscoloration,predicted,4,toothDiscoloration,0.9998652935028076,8.345807075500488,Occlusion Sensitivity,C050_predicted_occlusion
+C051,ulcers/1.jpg,G01998,correct,ulcers,ulcers,predicted,5,ulcers,0.995142936706543,5.191005229949951,Grad-CAM,C051_predicted_gradcam
+C051,ulcers/1.jpg,G01998,correct,ulcers,ulcers,predicted,5,ulcers,0.995142936706543,5.191005229949951,Grad-CAM++,C051_predicted_gradcam_pp
+C051,ulcers/1.jpg,G01998,correct,ulcers,ulcers,predicted,5,ulcers,0.995142936706543,5.191005229949951,Occlusion Sensitivity,C051_predicted_occlusion
+C052,ulcers/133.jpg,G02034,correct,ulcers,ulcers,predicted,5,ulcers,0.9727890491485596,3.75596284866333,Grad-CAM,C052_predicted_gradcam
+C052,ulcers/133.jpg,G02034,correct,ulcers,ulcers,predicted,5,ulcers,0.9727890491485596,3.75596284866333,Grad-CAM++,C052_predicted_gradcam_pp
+C052,ulcers/133.jpg,G02034,correct,ulcers,ulcers,predicted,5,ulcers,0.9727890491485596,3.75596284866333,Occlusion Sensitivity,C052_predicted_occlusion
+C053,ulcers/153.jpg,G02055,correct,ulcers,ulcers,predicted,5,ulcers,0.9998188614845276,7.955924987792969,Grad-CAM,C053_predicted_gradcam
+C053,ulcers/153.jpg,G02055,correct,ulcers,ulcers,predicted,5,ulcers,0.9998188614845276,7.955924987792969,Grad-CAM++,C053_predicted_gradcam_pp
+C053,ulcers/153.jpg,G02055,correct,ulcers,ulcers,predicted,5,ulcers,0.9998188614845276,7.955924987792969,Occlusion Sensitivity,C053_predicted_occlusion
+C054,ulcers/173.jpg,G02075,correct,ulcers,ulcers,predicted,5,ulcers,0.9841623306274414,4.227089881896973,Grad-CAM,C054_predicted_gradcam
+C054,ulcers/173.jpg,G02075,correct,ulcers,ulcers,predicted,5,ulcers,0.9841623306274414,4.227089881896973,Grad-CAM++,C054_predicted_gradcam_pp
+C054,ulcers/173.jpg,G02075,correct,ulcers,ulcers,predicted,5,ulcers,0.9841623306274414,4.227089881896973,Occlusion Sensitivity,C054_predicted_occlusion
+C055,ulcers/213.jpg,G02113,correct,ulcers,ulcers,predicted,5,ulcers,0.9881680607795715,4.597906112670898,Grad-CAM,C055_predicted_gradcam
+C055,ulcers/213.jpg,G02113,correct,ulcers,ulcers,predicted,5,ulcers,0.9881680607795715,4.597906112670898,Grad-CAM++,C055_predicted_gradcam_pp
+C055,ulcers/213.jpg,G02113,correct,ulcers,ulcers,predicted,5,ulcers,0.9881680607795715,4.597906112670898,Occlusion Sensitivity,C055_predicted_occlusion
+C056,ulcers/222.jpg,G02121,correct,ulcers,ulcers,predicted,5,ulcers,0.997581958770752,6.2834272384643555,Grad-CAM,C056_predicted_gradcam
+C056,ulcers/222.jpg,G02121,correct,ulcers,ulcers,predicted,5,ulcers,0.997581958770752,6.2834272384643555,Grad-CAM++,C056_predicted_gradcam_pp
+C056,ulcers/222.jpg,G02121,correct,ulcers,ulcers,predicted,5,ulcers,0.997581958770752,6.2834272384643555,Occlusion Sensitivity,C056_predicted_occlusion
+C057,ulcers/229.jpg,G02126,correct,ulcers,ulcers,predicted,5,ulcers,0.9949593544006348,5.249262809753418,Grad-CAM,C057_predicted_gradcam
+C057,ulcers/229.jpg,G02126,correct,ulcers,ulcers,predicted,5,ulcers,0.9949593544006348,5.249262809753418,Grad-CAM++,C057_predicted_gradcam_pp
+C057,ulcers/229.jpg,G02126,correct,ulcers,ulcers,predicted,5,ulcers,0.9949593544006348,5.249262809753418,Occlusion Sensitivity,C057_predicted_occlusion
+C058,ulcers/256.jpg,G02154,correct,ulcers,ulcers,predicted,5,ulcers,0.9999525547027588,10.530672073364258,Grad-CAM,C058_predicted_gradcam
+C058,ulcers/256.jpg,G02154,correct,ulcers,ulcers,predicted,5,ulcers,0.9999525547027588,10.530672073364258,Grad-CAM++,C058_predicted_gradcam_pp
+C058,ulcers/256.jpg,G02154,correct,ulcers,ulcers,predicted,5,ulcers,0.9999525547027588,10.530672073364258,Occlusion Sensitivity,C058_predicted_occlusion
+C059,ulcers/58.jpg,G02188,correct,ulcers,ulcers,predicted,5,ulcers,0.9983002543449402,5.860796928405762,Grad-CAM,C059_predicted_gradcam
+C059,ulcers/58.jpg,G02188,correct,ulcers,ulcers,predicted,5,ulcers,0.9983002543449402,5.860796928405762,Grad-CAM++,C059_predicted_gradcam_pp
+C059,ulcers/58.jpg,G02188,correct,ulcers,ulcers,predicted,5,ulcers,0.9983002543449402,5.860796928405762,Occlusion Sensitivity,C059_predicted_occlusion
+C060,ulcers/86.jpg,G02206,correct,ulcers,ulcers,predicted,5,ulcers,0.9183592200279236,3.7262163162231445,Grad-CAM,C060_predicted_gradcam
+C060,ulcers/86.jpg,G02206,correct,ulcers,ulcers,predicted,5,ulcers,0.9183592200279236,3.7262163162231445,Grad-CAM++,C060_predicted_gradcam_pp
+C060,ulcers/86.jpg,G02206,correct,ulcers,ulcers,predicted,5,ulcers,0.9183592200279236,3.7262163162231445,Occlusion Sensitivity,C060_predicted_occlusion
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,predicted,5,ulcers,0.5166147351264954,1.2067797183990479,Grad-CAM,E001_predicted_gradcam
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,predicted,5,ulcers,0.5166147351264954,1.2067797183990479,Grad-CAM++,E001_predicted_gradcam_pp
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,predicted,5,ulcers,0.5166147351264954,1.2067797183990479,Occlusion Sensitivity,E001_predicted_occlusion
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,true,1,caries,0.1465708464384079,-0.053008824586868286,Grad-CAM,E001_true_gradcam
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,true,1,caries,0.1465708464384079,-0.053008824586868286,Grad-CAM++,E001_true_gradcam_pp
+E001,caries/108.jpg,G00270,incorrect,caries,ulcers,true,1,caries,0.1465708464384079,-0.053008824586868286,Occlusion Sensitivity,E001_true_occlusion
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,predicted,2,gingivitis,0.848191499710083,3.3005805015563965,Grad-CAM,E002_predicted_gradcam
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,predicted,2,gingivitis,0.848191499710083,3.3005805015563965,Grad-CAM++,E002_predicted_gradcam_pp
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,predicted,2,gingivitis,0.848191499710083,3.3005805015563965,Occlusion Sensitivity,E002_predicted_occlusion
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,true,1,caries,0.14387932419776917,1.5264489650726318,Grad-CAM,E002_true_gradcam
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,true,1,caries,0.14387932419776917,1.5264489650726318,Grad-CAM++,E002_true_gradcam_pp
+E002,caries/122.jpg,G00283,incorrect,caries,gingivitis,true,1,caries,0.14387932419776917,1.5264489650726318,Occlusion Sensitivity,E002_true_occlusion
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,predicted,2,gingivitis,0.9992733597755432,8.17670726776123,Grad-CAM,E003_predicted_gradcam
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,predicted,2,gingivitis,0.9992733597755432,8.17670726776123,Grad-CAM++,E003_predicted_gradcam_pp
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,predicted,2,gingivitis,0.9992733597755432,8.17670726776123,Occlusion Sensitivity,E003_predicted_occlusion
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,true,1,caries,0.0006888347561471164,0.8969248533248901,Grad-CAM,E003_true_gradcam
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,true,1,caries,0.0006888347561471164,0.8969248533248901,Grad-CAM++,E003_true_gradcam_pp
+E003,caries/124.jpg,G00285,incorrect,caries,gingivitis,true,1,caries,0.0006888347561471164,0.8969248533248901,Occlusion Sensitivity,E003_true_occlusion
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9534411430358887,3.54365873336792,Grad-CAM,E004_predicted_gradcam
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9534411430358887,3.54365873336792,Grad-CAM++,E004_predicted_gradcam_pp
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9534411430358887,3.54365873336792,Occlusion Sensitivity,E004_predicted_occlusion
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,true,1,caries,0.02587668038904667,-0.06307664513587952,Grad-CAM,E004_true_gradcam
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,true,1,caries,0.02587668038904667,-0.06307664513587952,Grad-CAM++,E004_true_gradcam_pp
+E004,caries/140.jpg,G00301,incorrect,caries,hypodontia,true,1,caries,0.02587668038904667,-0.06307664513587952,Occlusion Sensitivity,E004_true_occlusion
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,predicted,0,calculus,0.916355311870575,3.098027229309082,Grad-CAM,E005_predicted_gradcam
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,predicted,0,calculus,0.916355311870575,3.098027229309082,Grad-CAM++,E005_predicted_gradcam_pp
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,predicted,0,calculus,0.916355311870575,3.098027229309082,Occlusion Sensitivity,E005_predicted_occlusion
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,true,1,caries,0.0020502719562500715,-3.0044045448303223,Grad-CAM,E005_true_gradcam
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,true,1,caries,0.0020502719562500715,-3.0044045448303223,Grad-CAM++,E005_true_gradcam_pp
+E005,caries/146.jpg,G00306,incorrect,caries,calculus,true,1,caries,0.0020502719562500715,-3.0044045448303223,Occlusion Sensitivity,E005_true_occlusion
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9204626679420471,4.292221546173096,Grad-CAM,E006_predicted_gradcam
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9204626679420471,4.292221546173096,Grad-CAM++,E006_predicted_gradcam_pp
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,predicted,3,hypodontia,0.9204626679420471,4.292221546173096,Occlusion Sensitivity,E006_predicted_occlusion
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,true,1,caries,0.06353704631328583,1.6189682483673096,Grad-CAM,E006_true_gradcam
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,true,1,caries,0.06353704631328583,1.6189682483673096,Grad-CAM++,E006_true_gradcam_pp
+E006,caries/164.jpg,G00324,incorrect,caries,hypodontia,true,1,caries,0.06353704631328583,1.6189682483673096,Occlusion Sensitivity,E006_true_occlusion
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,predicted,3,hypodontia,0.5148988366127014,1.6356312036514282,Grad-CAM,E007_predicted_gradcam
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,predicted,3,hypodontia,0.5148988366127014,1.6356312036514282,Grad-CAM++,E007_predicted_gradcam_pp
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,predicted,3,hypodontia,0.5148988366127014,1.6356312036514282,Occlusion Sensitivity,E007_predicted_occlusion
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,true,1,caries,0.028733350336551666,-1.250280737876892,Grad-CAM,E007_true_gradcam
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,true,1,caries,0.028733350336551666,-1.250280737876892,Grad-CAM++,E007_true_gradcam_pp
+E007,caries/193.jpg,G00347,incorrect,caries,hypodontia,true,1,caries,0.028733350336551666,-1.250280737876892,Occlusion Sensitivity,E007_true_occlusion
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,predicted,4,toothDiscoloration,0.953278124332428,3.1149044036865234,Grad-CAM,E008_predicted_gradcam
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,predicted,4,toothDiscoloration,0.953278124332428,3.1149044036865234,Grad-CAM++,E008_predicted_gradcam_pp
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,predicted,4,toothDiscoloration,0.953278124332428,3.1149044036865234,Occlusion Sensitivity,E008_predicted_occlusion
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,true,1,caries,0.002121097408235073,-2.9930684566497803,Grad-CAM,E008_true_gradcam
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,true,1,caries,0.002121097408235073,-2.9930684566497803,Grad-CAM++,E008_true_gradcam_pp
+E008,caries/26.jpg,G00377,incorrect,caries,toothDiscoloration,true,1,caries,0.002121097408235073,-2.9930684566497803,Occlusion Sensitivity,E008_true_occlusion
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,predicted,5,ulcers,0.5850422382354736,0.8647463321685791,Grad-CAM,E009_predicted_gradcam
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,predicted,5,ulcers,0.5850422382354736,0.8647463321685791,Grad-CAM++,E009_predicted_gradcam_pp
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,predicted,5,ulcers,0.5850422382354736,0.8647463321685791,Occlusion Sensitivity,E009_predicted_occlusion
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,true,1,caries,0.08713432401418686,-1.0394868850708008,Grad-CAM,E009_true_gradcam
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,true,1,caries,0.08713432401418686,-1.0394868850708008,Grad-CAM++,E009_true_gradcam_pp
+E009,caries/47.jpg,G00393,incorrect,caries,ulcers,true,1,caries,0.08713432401418686,-1.0394868850708008,Occlusion Sensitivity,E009_true_occlusion
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,predicted,2,gingivitis,0.881722092628479,3.4375643730163574,Grad-CAM,E010_predicted_gradcam
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,predicted,2,gingivitis,0.881722092628479,3.4375643730163574,Grad-CAM++,E010_predicted_gradcam_pp
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,predicted,2,gingivitis,0.881722092628479,3.4375643730163574,Occlusion Sensitivity,E010_predicted_occlusion
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,true,1,caries,0.10116571187973022,1.2724473476409912,Grad-CAM,E010_true_gradcam
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,true,1,caries,0.10116571187973022,1.2724473476409912,Grad-CAM++,E010_true_gradcam_pp
+E010,caries/81.jpg,G00426,incorrect,caries,gingivitis,true,1,caries,0.10116571187973022,1.2724473476409912,Occlusion Sensitivity,E010_true_occlusion
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,predicted,3,hypodontia,0.8453559875488281,3.836709499359131,Grad-CAM,E011_predicted_gradcam
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,predicted,3,hypodontia,0.8453559875488281,3.836709499359131,Grad-CAM++,E011_predicted_gradcam_pp
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,predicted,3,hypodontia,0.8453559875488281,3.836709499359131,Occlusion Sensitivity,E011_predicted_occlusion
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,true,1,caries,0.10950752347707748,1.7929449081420898,Grad-CAM,E011_true_gradcam
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,true,1,caries,0.10950752347707748,1.7929449081420898,Grad-CAM++,E011_true_gradcam_pp
+E011,caries/88.jpg,G00432,incorrect,caries,hypodontia,true,1,caries,0.10950752347707748,1.7929449081420898,Occlusion Sensitivity,E011_true_occlusion
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,predicted,0,calculus,0.7914419770240784,2.1522021293640137,Grad-CAM,E012_predicted_gradcam
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,predicted,0,calculus,0.7914419770240784,2.1522021293640137,Grad-CAM++,E012_predicted_gradcam_pp
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,predicted,0,calculus,0.7914419770240784,2.1522021293640137,Occlusion Sensitivity,E012_predicted_occlusion
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,true,2,gingivitis,0.1269659399986267,0.3222643733024597,Grad-CAM,E012_true_gradcam
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,true,2,gingivitis,0.1269659399986267,0.3222643733024597,Grad-CAM++,E012_true_gradcam_pp
+E012,gingivitis/(1461).jpg,G00725,incorrect,gingivitis,calculus,true,2,gingivitis,0.1269659399986267,0.3222643733024597,Occlusion Sensitivity,E012_true_occlusion
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,predicted,1,caries,0.9280840158462524,3.048280715942383,Grad-CAM,E013_predicted_gradcam
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,predicted,1,caries,0.9280840158462524,3.048280715942383,Grad-CAM++,E013_predicted_gradcam_pp
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,predicted,1,caries,0.9280840158462524,3.048280715942383,Occlusion Sensitivity,E013_predicted_occlusion
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,true,2,gingivitis,0.049425698816776276,0.1156289204955101,Grad-CAM,E013_true_gradcam
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,true,2,gingivitis,0.049425698816776276,0.1156289204955101,Grad-CAM++,E013_true_gradcam_pp
+E013,gingivitis/(1500).jpg,G00743,incorrect,gingivitis,caries,true,2,gingivitis,0.049425698816776276,0.1156289204955101,Occlusion Sensitivity,E013_true_occlusion
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,predicted,0,calculus,0.5834223628044128,2.224437952041626,Grad-CAM,E014_predicted_gradcam
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,predicted,0,calculus,0.5834223628044128,2.224437952041626,Grad-CAM++,E014_predicted_gradcam_pp
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,predicted,0,calculus,0.5834223628044128,2.224437952041626,Occlusion Sensitivity,E014_predicted_occlusion
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,true,2,gingivitis,0.37456536293029785,1.7812929153442383,Grad-CAM,E014_true_gradcam
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,true,2,gingivitis,0.37456536293029785,1.7812929153442383,Grad-CAM++,E014_true_gradcam_pp
+E014,gingivitis/(2006).jpg,G01028,incorrect,gingivitis,calculus,true,2,gingivitis,0.37456536293029785,1.7812929153442383,Occlusion Sensitivity,E014_true_occlusion
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4582582414150238,1.1840791702270508,Grad-CAM,E015_predicted_gradcam
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4582582414150238,1.1840791702270508,Grad-CAM++,E015_predicted_gradcam_pp
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4582582414150238,1.1840791702270508,Occlusion Sensitivity,E015_predicted_occlusion
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.06503782421350479,-0.7683846354484558,Grad-CAM,E015_true_gradcam
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.06503782421350479,-0.7683846354484558,Grad-CAM++,E015_true_gradcam_pp
+E015,toothDiscoloration/114.jpg,G01849,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.06503782421350479,-0.7683846354484558,Occlusion Sensitivity,E015_true_occlusion
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,predicted,1,caries,0.838578462600708,3.304396629333496,Grad-CAM,E016_predicted_gradcam
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,predicted,1,caries,0.838578462600708,3.304396629333496,Grad-CAM++,E016_predicted_gradcam_pp
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,predicted,1,caries,0.838578462600708,3.304396629333496,Occlusion Sensitivity,E016_predicted_occlusion
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,true,4,toothDiscoloration,0.15587972104549408,1.62177312374115,Grad-CAM,E016_true_gradcam
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,true,4,toothDiscoloration,0.15587972104549408,1.62177312374115,Grad-CAM++,E016_true_gradcam_pp
+E016,toothDiscoloration/144.jpg,G01882,incorrect,toothDiscoloration,caries,true,4,toothDiscoloration,0.15587972104549408,1.62177312374115,Occlusion Sensitivity,E016_true_occlusion
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.4490632712841034,1.0874770879745483,Grad-CAM,E017_predicted_gradcam
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.4490632712841034,1.0874770879745483,Grad-CAM++,E017_predicted_gradcam_pp
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.4490632712841034,1.0874770879745483,Occlusion Sensitivity,E017_predicted_occlusion
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.03725843504071236,-1.401808261871338,Grad-CAM,E017_true_gradcam
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.03725843504071236,-1.401808261871338,Grad-CAM++,E017_true_gradcam_pp
+E017,toothDiscoloration/148.jpg,G01885,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.03725843504071236,-1.401808261871338,Occlusion Sensitivity,E017_true_occlusion
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4303109049797058,0.6769915223121643,Grad-CAM,E018_predicted_gradcam
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4303109049797058,0.6769915223121643,Grad-CAM++,E018_predicted_gradcam_pp
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,predicted,3,hypodontia,0.4303109049797058,0.6769915223121643,Occlusion Sensitivity,E018_predicted_occlusion
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.02498512901365757,-2.1692357063293457,Grad-CAM,E018_true_gradcam
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.02498512901365757,-2.1692357063293457,Grad-CAM++,E018_true_gradcam_pp
+E018,toothDiscoloration/178.jpg,G01911,incorrect,toothDiscoloration,hypodontia,true,4,toothDiscoloration,0.02498512901365757,-2.1692357063293457,Occlusion Sensitivity,E018_true_occlusion
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.9970177412033081,5.375863075256348,Grad-CAM,E019_predicted_gradcam
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.9970177412033081,5.375863075256348,Grad-CAM++,E019_predicted_gradcam_pp
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,predicted,0,calculus,0.9970177412033081,5.375863075256348,Occlusion Sensitivity,E019_predicted_occlusion
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.0004639594699256122,-2.296863317489624,Grad-CAM,E019_true_gradcam
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.0004639594699256122,-2.296863317489624,Grad-CAM++,E019_true_gradcam_pp
+E019,toothDiscoloration/54.jpg,G01951,incorrect,toothDiscoloration,calculus,true,4,toothDiscoloration,0.0004639594699256122,-2.296863317489624,Occlusion Sensitivity,E019_true_occlusion
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,predicted,1,caries,0.5802996754646301,3.1665730476379395,Grad-CAM,E020_predicted_gradcam
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,predicted,1,caries,0.5802996754646301,3.1665730476379395,Grad-CAM++,E020_predicted_gradcam_pp
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,predicted,1,caries,0.5802996754646301,3.1665730476379395,Occlusion Sensitivity,E020_predicted_occlusion
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,true,5,ulcers,0.3581560552120209,2.68399715423584,Grad-CAM,E020_true_gradcam
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,true,5,ulcers,0.3581560552120209,2.68399715423584,Grad-CAM++,E020_true_gradcam_pp
+E020,ulcers/224.jpg,G02037,incorrect,ulcers,caries,true,5,ulcers,0.3581560552120209,2.68399715423584,Occlusion Sensitivity,E020_true_occlusion

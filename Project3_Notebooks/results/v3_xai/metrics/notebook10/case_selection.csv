@@ -1,0 +1,9 @@
+case_number,sample_id,selection_rule
+1,E003,Highest incorrect confidence
+2,E019,Largest predicted-reference logit gap
+3,E015,Smallest top-1/top-2 score margin
+4,E014,Highest reference-class recovery count
+5,E016,Largest maximum logit-gap reduction
+6,E008,Lowest Grad-CAM target similarity
+7,E020,Only misclassified ulcers sample
+8,E001,First deterministic incorrect sample

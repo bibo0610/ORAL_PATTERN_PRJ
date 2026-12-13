@@ -1,0 +1,343 @@
+{
+    "schema_version": 1,
+    "notebook": "10_xai_error_analysis.ipynb",
+    "experiment_version": "v3_xai",
+    "status": "complete",
+    "path_base": "project_root",
+    "artifact_count": 49,
+    "summary_sha256": "3fbcb76ad01b44bb618bfce7e35ac5812740506408f9eb11aca50b0ae7fac9fd",
+    "private_manifest_sha256": "96ed48756ffa17bfb6d1a101e4b9030d6ec1f7ee8e84896c115546366a3db105",
+    "artifacts": [
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/aggregated_classification_confidence.png",
+            "type": "statistical_figure",
+            "size_bytes": 188525,
+            "sha256": "fd2a41aaef848b745118faf4b02239e2793f58d9ad272b5e6f8e7788fccdec1e"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/aggregated_target_perturbation.png",
+            "type": "statistical_figure",
+            "size_bytes": 168514,
+            "sha256": "0774a14b7dd749f2105dae8b11432b908b0f1457853585bb9e39c05715c668cb"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/aggregated_xai_cohort_comparison.png",
+            "type": "statistical_figure",
+            "size_bytes": 126479,
+            "sha256": "c7b4d8ab0a769354d7edff06b56616446581ddebab1450a1b37ed0597cd19e9d"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/class_level_perturbation_comparison.png",
+            "type": "statistical_figure",
+            "size_bytes": 183348,
+            "sha256": "a9ac076eb013d66f1d7803103ed5a31562aee77fb5094b80b8e55d807e37fb8a"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/class_matched_predicted_target.png",
+            "type": "statistical_figure",
+            "size_bytes": 201917,
+            "sha256": "775a39ec82114a0c5700cb5b2179a78bae4fcc861d11cc136280c67d414ddda8"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/class_matched_reference_target.png",
+            "type": "statistical_figure",
+            "size_bytes": 184480,
+            "sha256": "e768efb3ec59a6f9fbfe9c94d0c941effdcc402b414354d70accea181d7e9be6"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/confidence_attribution_correlations.png",
+            "type": "statistical_figure",
+            "size_bytes": 303403,
+            "sha256": "5f98644e7c819cb9dcca7c04ca0d1e7e04dd5a12434f1e15b8f69572e5287a86"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/confidence_perturbation_relationship.png",
+            "type": "statistical_figure",
+            "size_bytes": 109223,
+            "sha256": "d3249d9828e7a93f6017bfc27a899517c0e9604aae62eb21e08d56ec01fafca5"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/error_confidence_relationships.png",
+            "type": "statistical_figure",
+            "size_bytes": 201774,
+            "sha256": "1555cdb4157ea902ffd39d1d3be334a07663ee90098e93b682a8d5ddc25e9680"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/qualitative_case_study_summary.png",
+            "type": "statistical_figure",
+            "size_bytes": 132702,
+            "sha256": "436335efbcbb45637ae0df3e6a75f856259d098723a0d0c8553f0336bb477685"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/figures/notebook10/test_confidence_analysis.png",
+            "type": "statistical_figure",
+            "size_bytes": 192921,
+            "sha256": "8e2003c323d0339ee3721f3efe3f6e4b49f9cf569397e3073cc0ee3e601ad77e"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/logs/notebook10/experiment_summary.json",
+            "type": "experiment_summary",
+            "size_bytes": 25304,
+            "sha256": "3fbcb76ad01b44bb618bfce7e35ac5812740506408f9eb11aca50b0ae7fac9fd"
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/case_selection.csv",
+            "type": "metrics_csv",
+            "size_bytes": 373,
+            "sha256": "15542a920454300ac7edc3cc69a8760e019a4c7ca6a0b62872f6c56df1d6b039",
+            "rows": 8
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/case_study_method_comparison.csv",
+            "type": "metrics_csv",
+            "size_bytes": 12113,
+            "sha256": "c5ce18f90a4db6f30f6cc9361f2aa68784da84ef9df1968911dd2cfab80b87ab",
+            "rows": 24
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/case_study_perturbation_windows.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2645,
+            "sha256": "6fe862edce34ed10e4ca78834377dfc561b359afdd67cfca3913935688751f9f",
+            "rows": 11
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/case_study_qualitative_review.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2348,
+            "sha256": "c39c46d45a4ae8df1dfd3a4e3ac032e7114c1da54131f05bbd6ef708421c5809",
+            "rows": 8
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/case_study_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2596,
+            "sha256": "fe8175091751ea05e3599d57eb47558c949a09c2e001f25f3e7218c58c91cf46",
+            "rows": 8
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/class_confidence_correlations.csv",
+            "type": "metrics_csv",
+            "size_bytes": 4979,
+            "sha256": "607af06b7568e7022a210f5e0cd518fdfef78e0b384b3b61c9f07fabb7c90624",
+            "rows": 54
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/class_error_profile.csv",
+            "type": "metrics_csv",
+            "size_bytes": 1560,
+            "sha256": "78af55887bbd6f6cb0b868807c13df4826298d9713c8547978ee597c06c76b9f",
+            "rows": 6
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/class_standardised_perturbation.csv",
+            "type": "metrics_csv",
+            "size_bytes": 530,
+            "sha256": "15571ef83e39ef4a2c5420c3b3f9ed5f35489af35e6000049c6e9d53ced02952",
+            "rows": 2
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/class_standardised_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 12494,
+            "sha256": "250bbea95aa93b325ac519a0251cdb5a2e0f52dd8a5661636dbb6cde19f47265",
+            "rows": 86
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/confidence_calibration.csv",
+            "type": "metrics_csv",
+            "size_bytes": 956,
+            "sha256": "a6cc7559b63e36d39efc7d9ad3fdcf4cf04c6bc5ad67efec9b5d44d8a979f3ef",
+            "rows": 10
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/confidence_correlations.csv",
+            "type": "metrics_csv",
+            "size_bytes": 8014,
+            "sha256": "30b7b22c32ac74202373afac90437f55eccd43faf8dfde3345a8a8187daa077c",
+            "rows": 90
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/confidence_threshold_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 522,
+            "sha256": "bcc091ccd29685ca4e89154e9c81e6cd79e5d1e1ef043f8771b235b9f1fadef4",
+            "rows": 5
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/correct_perturbation_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2872,
+            "sha256": "a9c4edccf76ac8ec2d6bdbc29aedf58139ce3df938dcb207de3291050488d773",
+            "rows": 60
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/error_confidence_attribution.csv",
+            "type": "metrics_csv",
+            "size_bytes": 10478,
+            "sha256": "eae50cc118b58d8a951c148ffce567d8587e67ef22858807378ed6938720a447",
+            "rows": 20
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/error_confidence_correlations.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2167,
+            "sha256": "15f85639810687ed335b5cf96612c803c1183eccb9bb2574a7aa9f525e252b35",
+            "rows": 27
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/explanation_manifest.csv",
+            "type": "metrics_csv",
+            "size_bytes": 47482,
+            "sha256": "2834d2904f5dd93dd8c110fa3e24e5017ff70b011fc3f414e274d481b5a495d2",
+            "rows": 300
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/high_confidence_errors.csv",
+            "type": "metrics_csv",
+            "size_bytes": 3378,
+            "sha256": "e849dbd4a3454c74a46c833cde50af951e87ccb73dd84bf1da83c8aeaad7f1b0",
+            "rows": 7
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/incorrect_perturbation_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 4601,
+            "sha256": "f40458bd82beca342c4e15f9c8e3ffd4dd2c86d28e1206749210e2c9488a72f3",
+            "rows": 20
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/key_confidence_correlations.csv",
+            "type": "metrics_csv",
+            "size_bytes": 2646,
+            "sha256": "cb6f392271b5098b9d13c438354d0295094cb8f47173f72f3d59373114cbd07e",
+            "rows": 30
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/key_error_correlations.csv",
+            "type": "metrics_csv",
+            "size_bytes": 523,
+            "sha256": "a8f4d986666b2308cf0efc125d29931548a240e4524236e2cb5b6a8114456121",
+            "rows": 5
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/matched_class_summary_df.csv",
+            "type": "metrics_csv",
+            "size_bytes": 57164,
+            "sha256": "37f48be50f2b34807516dd346959c76abd688d183875f43eb405a05684bd2cae",
+            "rows": 258
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/matched_observations_df.csv",
+            "type": "metrics_csv",
+            "size_bytes": 342597,
+            "sha256": "dc6d39cabd4698ba1dadde4161ed9d7eca7de48a8af18f3523d35bd625712017",
+            "rows": 3440
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/perturbation_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 270,
+            "sha256": "15ad3ceb84f7200a81caa31afdc53ed6f3a6f6ba8e25c03328b8e11800a850cb",
+            "rows": 2
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/sample_confidence_attribution.csv",
+            "type": "metrics_csv",
+            "size_bytes": 28476,
+            "sha256": "b7c23a006dd8a3859b4696d845ccd567375eccbf8844883add4287b2a8f26dee",
+            "rows": 80
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/sample_selection_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 239,
+            "sha256": "ac59d6a2c32e5e449f0c1ebb5e9d46ae462ebf224e441078d8048252e7238a5b",
+            "rows": 6
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/selected_samples.csv",
+            "type": "metrics_csv",
+            "size_bytes": 36614,
+            "sha256": "82e000f19e7507d8a089cbea2a1c3bb499c10eab0db5b7713d3924606113296f",
+            "rows": 80
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/signed_logit_gap_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 5310,
+            "sha256": "d801530b2c95d96b29d2ebad40fd1949f4e11a6caae022d4b17bbcff1ecea0d9",
+            "rows": 20
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/target_class_comparison.csv",
+            "type": "metrics_csv",
+            "size_bytes": 26639,
+            "sha256": "08932181e0862b12a4ce3c2970f2c52e865caf0a735d21a60a7d0b88b40248f4",
+            "rows": 60
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/target_class_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 668,
+            "sha256": "38aeacc9d76eef71e544c7e34494242a5e8456867b7d06e95dfa9ba5943e6a62",
+            "rows": 3
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/target_manifest.csv",
+            "type": "metrics_csv",
+            "size_bytes": 12144,
+            "sha256": "7b02c6d8f8155b4533beabeb9a5ffbce66428a0b73993dfb297d8d12cf5f88f3",
+            "rows": 100
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/test_confidence_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 998,
+            "sha256": "b9af592e40dbfdcfdd84b70e778f16b1da80059c4bf067c0682ab00c386590ba",
+            "rows": 2
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/verified_test_predictions.csv",
+            "type": "metrics_csv",
+            "size_bytes": 206596,
+            "sha256": "683d61b90baa1cb7fdb297a6e0847bae4a193c8f2a5bba9cbd6b75d206ada5dc",
+            "rows": 523
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/xai_agreement_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 1519,
+            "sha256": "5858c25ec06e10a5f6672faf856b286919d6144be9e082e2fe488a7257b552ee",
+            "rows": 9
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/xai_cohort_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 226,
+            "sha256": "589936c451d6ff5590530a46cf92c0e6414f4af437971faa68c850b497ceabf6",
+            "rows": 3
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/xai_individual_results.csv",
+            "type": "metrics_csv",
+            "size_bytes": 127006,
+            "sha256": "8f590d1a2df6d08e6a91796636c58fdb678d6e5697f4ed954c52077348981d28",
+            "rows": 300
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/xai_method_summary.csv",
+            "type": "metrics_csv",
+            "size_bytes": 1568,
+            "sha256": "6b6b2cfadbdb3c33a636d2fbdfff0fc4148b2158837e2dfcac00c6d802ebc980",
+            "rows": 9
+        },
+        {
+            "path": "Project3_Notebooks/results/v3_xai/metrics/notebook10/xai_pairwise_comparison.csv",
+            "type": "metrics_csv",
+            "size_bytes": 64694,
+            "sha256": "7a3a3d0c98b489ac24b2c06e91ec32763f55c089e9f5aaea7a0f6f5873a50ca0",
+            "rows": 300
+        }
+    ]
+}

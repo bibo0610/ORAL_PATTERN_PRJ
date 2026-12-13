@@ -1,0 +1,3 @@
+comparison,metric_group,metric,weighting,supported_classes,expected_supported_classes,total_error_samples,included_error_samples,included_valid_errors,correct_standardised_mean,incorrect_standardised_mean,standardised_difference
+perturbation_reference,Occlusion Sensitivity,prediction_change_pct,equal_class,4,4,20,20,20,0.044378698224852076,10.590819436973284,10.546440738748432
+perturbation_reference,Occlusion Sensitivity,prediction_change_pct,error_frequency,4,4,20,20,20,0.09763313609467457,8.727810650887573,8.6301775147929

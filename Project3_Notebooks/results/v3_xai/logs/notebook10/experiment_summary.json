@@ -1,0 +1,636 @@
+{
+    "schema_version": 1,
+    "notebook": "10_xai_error_analysis.ipynb",
+    "experiment_name": "xai_error_analysis",
+    "experiment_version": "v3_xai",
+    "status": "complete",
+    "environment": {
+        "python": "3.13.5",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "torch": "2.10.0+cpu",
+        "torchvision": "0.25.0",
+        "timm": "1.0.25",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "matplotlib": "3.10.9",
+        "pillow": "11.3.0",
+        "scikit_learn": "1.8.0",
+        "device": "cpu",
+        "seed": 42
+    },
+    "dataset": {
+        "version": "v2",
+        "split": "test",
+        "total_images": 3499,
+        "test_images": 523,
+        "test_groups": 335,
+        "classes": [
+            "calculus",
+            "caries",
+            "gingivitis",
+            "hypodontia",
+            "toothDiscoloration",
+            "ulcers"
+        ],
+        "pixel_integrity_verified": true,
+        "known_cross_split_groups": 0,
+        "patient_level_independence_verified": false
+    },
+    "model": {
+        "version": "v2",
+        "architecture": "resnet50",
+        "parameters": 23520326,
+        "trainable_parameters": 0,
+        "target_layer": "layer4[-1]",
+        "target_feature_shape": [
+            1,
+            2048,
+            7,
+            7
+        ],
+        "evaluation_mode": true,
+        "saved_predictions_sha256": "8c0f522a3f4e287712f44185f81f8b4af43c04ff3449266ca2a14693c201a871",
+        "classification_metrics": {
+            "accuracy": 0.9617590822179732,
+            "macro_precision": 0.9386562925744825,
+            "macro_recall": 0.8951401951401952,
+            "macro_f1": 0.9122181100208299
+        }
+    },
+    "previous_experiment": {
+        "notebook": "09_xai_methods.ipynb",
+        "summary_path": "Project3_Notebooks/results/v3_xai/logs/notebook09/experiment_summary.json",
+        "summary_sha256": "fa12cc1d579daabfe74010915c02162ac0464a0aa2fdd79a445e0f1f52c481d0",
+        "manifest_path": "Project3_Notebooks/results/v3_xai/logs/notebook09/export_manifest.csv",
+        "manifest_sha256": "c70437805db932fa6e40beb295c89e5e06c42e031019908172ed0ab1bd98e79f",
+        "reference_predictions_verified": 6,
+        "reference_maps_verified": 18
+    },
+    "sampling": {
+        "correct_per_class": 10,
+        "correct_images": 60,
+        "incorrect_images": 20,
+        "all_test_errors_included": true,
+        "selected_images": 80,
+        "distinct_duplicate_groups": 80,
+        "correct_incorrect_group_overlap": 0,
+        "mixed_correctness_groups_excluded_from_correct_sampling": 1,
+        "representative_of_natural_test_distribution": false
+    },
+    "xai_configuration": {
+        "methods": [
+            "Grad-CAM",
+            "Grad-CAM++",
+            "Occlusion Sensitivity"
+        ],
+        "correct_targets": [
+            "predicted"
+        ],
+        "incorrect_targets": [
+            "predicted",
+            "true"
+        ],
+        "comparison_resolution": [
+            224,
+            224
+        ],
+        "high_attribution_threshold": 0.7,
+        "shared_module_path": "Project3_Notebooks/src/explainability.py",
+        "shared_module_sha256": "6421ca1a12a5105586a16a3743d8b7d460fde70d0304caf76f86ded483794077",
+        "occlusion": {
+            "window_size": 32,
+            "stride": 16,
+            "batch_size": 16,
+            "baseline": 0.0,
+            "baseline_type": "ImageNet mean colour in normalised input space",
+            "primary_metric": "target_logit_drop",
+            "windows_per_image": 169,
+            "multi_target_logits_reuse": true
+        }
+    },
+    "results": {
+        "test_images": 523,
+        "test_correct": 503,
+        "test_incorrect": 20,
+        "test_accuracy": 0.9617590822179732,
+        "selected_images": 80,
+        "selected_groups": 80,
+        "selected_correct": 60,
+        "selected_incorrect": 20,
+        "target_class_explanations": 100,
+        "total_explanation_maps": 300,
+        "valid_explanation_maps": 300,
+        "degenerate_maps": 0,
+        "pairwise_method_comparisons": 300,
+        "paired_target_comparisons": 60,
+        "masked_evaluations": 13520,
+        "masked_evaluations_without_reuse": 16900,
+        "saved_masked_evaluations": 3380,
+        "verified_checkpoints": 80,
+        "high_confidence_errors": 7,
+        "expected_calibration_error": 0.015434636497588649,
+        "maximum_calibration_error": 0.37022483348846436,
+        "qualitative_cases": 8,
+        "qualitative_observation_drafts": 4,
+        "qualitative_reviews_pending": 4,
+        "faithfulness_evaluated": false,
+        "clinical_localisation_evaluated": false,
+        "additional_model_inference": false,
+        "model_retraining": false,
+        "dataset_modification": false,
+        "masked_evaluation_reduction_pct": 20.0
+    },
+    "cohort_statistics": [
+        {
+            "cohort": "correct_predicted",
+            "unique_images": 60,
+            "explanation_maps": 180,
+            "degenerate_maps": 0,
+            "valid_maps": 180,
+            "pairwise_comparisons": 180,
+            "valid_pairwise_comparisons": 180
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "unique_images": 20,
+            "explanation_maps": 60,
+            "degenerate_maps": 0,
+            "valid_maps": 60,
+            "pairwise_comparisons": 60,
+            "valid_pairwise_comparisons": 60
+        },
+        {
+            "cohort": "incorrect_reference",
+            "unique_images": 20,
+            "explanation_maps": 60,
+            "degenerate_maps": 0,
+            "valid_maps": 60,
+            "pairwise_comparisons": 60,
+            "valid_pairwise_comparisons": 60
+        }
+    ],
+    "method_statistics": [
+        {
+            "cohort": "correct_predicted",
+            "method": "Grad-CAM",
+            "samples": 60,
+            "valid_maps": 60,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.1466822302589814,
+            "mean_positive_coverage_pct": 92.40646258503399,
+            "mean_medium_coverage_pct": 14.489098373724488,
+            "mean_high_coverage_pct": 4.162846779336735,
+            "median_high_coverage_pct": 3.847456951530612,
+            "std_high_coverage_pct": 2.8349180987306313
+        },
+        {
+            "cohort": "correct_predicted",
+            "method": "Grad-CAM++",
+            "samples": 60,
+            "valid_maps": 60,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.15549386031925677,
+            "mean_positive_coverage_pct": 98.94557823129252,
+            "mean_medium_coverage_pct": 15.325720131802722,
+            "mean_high_coverage_pct": 4.204500159438775,
+            "median_high_coverage_pct": 3.664102359693877,
+            "std_high_coverage_pct": 2.9520599973533326
+        },
+        {
+            "cohort": "correct_predicted",
+            "method": "Occlusion Sensitivity",
+            "samples": 60,
+            "valid_maps": 60,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.1562049546589454,
+            "mean_positive_coverage_pct": 67.30442176870748,
+            "mean_medium_coverage_pct": 15.824829931972792,
+            "mean_high_coverage_pct": 3.6904761904761907,
+            "median_high_coverage_pct": 3.571428571428571,
+            "std_high_coverage_pct": 2.1283681619128116
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method": "Grad-CAM",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.11051128190010787,
+            "mean_positive_coverage_pct": 82.21938775510203,
+            "mean_medium_coverage_pct": 10.231883769132653,
+            "mean_high_coverage_pct": 3.145627391581633,
+            "median_high_coverage_pct": 2.456353635204082,
+            "std_high_coverage_pct": 2.1206465475025875
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method": "Grad-CAM++",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.14052451811730862,
+            "mean_positive_coverage_pct": 98.80102040816325,
+            "mean_medium_coverage_pct": 13.441685267857142,
+            "mean_high_coverage_pct": 3.5145288584183674,
+            "median_high_coverage_pct": 2.7642697704081636,
+            "std_high_coverage_pct": 2.246740236835841
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method": "Occlusion Sensitivity",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.1235494252294302,
+            "mean_positive_coverage_pct": 60.63775510204082,
+            "mean_medium_coverage_pct": 11.479591836734695,
+            "mean_high_coverage_pct": 2.8316326530612246,
+            "median_high_coverage_pct": 2.295918367346939,
+            "std_high_coverage_pct": 1.9758385693490759
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method": "Grad-CAM",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.09381085895001888,
+            "mean_positive_coverage_pct": 70.45918367346938,
+            "mean_medium_coverage_pct": 8.870276626275508,
+            "mean_high_coverage_pct": 2.3441485969387754,
+            "median_high_coverage_pct": 1.8375318877551021,
+            "std_high_coverage_pct": 1.5982729603602104
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method": "Grad-CAM++",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.16192521005868912,
+            "mean_positive_coverage_pct": 99.56632653061224,
+            "mean_medium_coverage_pct": 15.73780293367347,
+            "mean_high_coverage_pct": 4.196428571428571,
+            "median_high_coverage_pct": 3.7348533163265305,
+            "std_high_coverage_pct": 2.7726176654681374
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method": "Occlusion Sensitivity",
+            "samples": 20,
+            "valid_maps": 20,
+            "degenerate_maps": 0,
+            "mean_attribution": 0.10855387207120656,
+            "mean_positive_coverage_pct": 45.91836734693877,
+            "mean_medium_coverage_pct": 10.918367346938776,
+            "mean_high_coverage_pct": 2.729591836734694,
+            "median_high_coverage_pct": 2.295918367346939,
+            "std_high_coverage_pct": 1.640981376397229
+        }
+    ],
+    "inter_method_agreement": [
+        {
+            "cohort": "correct_predicted",
+            "method_pair": "Grad-CAM vs Grad-CAM++",
+            "samples": 60,
+            "valid_pairs": 60,
+            "mean_cosine_similarity": 0.9904003975307181,
+            "median_cosine_similarity": 0.9966955762825795,
+            "std_cosine_similarity": 0.01684051535147064,
+            "mean_absolute_difference": 0.01797027779587855,
+            "mean_peak_distance_px": 8.9312139138259
+        },
+        {
+            "cohort": "correct_predicted",
+            "method_pair": "Grad-CAM vs Occlusion Sensitivity",
+            "samples": 60,
+            "valid_pairs": 60,
+            "mean_cosine_similarity": 0.5785728355679695,
+            "median_cosine_similarity": 0.6208195433141923,
+            "std_cosine_similarity": 0.2070483375935447,
+            "mean_absolute_difference": 0.15756293746332328,
+            "mean_peak_distance_px": 47.64080675998999
+        },
+        {
+            "cohort": "correct_predicted",
+            "method_pair": "Grad-CAM++ vs Occlusion Sensitivity",
+            "samples": 60,
+            "valid_pairs": 60,
+            "mean_cosine_similarity": 0.5731544091602405,
+            "median_cosine_similarity": 0.6188316305129906,
+            "std_cosine_similarity": 0.20286607016820066,
+            "mean_absolute_difference": 0.16181107647717,
+            "mean_peak_distance_px": 51.316695950428084
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method_pair": "Grad-CAM vs Grad-CAM++",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.9434545032492905,
+            "median_cosine_similarity": 0.9578038544984058,
+            "std_cosine_similarity": 0.06760788274752523,
+            "mean_absolute_difference": 0.04205657795537263,
+            "mean_peak_distance_px": 23.21421023452811
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method_pair": "Grad-CAM vs Occlusion Sensitivity",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.5229737044513423,
+            "median_cosine_similarity": 0.5306479882789564,
+            "std_cosine_similarity": 0.23035506134351824,
+            "mean_absolute_difference": 0.13388036824762822,
+            "mean_peak_distance_px": 48.59041573410527
+        },
+        {
+            "cohort": "incorrect_predicted",
+            "method_pair": "Grad-CAM++ vs Occlusion Sensitivity",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.5423159775273281,
+            "median_cosine_similarity": 0.5024454504849047,
+            "std_cosine_similarity": 0.19993830085431244,
+            "mean_absolute_difference": 0.1444784641265869,
+            "mean_peak_distance_px": 46.98669662910193
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method_pair": "Grad-CAM vs Grad-CAM++",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.670880962343709,
+            "median_cosine_similarity": 0.7449514787189824,
+            "std_cosine_similarity": 0.26916638400923043,
+            "mean_absolute_difference": 0.11463955761864782,
+            "mean_peak_distance_px": 55.05445264467352
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method_pair": "Grad-CAM vs Occlusion Sensitivity",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.48899939254921765,
+            "median_cosine_similarity": 0.475202751060015,
+            "std_cosine_similarity": 0.22158850689871856,
+            "mean_absolute_difference": 0.12103675063699484,
+            "mean_peak_distance_px": 46.19408577764314
+        },
+        {
+            "cohort": "incorrect_reference",
+            "method_pair": "Grad-CAM++ vs Occlusion Sensitivity",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_cosine_similarity": 0.4611351256862945,
+            "median_cosine_similarity": 0.4481759183861038,
+            "std_cosine_similarity": 0.2658969356008523,
+            "mean_absolute_difference": 0.1655401185154915,
+            "mean_peak_distance_px": 57.585800205634506
+        }
+    ],
+    "target_class_sensitivity": [
+        {
+            "method": "Grad-CAM",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_target_similarity": 0.3544984580225134,
+            "median_target_similarity": 0.24615979146554218,
+            "mean_target_dissimilarity": 0.6455015419774865,
+            "mean_absolute_difference": 0.13691104646331073,
+            "mean_high_attribution_iou": 0.041958340497008736,
+            "mean_high_attribution_dice": 0.07197662632895659,
+            "mean_peak_distance_px": 69.22136860695893
+        },
+        {
+            "method": "Grad-CAM++",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_target_similarity": 0.9302482248628925,
+            "median_target_similarity": 0.9599589200798136,
+            "mean_target_dissimilarity": 0.06975177513710751,
+            "mean_absolute_difference": 0.05670117296515985,
+            "mean_high_attribution_iou": 0.43844568048251825,
+            "mean_high_attribution_dice": 0.5515736961416005,
+            "mean_peak_distance_px": 27.1080952907982
+        },
+        {
+            "method": "Occlusion Sensitivity",
+            "samples": 20,
+            "valid_pairs": 20,
+            "mean_target_similarity": 0.19542225350362635,
+            "median_target_similarity": 0.19814895587637033,
+            "mean_target_dissimilarity": 0.8045777464963737,
+            "mean_absolute_difference": 0.1846687897454305,
+            "mean_high_attribution_iou": 0.018971560846560848,
+            "mean_high_attribution_dice": 0.034369813756223486,
+            "mean_peak_distance_px": 78.034701696418
+        }
+    ],
+    "perturbation_statistics": [
+        {
+            "cohort": "correct",
+            "images": 60,
+            "masked_evaluations": 10140,
+            "original_prediction_retained": 10131,
+            "changed_predictions": 9,
+            "prediction_change_pct": 0.08875739644970414,
+            "reference_class_recoveries": null,
+            "reference_recovery_pct": null
+        },
+        {
+            "cohort": "incorrect",
+            "images": 20,
+            "masked_evaluations": 3380,
+            "original_prediction_retained": 3085,
+            "changed_predictions": 295,
+            "prediction_change_pct": 8.727810650887575,
+            "reference_class_recoveries": 73.0,
+            "reference_recovery_pct": 2.1597633136094676
+        }
+    ],
+    "reference_recovery": {
+        "incorrect_images": 20,
+        "masked_evaluations": 3380,
+        "changed_predictions": 295,
+        "original_prediction_retained": 3085,
+        "reference_class_recoveries": 73,
+        "other_class_changes": 222,
+        "pairwise_gap_crossings": 76,
+        "gap_crossings_without_reference_recovery": 3,
+        "images_with_reference_recovery": 8
+    },
+    "class_standardised_perturbation": [
+        {
+            "comparison": "perturbation_reference",
+            "metric_group": "Occlusion Sensitivity",
+            "metric": "prediction_change_pct",
+            "weighting": "equal_class",
+            "supported_classes": 4,
+            "expected_supported_classes": 4,
+            "total_error_samples": 20,
+            "included_error_samples": 20,
+            "included_valid_errors": 20,
+            "correct_standardised_mean": 0.044378698224852076,
+            "incorrect_standardised_mean": 10.590819436973284,
+            "standardised_difference": 10.546440738748432
+        },
+        {
+            "comparison": "perturbation_reference",
+            "metric_group": "Occlusion Sensitivity",
+            "metric": "prediction_change_pct",
+            "weighting": "error_frequency",
+            "supported_classes": 4,
+            "expected_supported_classes": 4,
+            "total_error_samples": 20,
+            "included_error_samples": 20,
+            "included_valid_errors": 20,
+            "correct_standardised_mean": 0.09763313609467457,
+            "incorrect_standardised_mean": 8.727810650887573,
+            "standardised_difference": 8.6301775147929
+        }
+    ],
+    "confidence_analysis": {
+        "calibration": {
+            "test_samples": 523,
+            "num_bins": 10,
+            "nonempty_bins": 6,
+            "mean_confidence": 0.9717137736640514,
+            "empirical_accuracy": 0.9617590822179732,
+            "confidence_accuracy_gap": 0.00995469144607819,
+            "expected_calibration_error": 0.015434636497588649,
+            "maximum_calibration_error": 0.37022483348846436
+        },
+        "thresholds": [
+            0.5,
+            0.7,
+            0.9,
+            0.95,
+            0.99
+        ],
+        "threshold_results": [
+            {
+                "threshold": 0.5,
+                "retained_samples": 519,
+                "retained_correct": 502,
+                "retained_incorrect": 17,
+                "coverage_pct": 99.23518164435946,
+                "retained_accuracy_pct": 96.72447013487476,
+                "retained_error_rate_pct": 3.275529865125241,
+                "original_errors_retained_pct": 85.0
+            },
+            {
+                "threshold": 0.7,
+                "retained_samples": 508,
+                "retained_correct": 496,
+                "retained_incorrect": 12,
+                "coverage_pct": 97.131931166348,
+                "retained_accuracy_pct": 97.63779527559055,
+                "retained_error_rate_pct": 2.3622047244094486,
+                "original_errors_retained_pct": 60.0
+            },
+            {
+                "threshold": 0.9,
+                "retained_samples": 483,
+                "retained_correct": 476,
+                "retained_incorrect": 7,
+                "coverage_pct": 92.35181644359464,
+                "retained_accuracy_pct": 98.55072463768117,
+                "retained_error_rate_pct": 1.4492753623188406,
+                "original_errors_retained_pct": 35.0
+            },
+            {
+                "threshold": 0.95,
+                "retained_samples": 456,
+                "retained_correct": 452,
+                "retained_incorrect": 4,
+                "coverage_pct": 87.18929254302104,
+                "retained_accuracy_pct": 99.12280701754386,
+                "retained_error_rate_pct": 0.8771929824561403,
+                "original_errors_retained_pct": 20.0
+            },
+            {
+                "threshold": 0.99,
+                "retained_samples": 397,
+                "retained_correct": 395,
+                "retained_incorrect": 2,
+                "coverage_pct": 75.90822179732314,
+                "retained_accuracy_pct": 99.49622166246851,
+                "retained_error_rate_pct": 0.5037783375314862,
+                "original_errors_retained_pct": 10.0
+            }
+        ],
+        "high_confidence_errors": 7,
+        "cohort_correlation_records": 90,
+        "valid_cohort_correlations": 90,
+        "class_correlation_records": 54,
+        "valid_class_correlations": 36,
+        "error_correlation_records": 27,
+        "valid_error_correlations": 27,
+        "statistical_significance_claimed": false
+    },
+    "qualitative_case_studies": {
+        "selected_cases": [
+            "E003",
+            "E019",
+            "E015",
+            "E014",
+            "E016",
+            "E008",
+            "E020",
+            "E001"
+        ],
+        "case_count": 8,
+        "paired_comparisons": 24,
+        "perturbation_records": 11,
+        "visual_observation_drafts": 4,
+        "pending_visual_reviews": 4,
+        "clinical_verification": false
+    },
+    "limitations": [
+        "The selected XAI population is class-balanced for correct predictions but includes all test errors.",
+        "Correct and incorrect populations differ in confidence and image characteristics.",
+        "Class-standardised comparisons do not eliminate all potential confounding factors.",
+        "Duplicate groups do not establish patient-level independence.",
+        "Attribution maps are individually normalised and do not represent absolute comparable evidence magnitude.",
+        "Attribution similarity and coverage do not establish explanation faithfulness.",
+        "Occlusion results depend on window size, stride and masking baseline.",
+        "Reference-class recovery does not establish clinical correction.",
+        "Softmax scores are not calibrated clinical probabilities.",
+        "The test set has been previously evaluated; error analysis is exploratory.",
+        "Qualitative cases are retrospectively selected and are not statistically representative.",
+        "No clinical lesion annotations or localisation validation are available."
+    ],
+    "implementation_validation": {
+        "frozen_v2_artifacts_verified": 6,
+        "shared_module_integrity": true,
+        "test_prediction_consistency": true,
+        "reference_map_consistency": true,
+        "multi_target_equivalence": true,
+        "verified_sample_checkpoints": 80,
+        "valid_explanation_maps": 300,
+        "dataset_modified": false,
+        "model_retrained": false,
+        "faithfulness_evaluated": false
+    },
+    "artifact_summary": {
+        "metric_csv_files": 37,
+        "public_figures": 11,
+        "private_figures": 11,
+        "private_sample_checkpoints": 80,
+        "private_manifest_sha256": "96ed48756ffa17bfb6d1a101e4b9030d6ec1f7ee8e84896c115546366a3db105"
+    },
+    "frozen_artifact_hashes": {
+        "Project3_Notebooks/models/v2/custom_cnn.pth": "de711f94fd28b9f9fc918659367377e62051143082c271aca2eb08f745839986",
+        "Project3_Notebooks/models/v2/resnet50.pth": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf",
+        "Project3_Notebooks/models/v2/crossvit_9_240.pth": "ecf65d4b7783990a7373d27e65a664a589f36f542e8f135305403df91e31e9fc",
+        "Project1_Backend/models/selected_model.pth": "f0e01e792a06417d3540ffa03ea6cebe571cd29425d6250d39116bb67585fcaf",
+        "Project3_Notebooks/data/processed/manifest_v2.csv": "6a230fe5f382bc36e25e7d0cc55a8190085fb1ac7461ba313aa4cd7d5d808efd",
+        "Project3_Notebooks/data/processed/duplicate_groups_v2.csv": "ef2cc3e76994b4ac0d03387ad48416c1c044f80d6cfac0cc9749801c77d92b2c"
+    },
+    "next_experiment": {
+        "notebook": "11_xai_faithfulness_evaluation.ipynb",
+        "objective": "Quantitative explanation faithfulness evaluation",
+        "status": "pending"
+    }
+}

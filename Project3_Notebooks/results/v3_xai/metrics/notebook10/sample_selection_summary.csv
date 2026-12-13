@@ -1,0 +1,7 @@
+class,correct_samples,incorrect_samples,correct_groups,total_samples,planned_explanations
+calculus,10,0,10,10,30
+caries,10,11,10,21,96
+gingivitis,10,3,10,13,48
+hypodontia,10,0,10,10,30
+toothDiscoloration,10,5,10,15,60
+ulcers,10,1,10,11,36
